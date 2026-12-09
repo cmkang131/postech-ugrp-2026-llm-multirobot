@@ -18,7 +18,7 @@
 | `real_robot/pi_check.py` | Pi에서 도는 읽기 전용 점검(배터리, 카메라, I2C, 온도) |
 | `scripts/masterpi_robot_server.py` | Pi 쪽 실행 진입점 |
 | `scripts/masterpi_control.py`, `solo_pipeline/harness/` | 위 모듈이 불러 쓰는 보드 제어, 명령 계약, 지면 투영 코드 |
-| `configs/ugrp1.json`, `configs/ras2.json` | 로봇별 보정. `ras1`의 보정 파일은 없다 |
+| `configs/ugrp1.json`, `configs/ras2.json` | 로봇별 보정(구조도의 `configs/real_robot/`). `ras1`의 보정 파일은 없다 |
 | `bench/ugrp1_t03_camera_bench.json`, `bench/bench_pitch8deg_30mm.csv` | `ugrp1` 84회 벤치 원자료(30 mm 빨간 큐브, 손목 카메라 8° 기울임) |
 
 ## 하드웨어 없이 확인

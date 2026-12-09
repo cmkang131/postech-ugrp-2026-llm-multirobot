@@ -1,6 +1,6 @@
 # sim_2d: 2D rooms-doors 격자와 LLM 협업 실행기
 
-Chen 외(ICRA 2024)의 BoxNet1 원본 모듈을 바이트 그대로 불러온 뒤, 방–문 규칙과 `matched` 프로토콜, 협업 구조(CMAS, GROUP, OWN, HYBRID, HMAS-2, DMAS, INTENT)를 덧붙인 코드다. 보고서 2D 결과는 모두 이 폴더의 코드로 돌렸다. 그림과 검정에 쓴 156개 실행의 `run.json`에 기록된 소스 해시가 이 폴더의 파일과 모두 같다.
+Chen 외(ICRA 2024)의 BoxNet1 원본 모듈을 바이트 그대로 불러온 뒤, 방–문 규칙과 `matched` 프로토콜, 협업 구조(CMAS, GROUP, OWN, HYBRID, HMAS-2, DMAS, INTENT)를 덧붙인 코드다. 보고서 2D 결과는 모두 이 폴더의 코드로 돌렸다. 그림과 검정에 쓴 156개 실행의 `run.json`에 기록된 소스 해시 4,992개가 이 폴더의 파일과 모두 같다. 모델 클라이언트 `brain/llm.py`는 156개 중 151개 실행과 같고, Nano 실행 5개는 그보다 앞선 클라이언트 판으로 돌았다.
 
 ## 주요 파일
 
@@ -17,12 +17,13 @@ Chen 외(ICRA 2024)의 BoxNet1 원본 모듈을 바이트 그대로 불러온 �
 | `map_sets.py`, `rooms_far.py`, `far_launch.py` | `scaled:R`, `far<R>` 지도 묶음 |
 | `sensitivity_launch.py`, `intent_launch.py`, `dmas_launch.py`, `obs_launch.py`, `think_launch.py`, `cap_launch.py` | 민감도, INTENT, DMAS, 관측 범위, 생각 예산, 출력 한도 변형 |
 | `brain/llm.py` | 모델 호출 클라이언트 |
+| `bigger_n_checks/check_planner.py` | INTENT 실행이 불러 쓰는 계획 검사기 |
 | `envs/`, `envs-scaled/`, `envs-rooms/` | 등록된 지도. manifest의 sha256으로 고정 |
 | `env1-box-arrange.py`, `env1_create.py`, `prompt_env1.py` | Chen 외 원본 BoxNet1 모듈 (`LICENSE-Chen2024-BoxNet`) |
 
 ## 실행
 
-표준 라이브러리만 쓴다. 결과 폴더(`--out`)는 이 폴더 안이어야 한다.
+Python 3.12와 numpy가 필요하다. `intent_launch.py`의 `--intent-tokenizer`를 쓸 때만 `tokenizers`가 더 필요하다. 결과 폴더(`--out`)는 이 폴더 안이어야 한다.
 
 ```bash
 # 모델 없이 동작 확인

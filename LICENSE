@@ -20,5 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Portions of sim_2d/ (the BoxNet1 modules) are Copyright (c) 2024 Yongchao Chen
-under the MIT License; see sim_2d/LICENSE-Chen2024-BoxNet.
+Files listed in THIRD_PARTY_NOTICES.md keep their original licenses (MIT for the
+BoxNet1 modules by Yongchao Chen, LGPL-2.1-or-later for four AMCL-derived files,
+BSD and MIT notices kept inside two other files).

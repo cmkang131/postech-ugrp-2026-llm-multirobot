@@ -59,7 +59,9 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 ```
 .
 ├── README.md
-├── LICENSE                     MIT (sim_2d의 Chen 외 원본 코드는 sim_2d/LICENSE-Chen2024-BoxNet)
+├── LICENSE                     MIT (예외는 THIRD_PARTY_NOTICES.md)
+├── THIRD_PARTY_NOTICES.md      Chen 외 BoxNet(MIT), Nav2 AMCL 파생 파일 4개(LGPL-2.1+) 등
+├── licenses/                   LGPL-2.1 전문
 ├── assets/                     구조도·실험 설계도 (PNG, SVG)
 ├── sim_2d/                     2D rooms-doors 격자 시뮬레이터와 LLM 협업 실행기
 │   ├── run_chen2d.py           기본 진입점 (동기 라운드)
@@ -92,7 +94,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 
 ## 재현
 
-필요한 것: Python 3.12. `sim_2d/`는 표준 라이브러리만 쓴다. `analysis/`는 numpy, pandas, scipy, matplotlib, `sim_3d_mujoco/`는 MuJoCo 3.16.0, OpenCV, numpy, Pillow가 필요하다.
+필요한 것: Python 3.12. `sim_2d/`는 표준 라이브러리 외에 numpy만 쓴다(INTENT의 `--intent-tokenizer`를 쓸 때만 `tokenizers`). `analysis/`는 numpy, pandas, scipy, matplotlib, `sim_3d_mujoco/`는 MuJoCo 3.16.0, OpenCV, numpy, Pillow가 필요하다.
 
 ### 1. 2D, 모델 없이 동작 확인
 
@@ -128,7 +130,7 @@ python3 -B fault_3r_launch.py $COMMON --sizes 1x3 --frameworks CMAS --map-set sc
 
 HYBRID를 빼고 `UGRP_HYBRID_HEARTBEAT_S`를 주지 않으면 같은 명령이 CMAS 대조군이 되고, `--frameworks OWN`이면 OWN 대조군이 된다.
 
-그림과 검정에 쓴 156개 실행의 `run.json`에 기록된 소스 해시 4,960개는 이 저장소의 `sim_2d/` 파일과 모두 일치한다(`code_version a445aebb191f`). `brain/llm.py`도 기록된 `real_client_sha256`과 같다.
+그림과 검정에 쓴 156개 실행의 `run.json`에 기록된 소스 해시 4,992개는 이 저장소의 `sim_2d/` 파일과 모두 일치한다(`code_version a445aebb191f`). 모델 클라이언트 `brain/llm.py`는 156개 중 151개 실행의 `real_client_sha256`과 같다. 나머지 5개(Nano의 `rd1-nano-4x3-*` 4개와 `rfd2-nano-1x3-CMAS`)는 그보다 앞선 클라이언트 판으로 돌았고, 그 판은 이 저장소에 없다.
 
 ### 3. 그림과 통계표
 
@@ -155,7 +157,7 @@ python3 -c "import mujoco; m = mujoco.MjModel.from_xml_path('rooms3/scenes/seed-
 
 ## 인용과 라이선스
 
-이 저장소의 코드와 데이터는 MIT 라이선스를 따른다. `sim_2d/`의 BoxNet1 원본 모듈(`env1-box-arrange.py`, `env1_create.py`, `prompt_env1.py`, `LLM.py`의 원본 부분)은 Chen 외(2024)의 코드이며 원 저작권 표시는 [`sim_2d/LICENSE-Chen2024-BoxNet`](sim_2d/LICENSE-Chen2024-BoxNet)에 있다.
+이 저장소의 코드와 데이터는 MIT 라이선스를 따른다. 예외는 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 적었다. `sim_2d/`의 BoxNet1 원본 모듈(`env1-box-arrange.py`, `env1_create.py`, `prompt_env1.py`, `LLM.py`의 원본 부분)은 Chen 외(2024)의 MIT 코드이고, `sim_3d_mujoco/exec/harness/`의 Nav2 AMCL 파생 파일 4개는 LGPL-2.1-or-later를 따른다.
 
 > Y. Chen, J. Arkin, Y. Zhang, N. Roy, C. Fan. "Scalable Multi-Robot Collaboration with Large Language Models: Centralized or Decentralized Systems?" ICRA 2024.
 
