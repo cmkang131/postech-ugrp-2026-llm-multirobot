@@ -1,0 +1,15 @@
+mode,model,structure,hb_s,successes,n,success_rate,mean_dr,makespan_med_s,makespan_q25_s,makespan_q75_s,median_calls,door_collisions_per_ep,folder
+async_none,Bolt 4B,CMAS,0,6,6,1.0,1.0,213.31,165.75,268.92,6.5,0.5,roi3-none-bolt-1x3-CMAS
+async_none,Bolt 4B,OWN,0,6,6,1.0,1.0,188.95,172.33,290.82,15.5,2.17,roi3-none-bolt-1x3-OWN
+async_none,Bolt 4B,HYBRID,120,6,6,1.0,1.0,224.9,177.02,288.41,5.5,1.0,roi3-none-hb120-bolt-1x3-HYBRID
+async_none,Bolt 4B,HYBRID,30,6,6,1.0,1.0,257.05,220.26,366.38,17.0,2.67,roi3-none-bolt-1x3-HYBRID
+async_none,Ultra 550B,CMAS,0,6,6,1.0,1.0,525.44,480.75,577.01,2.5,0.17,roi3-none-ultra-1x3-CMAS
+async_none,Ultra 550B,OWN,0,6,6,1.0,1.0,1725.7,1522.81,2359.36,11.0,4.33,roi3-none-ultra-1x3-OWN
+async_none,Ultra 550B,HYBRID,120,6,6,1.0,1.0,2431.59,1668.95,3826.09,13.0,5.17,roi3-none-ultra-1x3-HYBRID
+async_none,GLM-5.3-Flash,CMAS,0,6,6,1.0,1.0,525.28,316.12,882.93,3.0,0.17,roi3-none-glm53-1x3-CMAS
+async_none,GLM-5.3-Flash,OWN,0,6,6,1.0,1.0,4055.32,2477.37,6023.33,25.0,4.67,roi3-none-glm53-1x3-OWN
+async_none,GLM-5.3-Flash,HYBRID,120,6,6,1.0,1.0,2158.88,1681.33,2647.67,24.5,2.33,roi3-none-glm53-1x3-HYBRID
+sync_far2,Super 120B,CMAS,0,12,12,1.0,1.0,623.09,427.33,731.27,6.0,0.0,rfd2-super-1x3-CMAS
+sync_far2,Super 120B,OWN,0,12,12,1.0,1.0,2584.52,1825.87,3706.54,24.0,1.42,rfd2-super-1x3-OWN
+sync_far2,Super 120B,DMAS,0,12,12,1.0,1.0,2117.28,1472.13,2705.43,29.5,0.0,rfd2-super-1x3-DMAS
+sync_far2,Super 120B,INTENT,0,12,12,1.0,1.0,1200.73,1120.76,1355.85,20.0,0.83,intent-super-1x3-INTENT

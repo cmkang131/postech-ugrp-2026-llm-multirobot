@@ -1,0 +1,8 @@
+model,structure,folder,n_eps,successes,success_rate,final_mean_dr,final_q25_dr,final_q75_dr,sim_clock_med_s,has_makespan,makespan_med_s,makespan_q25_s,makespan_q75_s,planner_offline_med_s,planner_offline_q25_s,planner_offline_q75_s,n_switched,hybrid_switch_med_s,hybrid_switch_q25_s,hybrid_switch_q75_s
+Bolt 4B,CMAS,roi3v2-poffm4-bolt-1x3-CMAS,12,0,0.0,0.3472,0.1667,0.5,47.53,0,-1.0,-1.0,-1.0,41.25,37.6,67.93,0,-1.0,-1.0,-1.0
+Bolt 4B,OWN,roi3v2-poffm4-bolt-1x3-OWN,12,11,0.9167,0.9861,1.0,1.0,267.44,1,268.78,218.45,305.96,29.31,24.98,62.97,0,-1.0,-1.0,-1.0
+Bolt 4B,HYBRID,roi3v2-poffm4-bolt-1x3-HYBRID,12,12,1.0,1.0,1.0,1.0,366.91,1,366.91,308.93,431.38,59.73,34.79,84.69,12,179.73,154.79,204.69
+Ultra 550B,CMAS,roi3v2-poffm4-ultra-1x3-CMAS,12,0,0.0,0.5278,0.4583,0.6667,352.69,0,-1.0,-1.0,-1.0,343.69,255.86,633.05,0,-1.0,-1.0,-1.0
+Ultra 550B,OWN,roi3v2-poffm4-ultra-1x3-OWN,12,12,1.0,1.0,1.0,1.0,2297.17,1,2297.17,1793.08,3843.14,1349.77,652.61,2130.36,0,-1.0,-1.0,-1.0
+GLM-5.3-Flash,CMAS,roi3v2-poffm4-glm53-1x3-CMAS,12,0,0.0,0.5556,0.5,0.6667,568.14,0,-1.0,-1.0,-1.0,560.64,390.02,1034.93,0,-1.0,-1.0,-1.0
+GLM-5.3-Flash,OWN,roi3v2-poffm4-glm53-1x3-OWN,12,12,1.0,1.0,1.0,1.0,2295.06,1,2295.06,1536.82,3490.76,924.02,255.97,1657.92,0,-1.0,-1.0,-1.0

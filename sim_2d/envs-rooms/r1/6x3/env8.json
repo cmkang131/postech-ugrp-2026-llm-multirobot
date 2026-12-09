@@ -1,0 +1,70 @@
+{
+  "0.5_0.5": [
+    "box_red",
+    "target_green"
+  ],
+  "0.5_1.5": [
+    "target_blue"
+  ],
+  "0.5_2.5": [
+    "box_blue",
+    "box_green",
+    "box_orange"
+  ],
+  "1.5_0.5": [
+    "target_purple",
+    "target_orange",
+    "target_orange"
+  ],
+  "1.5_1.5": [
+    "target_blue",
+    "target_blue"
+  ],
+  "1.5_2.5": [],
+  "2.5_0.5": [
+    "box_blue",
+    "box_red",
+    "box_green"
+  ],
+  "2.5_1.5": [
+    "box_blue",
+    "box_red",
+    "box_green"
+  ],
+  "2.5_2.5": [
+    "box_purple",
+    "box_orange"
+  ],
+  "3.5_0.5": [],
+  "3.5_1.5": [],
+  "3.5_2.5": [
+    "target_blue"
+  ],
+  "4.5_0.5": [
+    "box_blue",
+    "target_red",
+    "box_green",
+    "target_green",
+    "box_purple",
+    "target_orange",
+    "box_orange"
+  ],
+  "4.5_1.5": [
+    "box_purple"
+  ],
+  "4.5_2.5": [
+    "target_red",
+    "target_red"
+  ],
+  "5.5_0.5": [
+    "box_red",
+    "target_green",
+    "target_green",
+    "target_purple"
+  ],
+  "5.5_1.5": [
+    "target_red",
+    "target_purple"
+  ],
+  "5.5_2.5": []
+}

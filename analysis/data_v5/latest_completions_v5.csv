@@ -1,0 +1,16 @@
+category,model,grid,map_set,boxes,limit_k,structure,successes,n,n_target,status,success_rate,wilson_lo,wilson_hi,mean_dr,median_calls,median_output_tokens,median_total_tokens,stop_reasons,folder
+bolt_h12_dp,Bolt 4B,4x3,scaled:2,24,16,OWN-dp,11,12,12,complete,0.9167,0.6461,0.9851,0.9896,409.0,527203.5,6106724.0,complete:11; planning round ceiling:1,h12o16dp-bolt-4x3-OWN
+bolt_4k_budget,Bolt 4B,1x3,scaled:far2,6,4,CMAS,12,12,12,complete,1.0,0.7575,1.0,1.0,15.0,36664.5,75912.0,complete:12,rfd2-m4096-bolt-1x3-CMAS
+bolt_4k_budget,Bolt 4B,1x3,scaled:far2,6,4,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,46.0,81051.5,202179.0,complete:12,rfd2-m4096-bolt-1x3-OWN
+bolt_density3,Bolt 4B,1x3,scaled:3,9,16,CMAS,12,12,12,complete,1.0,0.7575,1.0,1.0,10.5,27077.0,49935.5,complete:12,r3-bolt-1x3-CMAS
+bolt_density3,Bolt 4B,1x3,scaled:3,9,16,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,35.5,54274.5,141210.5,complete:12,r3-bolt-1x3-OWN
+boundary_12k,Super 120B,4x3,scaled:1,12,12,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,165.5,1235700.0,2569860.0,complete:12,bd12k-super-4x3-OWN
+boundary_12k,Ultra 550B,4x3,scaled:1,12,12,GROUP,4,7,12,partial,0.5714,0.2505,0.8418,0.6786,50.0,454507.0,765816.0,complete:4; failure output limit:3,bd12k-ultra-4x3-GROUP
+boundary_12k,Ultra 550B,1x3,scaled:far2,6,12,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,27.0,265218.5,310892.0,complete:12,rfd2-m12k-ultra-1x3-OWN
+small_models,LFM-3 1.7B 16k,1x3,scaled:2,6,16,CMAS,0,12,12,complete,0.0,0.0,0.2425,0.0,9.0,73728.0,80640.0,failure output limit:12,sm1x3-lfm1.7b-16k-1x3-CMAS
+small_models,LFM-3 1.7B 16k,1x3,scaled:2,6,16,OWN,0,12,12,complete,0.0,0.0,0.2425,0.1389,46.5,380171.0,419652.5,failure output limit:12,sm1x3-lfm1.7b-16k-1x3-OWN
+small_models,Laguna-XS,1x3,scaled:2,6,16,CMAS,12,12,12,complete,1.0,0.7575,1.0,1.0,4.5,31913.0,37131.5,complete:12,sm1x3-lagunaxs-1x3-CMAS
+small_models,Laguna-XS,1x3,scaled:2,6,16,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,27.5,110650.5,156375.5,complete:12,sm1x3-lagunaxs-1x3-OWN
+small_models,Laguna-XS,4x3,scaled:1,12,16,CMAS,5,6,6,complete,0.8333,0.4365,0.9699,0.9306,32.5,195543.0,544445.5,complete:5; Syntactic Error:1,sm4x3-lagunaxs-4x3-CMAS
+small_models,Laguna-XS,4x3,scaled:1,12,16,GROUP,6,6,6,complete,1.0,0.6097,1.0,1.0,115.5,542802.5,1734369.0,complete:6,sm4x3-lagunaxs-4x3-GROUP
+small_models,Laguna-XS,4x3,scaled:1,12,16,OWN,6,6,6,complete,1.0,0.6097,1.0,1.0,314.5,981547.5,4050928.5,complete:6,sm4x3-lagunaxs-4x3-OWN

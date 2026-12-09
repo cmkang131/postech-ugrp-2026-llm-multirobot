@@ -1,0 +1,11 @@
+{
+  "fault_mode": "robot_link_moves",
+  "robot_idx": 1,
+  "delay_s": 20.0,
+  "start_moves": 0,
+  "end_moves": 10,
+  "step_s": 3.0,
+  "hybrid_heartbeat_s": null,
+  "inner_launcher": "run_chen2d.py",
+  "fault_3r_launch_py_sha256": "753eeecb305c96c1ae130090cec9a1c6fe32b6c88edcf7407227ea38a47389a8"
+}

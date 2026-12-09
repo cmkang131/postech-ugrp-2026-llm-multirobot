@@ -1,0 +1,229 @@
+group,model,robots,map_set,structure,k,seed,success,delivery_ratio,calls,total_output_tokens,total_tokens,stop_reason,folder
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,0,0,0.0833,14,226209,285589,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,1,0,0.0,9,147456,165897,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,10,0,0.0,9,147456,165258,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,11,1,1.0,8,104451,146249,complete,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,2,0,0.1667,12,196608,224511,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,3,0,0.0,13,212992,244829,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,4,1,1.0,9,125917,157176,complete,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,5,0,0.4167,24,386718,487620,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,6,0,0.0833,14,228816,261795,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,7,1,1.0,19,258279,366487,complete,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,8,0,0.0,9,147456,165339,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,CMAS,12,9,0,0.4167,17,271927,350998,failure output limit,rd1-super-4x3-CMAS
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,0,1,1.0,34,484286,739763,complete,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,1,1,1.0,38,516654,846101,complete,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,10,1,1.0,23,300840,474297,complete,rdg6-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,11,1,1.0,33,455019,643526,complete,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,2,1,1.0,14,184592,255595,complete,rdg6-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,3,0,0.0833,22,312785,410017,failure output limit,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,4,1,1.0,23,248748,400504,complete,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,5,0,0.4167,72,1128017,1673645,failure output limit,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,6,1,1.0,25,326035,499452,complete,rdg6-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,7,1,1.0,53,664692,1145402,complete,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,8,1,1.0,29,385332,612209,complete,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k6,6,9,0,0.6667,40,557284,868117,failure output limit,rdg6b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,0,1,1.0,44,544424,847974,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,1,1,1.0,70,805697,1333497,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,10,1,1.0,58,652361,1124340,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,11,1,1.0,34,300342,495302,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,2,1,1.0,52,544182,882738,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,3,1,1.0,88,1108541,1945299,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,4,1,1.0,67,699331,1095991,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,5,1,1.0,57,665162,1121673,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,6,1,1.0,98,1070906,2151745,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,7,1,1.0,38,463985,717388,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,8,1,1.0,79,961625,1654916,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k3,3,9,1,1.0,81,1014058,1727092,complete,rd1-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,0,1,1.0,47,497172,753760,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,1,1,1.0,69,665164,1298947,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,10,1,1.0,71,725081,1266777,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,11,1,1.0,94,951992,1551553,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,2,1,1.0,62,626771,1035124,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,3,1,1.0,74,706849,1357541,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,4,1,1.0,60,570536,917406,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,5,1,1.0,43,390587,644258,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,6,1,1.0,78,825459,1410637,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,7,1,1.0,44,449658,743980,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,8,1,1.0,97,998402,1674710,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,GROUP_k2,2,9,1,1.0,74,642872,1266470,complete,rdg2b-super-4x3-GROUP
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,0,1,1.0,102,608705,1282734,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,1,1,1.0,159,1374839,2642031,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,10,1,1.0,136,1259846,2214268,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,11,1,1.0,118,837715,1638296,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,2,1,1.0,119,780283,1661508,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,3,1,1.0,116,893272,1693717,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,4,1,1.0,77,736261,1166516,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,5,1,1.0,103,875323,1541679,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,6,1,1.0,160,1175154,2422856,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,7,1,1.0,99,906133,1441796,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,8,1,1.0,138,1012770,2115084,complete,rd1-super-4x3-OWN
+super_n12_16k,Super 120B,12,scaled:1,OWN,1,9,1,1.0,125,937239,1953956,complete,rd1-super-4x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,0,1,1.0,6,55261,65015,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,1,1,1.0,4,39382,47044,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,10,1,1.0,8,98905,111577,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,11,1,1.0,10,137704,151195,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,2,1,1.0,4,54112,61420,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,3,1,1.0,7,86030,97207,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,4,1,1.0,5,70297,78344,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,5,1,1.0,8,95886,108575,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,6,1,1.0,6,75191,84052,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,7,1,1.0,5,50441,61345,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,8,1,1.0,6,82385,90025,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,CMAS,3,9,1,1.0,4,43487,51035,complete,rfd2-super-1x3-CMAS
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,0,1,1.0,37,478843,559590,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,1,1,1.0,24,304974,350050,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,10,1,1.0,18,192378,226879,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,11,1,1.0,31,400912,461381,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,2,1,1.0,18,210192,243592,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,3,1,1.0,25,283685,335433,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,4,1,1.0,24,293658,337014,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,5,1,1.0,16,180553,208796,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,6,1,1.0,27,317983,373790,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,7,1,1.0,20,216431,257798,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,8,1,1.0,22,264018,316123,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,OWN,1,9,1,1.0,32,414840,480538,complete,rfd2-super-1x3-OWN
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,0,1,1.0,30,205834,288409,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,1,1,1.0,33,308839,399084,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,10,1,1.0,18,153954,201638,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,11,1,1.0,46,424407,566552,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,2,1,1.0,29,255471,324225,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,3,1,1.0,13,123908,152820,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,4,1,1.0,19,156563,197531,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,5,1,1.0,20,204801,253648,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,6,1,1.0,46,496315,628024,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,7,1,1.0,45,480937,624442,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,8,1,1.0,26,278419,354203,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,DMAS,1,9,1,1.0,34,328755,421955,complete,rfd2-super-1x3-DMAS
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,0,1,1.0,21,184439,228914,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,1,1,1.0,17,137743,175212,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,10,1,1.0,23,178147,234905,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,11,1,1.0,23,194361,247138,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,2,1,1.0,19,168581,209258,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,3,1,1.0,18,158263,198928,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,4,1,1.0,19,173005,213043,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,5,1,1.0,26,280478,333393,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,6,1,1.0,29,262707,332712,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,7,1,1.0,19,184516,226284,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,8,1,1.0,19,173824,213582,complete,intent-super-1x3-INTENT
+super_n3_far2,Super 120B,3,scaled:far2,INTENT,1,9,1,1.0,33,296118,373959,complete,intent-super-1x3-INTENT
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,0,1,1.0,2,12831,14326,complete,rd1-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,1,1,1.0,3,12803,15533,complete,rd1-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,10,1,1.0,2,8389,10346,complete,rdx-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,11,1,1.0,2,7406,8945,complete,rdx-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,2,1,1.0,2,12251,13747,complete,rd1-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,3,1,1.0,2,16703,18608,complete,rd1-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,4,1,1.0,2,20407,21853,complete,rd1-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,5,1,1.0,2,9125,10955,complete,rd1-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,6,1,1.0,3,25680,27918,complete,rdx-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,7,1,1.0,1,6244,6935,complete,rdx-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,8,1,1.0,4,35733,41033,complete,rdx-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,CMAS,3,9,1,1.0,1,8816,9517,complete,rdx-super-1x3-CMAS
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,0,1,1.0,3,24706,26881,complete,sw16A-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,1,1,1.0,6,41026,47013,complete,sw16A-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,10,1,1.0,7,56666,63370,complete,sw16B-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,11,1,1.0,7,43418,49129,complete,sw16B-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,2,1,1.0,10,77278,87637,complete,sw16A-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,3,1,1.0,14,183536,196649,complete,sw16A-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,4,1,1.0,8,77799,85036,complete,sw16A-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,5,1,1.0,4,40057,42825,complete,sw16A-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,6,1,1.0,4,43068,45956,complete,sw16B-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,7,1,1.0,3,25703,27946,complete,sw16B-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,8,1,1.0,6,50161,56276,complete,sw16B-super-1x3-OWN
+super_n3_s1,Super 120B,3,scaled:1,OWN,1,9,1,1.0,3,13224,15436,complete,sw16B-super-1x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,0,0,0.3333,40,170827,519278,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,1,0,0.1667,16,69758,147230,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,10,0,0.3333,26,103353,291346,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,11,0,0.9167,41,135756,700994,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,2,1,1.0,87,317500,1548597,complete,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,3,0,0.3333,50,194103,856778,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,4,1,1.0,30,93263,459065,complete,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,5,1,1.0,67,235409,1294452,complete,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,6,0,0.75,96,374114,1808464,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,7,0,0.5,57,230650,1319066,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,8,0,0.8333,38,123309,736694,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,CMAS,12,9,0,0.75,35,118425,616726,Syntactic Error,rd1-bolt-4x3-CMAS
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,0,1,1.0,175,500205,2870571,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,1,1,1.0,141,386679,1976045,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,10,1,1.0,133,349808,1629245,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,11,1,1.0,120,349296,1633819,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,2,0,0.9167,132,353908,1629468,no actions proposed,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,3,1,1.0,274,777566,6105529,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,4,1,1.0,161,449765,2524202,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,5,0,0.8333,157,401940,2030995,Syntactic Error,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,6,1,1.0,137,407460,1672239,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,7,1,1.0,134,383437,1738795,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,8,1,1.0,197,527065,3419088,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,GROUP,3,9,1,1.0,181,502244,2606510,complete,rd1-bolt-4x3-GROUP
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,0,1,1.0,284,359936,2939102,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,1,1,1.0,299,371958,3017804,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,10,1,1.0,300,375416,3010847,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,11,1,1.0,114,135681,688575,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,2,1,1.0,202,234450,1528127,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,3,1,1.0,476,611566,6783354,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,4,1,1.0,181,236955,1411184,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,5,1,1.0,441,515309,5989037,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,6,1,1.0,275,347905,2529836,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,7,1,1.0,271,327508,2564038,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,8,1,1.0,261,332556,2526140,complete,rd1-bolt-4x3-OWN
+bolt_n12_s1,Bolt 4B,12,scaled:1,OWN,1,9,1,1.0,315,343532,3340749,complete,rd1-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,0,0,0.5833,45,181712,864746,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,1,0,0.4167,33,162787,616251,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,10,0,0.5833,90,381253,2123438,failure over token length limit,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,11,0,0.4167,38,171430,859584,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,2,0,0.6667,32,129201,561678,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,3,0,0.375,24,101000,247336,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,4,0,0.4583,24,98704,316782,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,5,0,0.75,67,266454,1674309,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,6,0,0.7083,63,270531,1141072,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,7,0,0.4167,40,168303,560770,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,8,0,0.4583,54,237761,1283487,Syntactic Error,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,CMAS,12,9,0,0.3333,63,273038,1619527,failure over token length limit,h12c16-bolt-4x3-CMAS
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,0,0,0.75,263,722894,6763499,failure over token length limit,h12g16b-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,1,0,0.75,253,840337,6304712,failure over token length limit,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,10,1,1.0,255,662781,5686285,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,11,0,0.7917,178,513874,4121816,failure over token length limit,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,2,1,1.0,206,566247,3644139,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,3,1,1.0,272,671890,5598911,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,4,1,1.0,275,710269,6204100,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,5,1,1.0,174,510213,3290374,complete,h12g16b-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,6,1,1.0,202,535659,3299796,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,7,0,0.9583,197,548490,4180858,no actions proposed,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,8,1,1.0,249,628988,6436591,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP,3,9,1,1.0,295,846288,6960194,complete,h12g16-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,0,1,1.0,316,415447,3970553,complete,h12o16b-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,1,1,1.0,481,635726,8614989,complete,h12o16-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,10,1,1.0,388,505946,4778303,complete,h12o16-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,11,1,1.0,508,627301,8550054,complete,h12o16b-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,2,1,1.0,308,388626,4188603,complete,h12o16-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,3,1,1.0,335,377174,4591643,complete,h12o16b-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,4,1,1.0,449,600327,6746271,complete,h12o16-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,5,1,1.0,317,409152,3560106,complete,h12o16b-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,6,1,1.0,325,403478,4238787,complete,h12o16-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,7,1,1.0,214,291616,2161014,complete,h12o16b-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,8,1,1.0,348,437059,4720776,complete,h12o16b-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN,1,9,0,0.9167,604,885974,14662244,failure over token length limit,h12o16-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,0,0,0.875,259,782995,6173700,failure over token length limit,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,1,0,0.8333,265,830943,6420996,failure over token length limit,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,10,0,0.9167,317,798966,7547659,environment step ceiling,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,11,0,0.7917,209,609525,5034946,failure over token length limit,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,2,1,1.0,157,402690,2284287,complete,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,3,1,1.0,184,515370,3833623,complete,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,4,1,1.0,220,570665,3770637,complete,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,5,0,0.9583,150,364100,2415710,no actions proposed,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,6,1,1.0,147,371186,2178523,complete,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,7,1,1.0,236,612056,5149930,complete,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,8,0,0.7083,266,789919,6604440,failure over token length limit,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,GROUP-dp,3,9,0,0.8333,293,817513,7323951,failure over token length limit,h12g16dp-bolt-4x3-GROUP
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,0,1,1.0,602,842534,12752948,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,1,1,1.0,377,506128,5478417,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,10,1,1.0,284,386989,3080527,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,11,0,0.875,777,1087257,18288476,planning round ceiling,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,2,1,1.0,344,393274,3897359,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,3,1,1.0,264,291746,2659539,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,4,1,1.0,570,724635,10132257,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,5,1,1.0,444,548279,7565352,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,6,1,1.0,388,487492,5415794,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,7,1,1.0,308,399755,3884675,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,8,1,1.0,539,692997,9367782,complete,h12o16dp-bolt-4x3-OWN
+bolt_n12_h12,Bolt 4B,12,scaled:2,OWN-dp,1,9,1,1.0,430,607674,6735031,complete,h12o16dp-bolt-4x3-OWN

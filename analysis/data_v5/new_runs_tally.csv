@@ -1,0 +1,18 @@
+folder,model,size,framework,max_output_tokens,reasoning_setting,episode_dirs,unfinished,infra_excluded,n,successes,wilson_lo,wilson_hi,mean_dr,median_calls,median_makespan_s,median_makespan_success_s,n_switched,median_switch_s,door_skips_per_ep,median_output_tokens,median_reasoning_tokens,stop_reasons
+me11-4x3-16k-CMAS,or/meta/muse-ember-1.1:free,4x3,CMAS,16384,default,12,0,0,12,3,0.089,0.532,0.25,9.0,,,0,,,148141.5,147438.0,failure output limit:9; complete:3
+me11-4x3-16k-GROUP,or/meta/muse-ember-1.1:free,4x3,GROUP,16384,default,12,0,0,12,11,0.646,0.985,0.9306,22.0,,,0,,,237234.0,233690.5,complete:11; Syntactic Error:1
+me11-4x3-16k-OWN,or/meta/muse-ember-1.1:free,4x3,OWN,16384,default,5,2,0,3,3,0.439,1.0,1.0,101,,,0,,,1370076,1360674,complete:3
+bd20k-super-5x3-CMAS,nim/nvidia/nemotron-3.5-super-vl-120b-a12b,5x3,CMAS,20480,default,12,0,0,12,11,0.646,0.985,0.9444,12.5,,,0,,,230034.0,227984.0,complete:11; failure output limit:1
+bd20k-super-4x3-CMAS,nim/nvidia/nemotron-3.5-super-vl-120b-a12b,4x3,CMAS,20480,default,12,0,0,12,10,0.552,0.953,0.8542,14.5,,,0,,,262790.0,258884.0,complete:10; failure output limit:2
+bd20k-superor-4x3-CMAS,or/nvidia/nemotron-3.5-super-vl:free,4x3,CMAS,20480,default,12,0,0,12,9,0.468,0.911,0.7917,9.0,,,0,,,184320.0,184310.0,complete:9; failure output limit:3
+bd12k-ultra-4x3-GROUP,nim/nvidia/nemotron-3-ultra-550b-a55b,4x3,GROUP,12288,default,12,3,0,9,4,0.189,0.733,0.6019,66,,,0,,,681627,680596,failure output limit:5; complete:4
+bd12k-super-4x3-GROUP,nim/nvidia/nemotron-3.5-super-vl-120b-a12b,4x3,GROUP,12288,default,12,0,0,12,1,0.015,0.354,0.5903,82.0,,,0,,,845716.0,842679.5,failure output limit:11; complete:1
+bd12k-super-4x3-OWN,nim/nvidia/nemotron-3.5-super-vl-120b-a12b,4x3,OWN,12288,default,12,0,0,12,12,0.758,1.0,1.0,165.5,,,0,,,1235700.0,1233156.5,complete:12
+roi3v2-none-bolt-1x3-CMAS,nim/nvidia/nemotron-3.5-bolt-e4b,1x3,CMAS,16384,default,12,0,0,12,11,0.646,0.985,0.9861,7.0,257.7,257.7,0,,0.67,17048.5,14942.5,complete:11; Syntactic Error:1
+roi3v2-none-bolt-1x3-OWN,nim/nvidia/nemotron-3.5-bolt-e4b,1x3,OWN,16384,default,12,0,0,12,12,0.758,1.0,1.0,17.5,277.4,277.4,0,,2.33,31319.5,30470.5,complete:12
+roi3v2-none-bolt-1x3-HYBRID,nim/nvidia/nemotron-3.5-bolt-e4b,1x3,CMAS,16384,default,12,0,0,12,10,0.552,0.953,0.9722,6.5,233.8,233.8,0,,0.5,14526.0,12778.0,complete:10; no actions proposed:2
+roi3v2-none-ultra-1x3-CMAS,nim/nvidia/nemotron-3-ultra-550b-a55b,1x3,CMAS,16384,default,12,0,0,12,12,0.758,1.0,1.0,3.0,530.1,530.1,0,,0.42,18952.5,18446.5,complete:12
+roi3v2-none-ultra-1x3-OWN,nim/nvidia/nemotron-3-ultra-550b-a55b,1x3,OWN,16384,default,12,0,0,12,12,0.758,1.0,1.0,13.5,1249.2,1249.2,0,,4.67,119767.5,119158.5,complete:12
+roi3v2-none-ultra-1x3-HYBRID,nim/nvidia/nemotron-3-ultra-550b-a55b,1x3,CMAS,16384,default,5,2,0,3,3,0.439,1.0,1.0,3,843.5,843.5,0,,0.33,20464,19647,complete:3
+roi3v2-none-glm53-1x3-CMAS,nim/z-ai/glm-5.3-flash,1x3,CMAS,16384,default,12,0,0,12,12,0.758,1.0,1.0,3.0,1138.6,1138.6,0,,0.08,28303.0,27825.0,complete:12
+roi3v2-none-glm53-1x3-OWN,nim/z-ai/glm-5.3-flash,,,16384,default,2,2,0,0,0,0.0,0.0,,,,,0,,,,,

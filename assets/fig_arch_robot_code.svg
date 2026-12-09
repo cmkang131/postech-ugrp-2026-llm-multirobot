@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120pt" height="720pt" viewBox="0 0 1120 720">
+<rect x="0" y="0" width="1120" height="720" fill="#FFFFFF"/>
+<text x="14.00" y="30.00" font-family="NanumBarunGothic" font-size="15" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">로봇·코드 아키텍처: LLM 계획 → 비동기 실행기 → 2D/3D 이중 백엔드 → 실물 MasterPi</text>
+<text x="14.00" y="48.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">고정폭 글자 = 실제 소스 파일 · 파란 실선 = 계획·명령 흐름 · 붉은 점선 = 결함 주입·폴백 · † = 논문 원고에만 있는 수치</text>
+<text x="14.00" y="712.00" font-family="NanumBarunGothic" font-size="8.5" fill="#4B5563" text-anchor="start" xml:space="preserve">출처: A·B·C-2D = ugrp-b1h,  C-3D = 20261123-phase3/rooms3 · exec/harness,  D = sim2real-work/repo/real_robot.  근거표: arch/verified_robot_code_tasks.md</text>
+<rect x="12.00" y="66.00" width="388.00" height="306.00" rx="0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="5,3"/>
+<text x="21.00" y="81.00" font-family="NanumBarunGothic" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="start" xml:space="preserve">A. LLM Coordination &amp; Protocol</text>
+<rect x="444.00" y="66.00" width="320.00" height="306.00" rx="0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="5,3"/>
+<text x="453.00" y="81.00" font-family="NanumBarunGothic" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="start" xml:space="preserve">B. Async Runtime &amp; Fault Harness</text>
+<path d="M828,66 H1108 V690 H588 V384 H828 Z" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="5,3"/>
+<text x="837.00" y="81.00" font-family="NanumBarunGothic" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="start" xml:space="preserve">C. Dual Execution Backend (2D / 3D)</text>
+<rect x="12.00" y="384.00" width="560.00" height="306.00" rx="0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="5,3"/>
+<text x="21.00" y="399.00" font-family="NanumBarunGothic" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="start" xml:space="preserve">D. Physical MasterPi Hardware Bus · ugrp1 / ras1 / ras2</text>
+<circle cx="60.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="33.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="57.74,104.01 37.31,140.33" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="35.26,143.99 35.94,139.10 39.08,140.86" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="51.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="59.15,104.52 52.62,139.35" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="51.85,143.48 50.93,138.63 54.46,139.29" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="69.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="60.85,104.52 67.38,139.35" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="68.15,143.48 65.54,139.29 69.07,138.63" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="87.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="62.26,104.01 82.69,140.33" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="84.74,143.99 80.92,140.86 84.06,139.10" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="121.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="110.00" cy="148.00" r="3.8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="119.97,104.48 111.79,140.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="110.85,144.30 110.12,139.41 113.63,140.21" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="121.00" cy="148.00" r="3.8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="121.00,104.60 121.00,140.00" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="121.00,144.20 119.20,139.60 122.80,139.60" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="132.00" cy="148.00" r="3.8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="122.03,104.48 130.21,140.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="131.15,144.30 128.37,140.21 131.88,139.41" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="159.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="148.00" cy="148.00" r="3.8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="157.97,104.48 149.79,140.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="148.85,144.30 148.12,139.41 151.63,140.21" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="159.00" cy="148.00" r="3.8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="159.00,104.60 159.00,140.00" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="159.00,144.20 157.20,139.60 160.80,139.60" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="170.00" cy="148.00" r="3.8" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="160.03,104.48 168.21,140.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="169.15,144.30 166.37,140.21 169.88,139.41" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="193.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="193.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="193.00,104.60 193.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="193.00,143.40 191.20,138.80 194.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="211.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="211.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="211.00,104.60 211.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="211.00,143.40 209.20,138.80 212.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="229.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="229.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="229.00,104.60 229.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="229.00,143.40 227.20,138.80 230.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="247.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="247.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="247.00,104.60 247.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="247.00,143.40 245.20,138.80 248.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="270.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="282.71,104.42 272.46,139.55" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="271.29,143.58 270.85,138.66 274.30,139.67" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="284.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="284.00,104.60 284.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="284.00,143.40 282.20,138.80 285.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="298.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="285.29,104.42 295.54,139.55" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="296.71,143.58 293.70,139.67 297.15,138.66" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="284.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="354.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="354.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="354.00,104.60 354.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="354.00,143.40 352.20,138.80 355.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="368.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="368.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="368.00,104.60 368.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="368.00,143.40 366.20,138.80 369.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<circle cx="382.00" cy="100.00" r="4.6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.1"/>
+<circle cx="382.00" cy="148.00" r="4.6" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="382.00,104.60 382.00,139.20" fill="none" stroke="#1E40AF" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="382.00,143.40 380.20,138.80 383.80,138.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<polyline points="308.00,128.00 341.00,128.00" fill="none" stroke="#991B1B" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="3,2"/>
+<polygon points="347.00,128.00 341.00,130.30 341.00,125.70" fill="#991B1B" stroke="none" stroke-width="0"/>
+<text x="327.50" y="122.00" font-family="DejaVu Sans Mono" font-size="10" fill="#991B1B" text-anchor="middle" xml:space="preserve">T &gt; τ</text>
+<text x="60.00" y="170.00" font-family="DejaVu Sans Mono" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle" xml:space="preserve">CMAS</text>
+<text x="60.00" y="184.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">1 writer → N</text>
+<text x="140.00" y="170.00" font-family="DejaVu Sans Mono" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle" xml:space="preserve">GROUP</text>
+<text x="140.00" y="184.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">G writers × k</text>
+<text x="220.00" y="170.00" font-family="DejaVu Sans Mono" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle" xml:space="preserve">OWN</text>
+<text x="220.00" y="184.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">N writers</text>
+<text x="326.00" y="170.00" font-family="DejaVu Sans Mono" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle" xml:space="preserve">HYBRID</text>
+<text x="326.00" y="184.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">CMAS → OWN, one-way</text>
+<text x="326.00" y="198.00" font-family="NanumBarunGothic" font-size="10" fill="#991B1B" text-anchor="middle" xml:space="preserve">τ = 30 / 120 / 600 s (env)</text>
+<text x="22.00" y="216.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">LLM.py · role_models.py · or_route.py</text>
+<polyline points="22.00,220.00 22.00,224.00 388.00,224.00 388.00,220.00" fill="none" stroke="#1F2937" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="22.00" y="256.00" width="172.00" height="74.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="29.00" y="273.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Prompt builder</text>
+<text x="29.00" y="288.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">board split · history</text>
+<text x="29.00" y="303.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">repairs/writer = 2</text>
+<text x="29.00" y="318.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">matched_protocol.py</text>
+<rect x="216.00" y="256.00" width="172.00" height="74.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="223.00" y="273.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Plan parser (JSON)</text>
+<text x="223.00" y="288.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">move(box_c, square[r,c])</text>
+<text x="223.00" y="303.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">H ≤ 5 steps / robot†</text>
+<text x="223.00" y="318.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">plan_parse.py</text>
+<polyline points="80.00,256.00 80.00,230.50" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="80.00,224.00 82.60,231.00 77.40,231.00" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="86.00" y="238.00" font-family="NanumBarunGothic" font-size="10" fill="#1E40AF" text-anchor="start" xml:space="preserve">prompt</text>
+<polyline points="330.00,224.00 330.00,249.50" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="330.00,256.00 327.40,249.00 332.60,249.00" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="336.00" y="238.00" font-family="NanumBarunGothic" font-size="10" fill="#1E40AF" text-anchor="start" xml:space="preserve">reply</text>
+<rect x="456.00" y="88.00" width="296.00" height="56.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="463.00" y="105.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Role-model launcher</text>
+<text x="745.00" y="105.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="end" xml:space="preserve">wraps run_chen2d.py</text>
+<text x="463.00" y="120.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">leader / member → model id</text>
+<text x="463.00" y="135.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">mix_launch.py</text>
+<rect x="456.00" y="156.00" width="296.00" height="56.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="463.00" y="173.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Sync round loop</text>
+<text x="463.00" y="188.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">run_rounds · H-step plan + repair</text>
+<text x="463.00" y="203.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">horizon.py · episode.py</text>
+<rect x="456.00" y="228.00" width="296.00" height="58.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="463.00" y="245.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Async event clock</text>
+<text x="463.00" y="260.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">step_s = 3.0 s · wake = event · sha256 order</text>
+<text x="463.00" y="275.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">async_launch.py</text>
+<rect x="456.00" y="306.00" width="296.00" height="58.00" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.1"/>
+<text x="463.00" y="323.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="start" xml:space="preserve">Fault injector (move-indexed)</text>
+<text x="463.00" y="338.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">poffm4 · link1m · hw2m4</text>
+<text x="463.00" y="353.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">fault_3r_launch.py</text>
+<polyline points="560.00,228.00 560.00,218.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="560.00,212.00 562.60,219.00 557.40,219.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="566.00" y="224.50" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">patches run_rounds</text>
+<polyline points="560.00,306.00 560.00,292.50" fill="none" stroke="#991B1B" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<polygon points="560.00,286.00 562.60,293.00 557.40,293.00" fill="#991B1B" stroke="none" stroke-width="0"/>
+<text x="566.00" y="299.50" font-family="NanumBarunGothic" font-size="10" fill="#991B1B" text-anchor="start" xml:space="preserve">fault hooks</text>
+<polyline points="388.00,270.00 449.50,270.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="456.00,270.00 449.00,272.60 449.00,267.40" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="422.00" y="265.00" font-family="NanumBarunGothic" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">plan</text>
+<polyline points="456.00,280.00 424.00,280.00 424.00,356.00 108.00,356.00 108.00,336.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="108.00,330.00 110.60,337.00 105.40,337.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="250.00" y="351.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">board · history</text>
+<rect x="840.00" y="92.00" width="256.00" height="206.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="847.00" y="109.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">rooms-doors grid simulator</text>
+<text x="847.00" y="124.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">rooms_doors.py · map_sets.py</text>
+<polyline points="875.00,134.00 1061.00,134.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="875.00,196.00 1061.00,196.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="875.00,134.00 875.00,196.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="1061.00,134.00 1061.00,196.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="937.00,134.00 937.00,157.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="937.00,173.00 937.00,196.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="932.00" y="160.00" width="10.00" height="10.00" rx="0" fill="none" stroke="#475569" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+<polyline points="999.00,134.00 999.00,157.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="999.00,173.00 999.00,196.00" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="994.00" y="160.00" width="10.00" height="10.00" rx="0" fill="none" stroke="#475569" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+<circle cx="1043.00" cy="150.00" r="5.5" fill="none" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="983.00" cy="150.00" r="5.5" fill="none" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="891.00" cy="180.00" r="5.5" fill="none" stroke="#1F2937" stroke-width="1.0"/>
+<rect x="888.50" y="145.50" width="9.00" height="9.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.7"/>
+<rect x="948.50" y="145.50" width="9.00" height="9.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.7"/>
+<rect x="1010.50" y="175.50" width="9.00" height="9.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.7"/>
+<circle cx="923.00" cy="180.00" r="4.2" fill="#1F2937" stroke="#1F2937" stroke-width="0.6"/>
+<circle cx="985.00" cy="180.00" r="4.2" fill="#1F2937" stroke="#1F2937" stroke-width="0.6"/>
+<circle cx="1047.00" cy="180.00" r="4.2" fill="#1F2937" stroke="#1F2937" stroke-width="0.6"/>
+<polyline points="893.00,156.00 893.00,165.00 924.00,165.00" fill="none" stroke="#1E40AF" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="931.00,165.00 925.00,167.20 925.00,162.80" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="847.00" y="222.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">1×3 … 6×3 grids · 3–18 robots†</text>
+<text x="847.00" y="237.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">door cap = 1 · plan-order priority</text>
+<text x="847.00" y="252.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">box on a door: receiver moves it</text>
+<text x="847.00" y="267.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">--door-priority hash (opt.)</text>
+<text x="847.00" y="285.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">scaled:1 · scaled:2 · far2 · h12</text>
+<polyline points="752.00,172.00 833.50,172.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="840.00,172.00 833.00,174.60 833.00,169.40" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="796.00" y="167.00" font-family="NanumBarunGothic" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">step</text>
+<polyline points="840.00,198.00 758.50,198.00" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="752.00,198.00 759.00,195.40 759.00,200.60" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="796.00" y="193.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">board</text>
+<text x="600.00" y="400.00" font-family="NanumBarunGothic" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="start" xml:space="preserve">3D MuJoCo 3.16.0 · closed control loop</text>
+<rect x="766.00" y="408.00" width="330.00" height="44.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="773.00" y="425.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">BoxNet step (sync)</text>
+<text x="1089.00" y="425.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="end" xml:space="preserve">perceived ↔ referee</text>
+<text x="773.00" y="440.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">rooms3/steps.py · runtime.py</text>
+<polyline points="1046.00,298.00 1046.00,401.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="1046.00,408.00 1043.40,401.00 1048.60,401.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="1038.00" y="330.00" font-family="DejaVu Sans Mono" font-size="10" fill="#111827" text-anchor="end" xml:space="preserve">rooms3/convert.py</text>
+<text x="1038.00" y="345.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="end" xml:space="preserve">2D board → MJCF, byte-matched</text>
+<text x="1038.00" y="360.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="end" xml:space="preserve">seeds 0 / 3 / 6</text>
+<rect x="610.00" y="408.00" width="126.00" height="72.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="617.00" y="425.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Ceiling ArUco ×2</text>
+<text x="617.00" y="440.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">pose err ≤ 6.6 mm</text>
+<text x="617.00" y="455.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">camera_rig.py</text>
+<rect x="610.00" y="512.00" width="126.00" height="72.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="617.00" y="529.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Wrist RGB</text>
+<text x="617.00" y="544.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">seg5_v1, no training</text>
+<text x="617.00" y="559.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">seg_frontend_v1.py</text>
+<rect x="766.00" y="470.00" width="146.00" height="44.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="773.00" y="487.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">SurveyApproach</text>
+<text x="773.00" y="502.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">approach_survey_v1.py</text>
+<rect x="766.00" y="528.00" width="146.00" height="58.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="773.00" y="545.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">CPU ACT · GraspActor</text>
+<text x="773.00" y="560.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">gseg-step4000</text>
+<text x="773.00" y="575.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">grasp_act_policy.py</text>
+<rect x="766.00" y="600.00" width="146.00" height="44.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="773.00" y="617.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">ReleaseCodeV1</text>
+<text x="773.00" y="632.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">release_code_v1.py</text>
+<rect x="950.00" y="470.00" width="146.00" height="174.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="957.00" y="487.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">MasterPi MJCF ×3</text>
+<text x="957.00" y="502.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">30 actuators</text>
+<text x="957.00" y="517.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">per robot: 4 wheel,</text>
+<text x="957.00" y="532.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">4 arm joint, 2 finger</text>
+<text x="957.00" y="547.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">box 34×40×32 mm</text>
+<text x="957.00" y="562.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">30 g, free joint</text>
+<text x="957.00" y="577.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">rooms3/scene.py</text>
+<text x="957.00" y="592.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">rooms3/motors.py</text>
+<polyline points="736.00,430.00 759.50,430.00" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="766.00,430.00 759.00,432.60 759.00,427.40" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="751.00" y="425.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">pose</text>
+<polyline points="839.00,452.00 839.00,463.50" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="839.00,470.00 836.40,463.00 841.60,463.00" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="845.00" y="465.00" font-family="NanumBarunGothic" font-size="10" fill="#1E40AF" text-anchor="start" xml:space="preserve">move request</text>
+<polyline points="839.00,514.00 839.00,521.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="839.00,528.00 836.40,521.00 841.60,521.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<polyline points="839.00,586.00 839.00,593.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="839.00,600.00 836.40,593.00 841.60,593.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<polyline points="736.00,556.00 759.50,556.00" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="766.00,556.00 759.00,558.60 759.00,553.40" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="751.00" y="551.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">mask</text>
+<polyline points="912.00,492.00 931.00,492.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="912.00,622.00 931.00,622.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="912.00,557.00 931.00,557.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="931.00,492.00 931.00,622.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="931.00,557.00 943.50,557.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="950.00,557.00 943.00,559.60 943.00,554.40" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<polyline points="1023.00,644.00 1023.00,674.00 598.00,674.00 598.00,444.00 603.50,444.00" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="610.00,444.00 603.00,446.60 603.00,441.40" fill="#1F2937" stroke="none" stroke-width="0"/>
+<polyline points="598.00,548.00 603.50,548.00" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="610.00,548.00 603.00,550.60 603.00,545.40" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="700.00" y="669.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">render · joint state (closed loop)</text>
+<rect x="24.00" y="436.00" width="96.00" height="84.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="31.00" y="453.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Host laptop</text>
+<text x="31.00" y="468.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">ACT · approach</text>
+<text x="31.00" y="483.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">· release</text>
+<text x="31.00" y="498.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">adapter.py</text>
+<rect x="168.00" y="436.00" width="96.00" height="84.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="175.00" y="453.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">RPi 4B</text>
+<text x="175.00" y="468.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">server.py</text>
+<text x="175.00" y="483.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">executor.py</text>
+<text x="175.00" y="498.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">boards.py</text>
+<rect x="312.00" y="436.00" width="96.00" height="84.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="319.00" y="453.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">STM32 board</text>
+<text x="319.00" y="468.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">I2C bus 1</text>
+<text x="319.00" y="483.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">motor reg 31–34</text>
+<text x="319.00" y="498.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">servo reg 40</text>
+<rect x="456.00" y="436.00" width="104.00" height="84.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="463.00" y="453.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Actuators</text>
+<text x="463.00" y="468.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">4 mecanum</text>
+<text x="463.00" y="483.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">4 joint + gripper</text>
+<text x="463.00" y="498.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">wrist cam</text>
+<polyline points="120.00,474.00 161.50,474.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="168.00,474.00 161.00,476.60 161.00,471.40" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="144.00" y="456.00" font-family="DejaVu Sans Mono" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">TCP</text>
+<text x="144.00" y="469.00" font-family="DejaVu Sans Mono" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">JSON</text>
+<text x="144.00" y="489.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">4+4+5</text>
+<polyline points="264.00,474.00 305.50,474.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="312.00,474.00 305.00,476.60 305.00,471.40" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="288.00" y="456.00" font-family="DejaVu Sans Mono" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">I2C</text>
+<text x="288.00" y="469.00" font-family="DejaVu Sans Mono" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">0x7A</text>
+<text x="288.00" y="489.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">5 ms</text>
+<polyline points="408.00,474.00 449.50,474.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="456.00,474.00 449.00,476.60 449.00,471.40" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="432.00" y="456.00" font-family="DejaVu Sans Mono" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">PWM</text>
+<text x="432.00" y="469.00" font-family="DejaVu Sans Mono" font-size="10" fill="#1E40AF" text-anchor="middle" xml:space="preserve">speed</text>
+<polyline points="508.00,436.00 508.00,422.00 72.00,422.00 72.00,429.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="72.00,436.00 69.40,429.00 74.60,429.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="500.00" y="417.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="end" xml:space="preserve">wrist RGB 640×480 → camera_warp.py</text>
+<rect x="24.00" y="566.00" width="186.00" height="58.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="31.00" y="583.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Per-robot profile</text>
+<text x="31.00" y="598.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">configs/real_robot/</text>
+<text x="31.00" y="613.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">ugrp1.json · ras2.json</text>
+<rect x="232.00" y="566.00" width="184.00" height="74.00" rx="3" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+<text x="239.00" y="583.00" font-family="NanumBarunGothic" font-size="11" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">Bench (ugrp1)</text>
+<text x="239.00" y="598.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">84 trials · pulse ≤ 0.15 s</text>
+<text x="239.00" y="613.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">30 mm cube · 0 lifts†</text>
+<text x="239.00" y="628.00" font-family="DejaVu Sans Mono" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">ugrp1_t03_camera_bench</text>
+<polyline points="508.00,520.00 508.00,548.00 324.00,548.00 324.00,559.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<polygon points="324.00,566.00 321.40,559.00 326.60,559.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="416.00" y="543.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="middle" xml:space="preserve">measured motion</text>
+<polyline points="232.00,595.00 216.50,595.00" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<polygon points="210.00,595.00 217.00,592.40 217.00,597.60" fill="#1F2937" stroke="none" stroke-width="0"/>
+<polyline points="60.00,566.00 60.00,526.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<polygon points="60.00,520.00 62.60,527.00 57.40,527.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="66.00" y="548.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">vision</text>
+<polyline points="190.00,566.00 190.00,526.50" fill="none" stroke="#1F2937" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<polygon points="190.00,520.00 192.60,527.00 187.40,527.00" fill="#1F2937" stroke="none" stroke-width="0"/>
+<text x="196.00" y="548.00" font-family="NanumBarunGothic" font-size="10" fill="#4B5563" text-anchor="start" xml:space="preserve">wheels · servos</text>
+<rect x="426.00" y="574.00" width="140.00" height="94.00" rx="0" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<polyline points="432.00,584.50 454.00,584.50" fill="none" stroke="#1E40AF" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="460.00" y="588.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">plan / command</text>
+<polyline points="432.00,598.50 454.00,598.50" fill="none" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="460.00" y="602.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">data / state</text>
+<polyline points="432.00,612.50 454.00,612.50" fill="none" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<text x="460.00" y="616.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">calibration</text>
+<polyline points="432.00,626.50 454.00,626.50" fill="none" stroke="#991B1B" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="4,2.5"/>
+<text x="460.00" y="630.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">fault / fallback</text>
+<text x="432.00" y="646.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">† paper-only value</text>
+<text x="432.00" y="660.00" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">mono = source file</text>
+</svg>

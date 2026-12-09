@@ -1,0 +1,11 @@
+class_id,model_class,label_kr,protocol,finished,failed,output_truncation,syntax_json_error,budget_exceeded,stall_deadlock,infeasible_action,pct_output_truncation,pct_syntax_json_error,pct_budget_exceeded,pct_stall_deadlock
+large_reasoning,Large reasoning (Super 120B + Ultra 550B),"대형 추론
+(Super 120B · Ultra 550B)","4x3, 16k",119,33,33,0,0,0,0,100.0,0.0,0.0,0.0
+moe_30b_a3b,30B-A3B MoE (Nano + Lightning),"중형 30B-A3B MoE
+(Nano · Lightning)","4x3, 16k",76,73,58,0,13,2,0,79.45,0.0,17.81,2.74
+small_mid_nontrunc,Small/Mid non-truncating (Bolt 4B + Gemma-4),"소·중형 비절단
+(Bolt 4B · Gemma-4)","4x3, 16k+h12",161,42,0,26,12,4,0,0.0,61.9,28.57,9.52
+sub4b_nonreasoning,"Sub-4B non-reasoning (Llama 3B, Ministral 3B, Gemma-3 4B)","4B 미만 비추론
+(Llama·Ministral·Gemma-3)","1x3, 8k",32,32,0,24,3,5,0,0.0,75.0,9.38,15.62
+sub4b_reasoning,Sub-4B reasoning (LFM-3 1.7B),"1.7B 추론
+(LFM-3 1.7B, 16k)","1x3, 16k",24,24,24,0,0,0,0,100.0,0.0,0.0,0.0

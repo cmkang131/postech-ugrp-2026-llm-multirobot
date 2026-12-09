@@ -1,0 +1,11 @@
+group,k,label,structure,successes,n,n_target,status,success_rate,wilson_lo,wilson_hi,median_calls,q25_calls,q75_calls,mean_dr,q25_dr,q75_dr,median_output_tokens,median_total_tokens,stop_reasons,folders
+ksweep,1,k=1 (OWN),OWN,12,12,12,complete,1.0,0.7575,1.0,118.5,102.75,136.5,1.0,1.0,1.0,899702.5,1677612.5,complete:12,rd1-super-4x3-OWN
+ksweep,2,k=2 (GROUP),GROUP,12,12,12,complete,1.0,0.7575,1.0,70.0,56.75,75.0,1.0,1.0,1.0,654018.0,1266623.5,complete:12,rdg2-super-4x3-GROUP;rdg2b-super-4x3-GROUP
+ksweep,3,k=3 (GROUP),GROUP,12,12,12,complete,1.0,0.7575,1.0,62.5,50.0,79.5,1.0,1.0,1.0,682246.5,1123006.5,complete:12,rd1-super-4x3-GROUP
+ksweep,6,k=6 (GROUP),GROUP,9,12,12,complete,0.75,0.4677,0.9111,31.0,23.0,38.5,0.8472,0.9167,1.0,420175.5,627867.5,complete:9; failure output limit:3,rdg6-super-4x3-GROUP;rdg6b-super-4x3-GROUP
+ksweep,12,k=12 (CMAS),CMAS,3,12,12,complete,0.25,0.0889,0.5323,12.5,9.0,14.75,0.3472,0.0,0.5625,204800.0,234670.0,failure output limit:9; complete:3,rd1-super-4x3-CMAS
+bolt_h12,12,CMAS,CMAS,0,12,12,complete,0.0,0.0,0.2425,42.5,32.75,63.0,0.5139,0.4167,0.6042,176571.0,862165.0,Syntactic Error:10; failure over token length limit:2,h12c16-bolt-4x3-CMAS
+bolt_h12,3,GROUP-dp,GROUP-dp,5,12,12,complete,0.4167,0.1933,0.6805,228.0,177.25,265.25,0.9097,0.8333,1.0,610790.5,5092438.0,failure over token length limit:5; complete:5; environment step ceiling:1; no actions proposed:1,h12g16dp-bolt-4x3-GROUP
+bolt_h12,3,GROUP,GROUP,8,12,12,complete,0.6667,0.3906,0.8619,251.0,200.75,265.25,0.9375,0.9167,1.0,645884.5,5642598.0,complete:8; failure over token length limit:3; no actions proposed:1,h12g16-bolt-4x3-GROUP;h12g16b-bolt-4x3-GROUP
+bolt_h12,1,OWN-dp,OWN-dp,11,12,12,complete,0.9167,0.6461,0.9851,409.0,335.0,546.75,0.9896,1.0,1.0,527203.5,6106724.0,complete:11; planning round ceiling:1,h12o16dp-bolt-4x3-OWN
+bolt_h12,1,OWN,OWN,11,12,12,complete,0.9167,0.6461,0.9851,341.5,316.75,457.0,0.9931,1.0,1.0,426253.0,4656209.5,complete:11; failure over token length limit:1,h12o16-bolt-4x3-OWN;h12o16b-bolt-4x3-OWN

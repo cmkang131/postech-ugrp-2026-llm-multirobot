@@ -1,0 +1,8 @@
+{
+  "door_priority": "hash",
+  "receiver_pause": 0,
+  "priority_rule": "sha256(seed:step:canonical_robot)",
+  "code_version": "a445aebb191f",
+  "sensitivity_py_sha256": "70d1f393abae39471f2134cc04df5b8c306278ca3e85b0e90d7669bde3b57624",
+  "sensitivity_launch_py_sha256": "9ac938f780784fbf46b6cb2993a9e3f9d77dbb1e1889b6d525e91f885964d805"
+}

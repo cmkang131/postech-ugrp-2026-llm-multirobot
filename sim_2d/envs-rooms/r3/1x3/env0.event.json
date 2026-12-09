@@ -1,0 +1,28 @@
+{
+  "env": "rooms",
+  "event_file_version": 3,
+  "seed": 0,
+  "env_sha256": "c4f4475e5dacc439b3967a19e0faa7afd2cc694b1f555b31bb599bfb68a9c286",
+  "colour_counts": {
+    "blue": 2,
+    "red": 2,
+    "green": 2,
+    "purple": 2,
+    "orange": 1
+  },
+  "L": "Agent[0.5, 0.5]",
+  "M": null,
+  "L2": null,
+  "A": null,
+  "A2": null,
+  "D": null,
+  "D2": null,
+  "S": null,
+  "event_step": null,
+  "stratum": null,
+  "member_position": null,
+  "wording": 1,
+  "map_set": "scaled:3",
+  "boxes_per_robot": 3.0,
+  "box_count": 9
+}

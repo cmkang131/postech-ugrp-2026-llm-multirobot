@@ -1,0 +1,4097 @@
+[
+  {
+    "trial": 1,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 19.89,
+    "dy_mm": -0.82,
+    "dyaw_rad": -0.01872,
+    "dyaw_deg": -1.07,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 227.87,
+      "cy": 251.97,
+      "w": 101,
+      "h": 120,
+      "rw": 82.63,
+      "rh": 101.2,
+      "y_bot": 311,
+      "y_top": 192,
+      "area": 7896,
+      "clipped": false,
+      "contact_m": [
+        0.34498,
+        0.03155
+      ],
+      "bearing_rad": 0.13113
+    },
+    "o1": {
+      "cx": 222.05,
+      "cy": 279.25,
+      "w": 103,
+      "h": 123,
+      "rw": 84.31,
+      "rh": 103.62,
+      "y_bot": 340,
+      "y_top": 218,
+      "area": 8256,
+      "clipped": false,
+      "contact_m": [
+        0.32509,
+        0.03237
+      ],
+      "bearing_rad": 0.14985
+    }
+  },
+  {
+    "trial": 2,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -22.17,
+    "dy_mm": 1.09,
+    "dyaw_rad": 0.02094,
+    "dyaw_deg": 1.2,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 222.05,
+      "cy": 279.25,
+      "w": 103,
+      "h": 123,
+      "rw": 84.31,
+      "rh": 103.62,
+      "y_bot": 340,
+      "y_top": 218,
+      "area": 8256,
+      "clipped": false,
+      "contact_m": [
+        0.32509,
+        0.03237
+      ],
+      "bearing_rad": 0.14985
+    },
+    "o1": {
+      "cx": 228.69,
+      "cy": 249.76,
+      "w": 101,
+      "h": 121,
+      "rw": 82.62,
+      "rh": 100.54,
+      "y_bot": 310,
+      "y_top": 190,
+      "area": 7894,
+      "clipped": false,
+      "contact_m": [
+        0.34726,
+        0.03128
+      ],
+      "bearing_rad": 0.12891
+    }
+  },
+  {
+    "trial": 3,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 22.8,
+    "dy_mm": -1.34,
+    "dyaw_rad": -0.02309,
+    "dyaw_deg": -1.32,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 228.64,
+      "cy": 249.02,
+      "w": 101,
+      "h": 119,
+      "rw": 82.82,
+      "rh": 101.39,
+      "y_bot": 308,
+      "y_top": 190,
+      "area": 7835,
+      "clipped": false,
+      "contact_m": [
+        0.34759,
+        0.03128
+      ],
+      "bearing_rad": 0.12889
+    },
+    "o1": {
+      "cx": 221.16,
+      "cy": 279.77,
+      "w": 104,
+      "h": 123,
+      "rw": 84.54,
+      "rh": 103.54,
+      "y_bot": 341,
+      "y_top": 219,
+      "area": 8186,
+      "clipped": false,
+      "contact_m": [
+        0.32479,
+        0.03262
+      ],
+      "bearing_rad": 0.15198
+    }
+  },
+  {
+    "trial": 4,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -21.99,
+    "dy_mm": 1.95,
+    "dyaw_rad": 0.02398,
+    "dyaw_deg": 1.37,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 221.16,
+      "cy": 279.77,
+      "w": 104,
+      "h": 123,
+      "rw": 84.54,
+      "rh": 103.54,
+      "y_bot": 341,
+      "y_top": 219,
+      "area": 8186,
+      "clipped": false,
+      "contact_m": [
+        0.32479,
+        0.03262
+      ],
+      "bearing_rad": 0.15198
+    },
+    "o1": {
+      "cx": 229.08,
+      "cy": 249.36,
+      "w": 101,
+      "h": 120,
+      "rw": 82.84,
+      "rh": 100.63,
+      "y_bot": 309,
+      "y_top": 190,
+      "area": 7892,
+      "clipped": false,
+      "contact_m": [
+        0.34678,
+        0.03067
+      ],
+      "bearing_rad": 0.128
+    }
+  },
+  {
+    "trial": 5,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 21.63,
+    "dy_mm": -2.97,
+    "dyaw_rad": -0.02814,
+    "dyaw_deg": -1.61,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 229.05,
+      "cy": 249.0,
+      "w": 101,
+      "h": 120,
+      "rw": 82.45,
+      "rh": 101.2,
+      "y_bot": 309,
+      "y_top": 190,
+      "area": 7860,
+      "clipped": false,
+      "contact_m": [
+        0.34678,
+        0.03067
+      ],
+      "bearing_rad": 0.128
+    },
+    "o1": {
+      "cx": 219.37,
+      "cy": 280.2,
+      "w": 104,
+      "h": 124,
+      "rw": 84.3,
+      "rh": 102.94,
+      "y_bot": 341,
+      "y_top": 218,
+      "area": 8235,
+      "clipped": false,
+      "contact_m": [
+        0.32515,
+        0.03364
+      ],
+      "bearing_rad": 0.15614
+    }
+  },
+  {
+    "trial": 6,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -22.03,
+    "dy_mm": 1.4,
+    "dyaw_rad": 0.02256,
+    "dyaw_deg": 1.29,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 219.37,
+      "cy": 280.2,
+      "w": 104,
+      "h": 124,
+      "rw": 84.3,
+      "rh": 102.94,
+      "y_bot": 341,
+      "y_top": 218,
+      "area": 8235,
+      "clipped": false,
+      "contact_m": [
+        0.32515,
+        0.03364
+      ],
+      "bearing_rad": 0.15614
+    },
+    "o1": {
+      "cx": 226.56,
+      "cy": 249.8,
+      "w": 101,
+      "h": 120,
+      "rw": 82.63,
+      "rh": 101.58,
+      "y_bot": 310,
+      "y_top": 191,
+      "area": 7824,
+      "clipped": false,
+      "contact_m": [
+        0.34718,
+        0.03224
+      ],
+      "bearing_rad": 0.13358
+    }
+  },
+  {
+    "trial": 7,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 22.67,
+    "dy_mm": -1.64,
+    "dyaw_rad": -0.02432,
+    "dyaw_deg": -1.39,
+    "voltage_v": 7.503,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 226.76,
+      "cy": 249.84,
+      "w": 101,
+      "h": 118,
+      "rw": 82.45,
+      "rh": 101.02,
+      "y_bot": 308,
+      "y_top": 191,
+      "area": 7855,
+      "clipped": false,
+      "contact_m": [
+        0.34751,
+        0.03225
+      ],
+      "bearing_rad": 0.13315
+    },
+    "o1": {
+      "cx": 218.93,
+      "cy": 281.44,
+      "w": 105,
+      "h": 123,
+      "rw": 84.44,
+      "rh": 103.51,
+      "y_bot": 342,
+      "y_top": 220,
+      "area": 8215,
+      "clipped": false,
+      "contact_m": [
+        0.32484,
+        0.03389
+      ],
+      "bearing_rad": 0.15747
+    }
+  },
+  {
+    "trial": 8,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -20.87,
+    "dy_mm": 2.28,
+    "dyaw_rad": 0.02559,
+    "dyaw_deg": 1.47,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 218.93,
+      "cy": 281.44,
+      "w": 105,
+      "h": 123,
+      "rw": 84.44,
+      "rh": 103.51,
+      "y_bot": 342,
+      "y_top": 220,
+      "area": 8215,
+      "clipped": false,
+      "contact_m": [
+        0.32484,
+        0.03389
+      ],
+      "bearing_rad": 0.15747
+    },
+    "o1": {
+      "cx": 227.42,
+      "cy": 250.76,
+      "w": 101,
+      "h": 121,
+      "rw": 83.1,
+      "rh": 100.53,
+      "y_bot": 311,
+      "y_top": 191,
+      "area": 7901,
+      "clipped": false,
+      "contact_m": [
+        0.34571,
+        0.03161
+      ],
+      "bearing_rad": 0.13188
+    }
+  },
+  {
+    "trial": 9,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 21.15,
+    "dy_mm": -2.02,
+    "dyaw_rad": -0.02415,
+    "dyaw_deg": -1.38,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 227.35,
+      "cy": 250.12,
+      "w": 101,
+      "h": 121,
+      "rw": 82.45,
+      "rh": 101.39,
+      "y_bot": 311,
+      "y_top": 191,
+      "area": 7838,
+      "clipped": false,
+      "contact_m": [
+        0.34563,
+        0.03156
+      ],
+      "bearing_rad": 0.13191
+    },
+    "o1": {
+      "cx": 219.46,
+      "cy": 280.69,
+      "w": 104,
+      "h": 123,
+      "rw": 84.31,
+      "rh": 103.71,
+      "y_bot": 342,
+      "y_top": 220,
+      "area": 8174,
+      "clipped": false,
+      "contact_m": [
+        0.32448,
+        0.03358
+      ],
+      "bearing_rad": 0.15606
+    }
+  },
+  {
+    "trial": 10,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -19.69,
+    "dy_mm": 1.13,
+    "dyaw_rad": 0.01883,
+    "dyaw_deg": 1.08,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 219.46,
+      "cy": 280.69,
+      "w": 104,
+      "h": 123,
+      "rw": 84.31,
+      "rh": 103.71,
+      "y_bot": 342,
+      "y_top": 220,
+      "area": 8174,
+      "clipped": false,
+      "contact_m": [
+        0.32448,
+        0.03358
+      ],
+      "bearing_rad": 0.15606
+    },
+    "o1": {
+      "cx": 225.13,
+      "cy": 252.6,
+      "w": 101,
+      "h": 120,
+      "rw": 82.71,
+      "rh": 100.54,
+      "y_bot": 312,
+      "y_top": 193,
+      "area": 7901,
+      "clipped": false,
+      "contact_m": [
+        0.34417,
+        0.03245
+      ],
+      "bearing_rad": 0.13723
+    }
+  },
+  {
+    "trial": 11,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 21.49,
+    "dy_mm": -2.34,
+    "dyaw_rad": -0.02597,
+    "dyaw_deg": -1.49,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 225.06,
+      "cy": 252.29,
+      "w": 101,
+      "h": 121,
+      "rw": 82.95,
+      "rh": 100.93,
+      "y_bot": 312,
+      "y_top": 192,
+      "area": 7881,
+      "clipped": false,
+      "contact_m": [
+        0.34457,
+        0.03251
+      ],
+      "bearing_rad": 0.13733
+    },
+    "o1": {
+      "cx": 216.52,
+      "cy": 282.8,
+      "w": 104,
+      "h": 124,
+      "rw": 84.15,
+      "rh": 103.46,
+      "y_bot": 344,
+      "y_top": 221,
+      "area": 8222,
+      "clipped": false,
+      "contact_m": [
+        0.32308,
+        0.03485
+      ],
+      "bearing_rad": 0.1633
+    }
+  },
+  {
+    "trial": 12,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 35,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -21.57,
+    "dy_mm": 1.29,
+    "dyaw_rad": 0.02293,
+    "dyaw_deg": 1.31,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 216.52,
+      "cy": 282.8,
+      "w": 104,
+      "h": 124,
+      "rw": 84.15,
+      "rh": 103.46,
+      "y_bot": 344,
+      "y_top": 221,
+      "area": 8222,
+      "clipped": false,
+      "contact_m": [
+        0.32308,
+        0.03485
+      ],
+      "bearing_rad": 0.1633
+    },
+    "o1": {
+      "cx": 223.72,
+      "cy": 252.9,
+      "w": 101,
+      "h": 121,
+      "rw": 82.99,
+      "rh": 100.58,
+      "y_bot": 313,
+      "y_top": 193,
+      "area": 7899,
+      "clipped": false,
+      "contact_m": [
+        0.34465,
+        0.03356
+      ],
+      "bearing_rad": 0.14037
+    }
+  },
+  {
+    "trial": 13,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 29.41,
+    "dy_mm": -2.93,
+    "dyaw_rad": -0.03916,
+    "dyaw_deg": -2.24,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 223.68,
+      "cy": 252.93,
+      "w": 101,
+      "h": 121,
+      "rw": 83.0,
+      "rh": 100.56,
+      "y_bot": 313,
+      "y_top": 193,
+      "area": 7896,
+      "clipped": false,
+      "contact_m": [
+        0.34465,
+        0.03356
+      ],
+      "bearing_rad": 0.14046
+    },
+    "o1": {
+      "cx": 210.78,
+      "cy": 294.32,
+      "w": 106,
+      "h": 125,
+      "rw": 85.22,
+      "rh": 104.63,
+      "y_bot": 355,
+      "y_top": 231,
+      "area": 8448,
+      "clipped": false,
+      "contact_m": [
+        0.31524,
+        0.03649
+      ],
+      "bearing_rad": 0.17962
+    }
+  },
+  {
+    "trial": 14,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -27.15,
+    "dy_mm": 2.9,
+    "dyaw_rad": 0.03679,
+    "dyaw_deg": 2.11,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 210.78,
+      "cy": 294.32,
+      "w": 106,
+      "h": 125,
+      "rw": 85.22,
+      "rh": 104.63,
+      "y_bot": 355,
+      "y_top": 231,
+      "area": 8448,
+      "clipped": false,
+      "contact_m": [
+        0.31524,
+        0.03649
+      ],
+      "bearing_rad": 0.17962
+    },
+    "o1": {
+      "cx": 222.92,
+      "cy": 256.34,
+      "w": 102,
+      "h": 122,
+      "rw": 82.99,
+      "rh": 100.71,
+      "y_bot": 317,
+      "y_top": 196,
+      "area": 7921,
+      "clipped": false,
+      "contact_m": [
+        0.34239,
+        0.03359
+      ],
+      "bearing_rad": 0.14283
+    }
+  },
+  {
+    "trial": 15,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 29.08,
+    "dy_mm": -4.89,
+    "dyaw_rad": -0.04825,
+    "dyaw_deg": -2.76,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 222.93,
+      "cy": 256.35,
+      "w": 102,
+      "h": 121,
+      "rw": 83.12,
+      "rh": 100.71,
+      "y_bot": 316,
+      "y_top": 196,
+      "area": 7909,
+      "clipped": false,
+      "contact_m": [
+        0.34279,
+        0.03365
+      ],
+      "bearing_rad": 0.14282
+    },
+    "o1": {
+      "cx": 206.36,
+      "cy": 298.24,
+      "w": 107,
+      "h": 126,
+      "rw": 85.31,
+      "rh": 104.62,
+      "y_bot": 360,
+      "y_top": 235,
+      "area": 8475,
+      "clipped": false,
+      "contact_m": [
+        0.31371,
+        0.03854
+      ],
+      "bearing_rad": 0.19107
+    }
+  },
+  {
+    "trial": 16,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -25.74,
+    "dy_mm": 2.75,
+    "dyaw_rad": 0.03562,
+    "dyaw_deg": 2.04,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 206.36,
+      "cy": 298.24,
+      "w": 107,
+      "h": 126,
+      "rw": 85.31,
+      "rh": 104.62,
+      "y_bot": 360,
+      "y_top": 235,
+      "area": 8475,
+      "clipped": false,
+      "contact_m": [
+        0.31371,
+        0.03854
+      ],
+      "bearing_rad": 0.19107
+    },
+    "o1": {
+      "cx": 217.48,
+      "cy": 259.41,
+      "w": 102,
+      "h": 122,
+      "rw": 82.59,
+      "rh": 101.37,
+      "y_bot": 320,
+      "y_top": 199,
+      "area": 7925,
+      "clipped": false,
+      "contact_m": [
+        0.33945,
+        0.03579
+      ],
+      "bearing_rad": 0.15545
+    }
+  },
+  {
+    "trial": 17,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 27.71,
+    "dy_mm": -4.39,
+    "dyaw_rad": -0.04596,
+    "dyaw_deg": -2.63,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 217.4,
+      "cy": 258.76,
+      "w": 102,
+      "h": 122,
+      "rw": 82.45,
+      "rh": 101.58,
+      "y_bot": 320,
+      "y_top": 199,
+      "area": 7869,
+      "clipped": false,
+      "contact_m": [
+        0.33945,
+        0.03579
+      ],
+      "bearing_rad": 0.15549
+    },
+    "o1": {
+      "cx": 202.11,
+      "cy": 299.79,
+      "w": 107,
+      "h": 126,
+      "rw": 85.59,
+      "rh": 105.39,
+      "y_bot": 362,
+      "y_top": 237,
+      "area": 8363,
+      "clipped": false,
+      "contact_m": [
+        0.31174,
+        0.04018
+      ],
+      "bearing_rad": 0.20145
+    }
+  },
+  {
+    "trial": 18,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -24.87,
+    "dy_mm": 2.9,
+    "dyaw_rad": 0.03694,
+    "dyaw_deg": 2.12,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 202.11,
+      "cy": 299.79,
+      "w": 107,
+      "h": 126,
+      "rw": 85.59,
+      "rh": 105.39,
+      "y_bot": 362,
+      "y_top": 237,
+      "area": 8363,
+      "clipped": false,
+      "contact_m": [
+        0.31174,
+        0.04018
+      ],
+      "bearing_rad": 0.20145
+    },
+    "o1": {
+      "cx": 213.8,
+      "cy": 263.34,
+      "w": 103,
+      "h": 122,
+      "rw": 82.33,
+      "rh": 101.63,
+      "y_bot": 324,
+      "y_top": 203,
+      "area": 7868,
+      "clipped": false,
+      "contact_m": [
+        0.33661,
+        0.03728
+      ],
+      "bearing_rad": 0.16451
+    }
+  },
+  {
+    "trial": 19,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 27.07,
+    "dy_mm": -4.31,
+    "dyaw_rad": -0.04869,
+    "dyaw_deg": -2.79,
+    "voltage_v": 7.482,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 213.74,
+      "cy": 264.01,
+      "w": 102,
+      "h": 122,
+      "rw": 82.61,
+      "rh": 100.89,
+      "y_bot": 324,
+      "y_top": 203,
+      "area": 7916,
+      "clipped": false,
+      "contact_m": [
+        0.33629,
+        0.0375
+      ],
+      "bearing_rad": 0.1648
+    },
+    "o1": {
+      "cx": 197.76,
+      "cy": 305.25,
+      "w": 109,
+      "h": 126,
+      "rw": 85.21,
+      "rh": 105.69,
+      "y_bot": 367,
+      "y_top": 242,
+      "area": 8394,
+      "clipped": false,
+      "contact_m": [
+        0.30922,
+        0.04181
+      ],
+      "bearing_rad": 0.21349
+    }
+  },
+  {
+    "trial": 20,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -25.28,
+    "dy_mm": 3.25,
+    "dyaw_rad": 0.04098,
+    "dyaw_deg": 2.35,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 197.76,
+      "cy": 305.25,
+      "w": 109,
+      "h": 126,
+      "rw": 85.21,
+      "rh": 105.69,
+      "y_bot": 367,
+      "y_top": 242,
+      "area": 8394,
+      "clipped": false,
+      "contact_m": [
+        0.30922,
+        0.04181
+      ],
+      "bearing_rad": 0.21349
+    },
+    "o1": {
+      "cx": 210.59,
+      "cy": 266.91,
+      "w": 103,
+      "h": 122,
+      "rw": 82.55,
+      "rh": 101.64,
+      "y_bot": 327,
+      "y_top": 206,
+      "area": 7926,
+      "clipped": false,
+      "contact_m": [
+        0.3345,
+        0.03856
+      ],
+      "bearing_rad": 0.17251
+    }
+  },
+  {
+    "trial": 21,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 27.45,
+    "dy_mm": -5.08,
+    "dyaw_rad": -0.05263,
+    "dyaw_deg": -3.02,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 210.55,
+      "cy": 266.66,
+      "w": 103,
+      "h": 122,
+      "rw": 82.55,
+      "rh": 101.74,
+      "y_bot": 327,
+      "y_top": 206,
+      "area": 7901,
+      "clipped": false,
+      "contact_m": [
+        0.33412,
+        0.0385
+      ],
+      "bearing_rad": 0.17254
+    },
+    "o1": {
+      "cx": 193.37,
+      "cy": 308.95,
+      "w": 108,
+      "h": 126,
+      "rw": 85.53,
+      "rh": 105.28,
+      "y_bot": 371,
+      "y_top": 246,
+      "area": 8408,
+      "clipped": false,
+      "contact_m": [
+        0.30667,
+        0.04358
+      ],
+      "bearing_rad": 0.22517
+    }
+  },
+  {
+    "trial": 22,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -25.04,
+    "dy_mm": 2.58,
+    "dyaw_rad": 0.03976,
+    "dyaw_deg": 2.28,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 193.37,
+      "cy": 308.95,
+      "w": 108,
+      "h": 126,
+      "rw": 85.53,
+      "rh": 105.28,
+      "y_bot": 371,
+      "y_top": 246,
+      "area": 8408,
+      "clipped": false,
+      "contact_m": [
+        0.30667,
+        0.04358
+      ],
+      "bearing_rad": 0.22517
+    },
+    "o1": {
+      "cx": 205.39,
+      "cy": 271.78,
+      "w": 104,
+      "h": 123,
+      "rw": 82.41,
+      "rh": 101.1,
+      "y_bot": 332,
+      "y_top": 210,
+      "area": 7931,
+      "clipped": false,
+      "contact_m": [
+        0.33171,
+        0.041
+      ],
+      "bearing_rad": 0.18541
+    }
+  },
+  {
+    "trial": 23,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 24.46,
+    "dy_mm": -3.24,
+    "dyaw_rad": -0.04169,
+    "dyaw_deg": -2.39,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 205.35,
+      "cy": 271.78,
+      "w": 103,
+      "h": 123,
+      "rw": 82.34,
+      "rh": 101.48,
+      "y_bot": 332,
+      "y_top": 210,
+      "area": 7950,
+      "clipped": false,
+      "contact_m": [
+        0.33028,
+        0.04055
+      ],
+      "bearing_rad": 0.18549
+    },
+    "o1": {
+      "cx": 192.94,
+      "cy": 311.53,
+      "w": 109,
+      "h": 126,
+      "rw": 85.09,
+      "rh": 106.1,
+      "y_bot": 373,
+      "y_top": 248,
+      "area": 8399,
+      "clipped": false,
+      "contact_m": [
+        0.30582,
+        0.04379
+      ],
+      "bearing_rad": 0.22718
+    }
+  },
+  {
+    "trial": 24,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -25.28,
+    "dy_mm": 3.79,
+    "dyaw_rad": 0.04637,
+    "dyaw_deg": 2.66,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 192.94,
+      "cy": 311.53,
+      "w": 109,
+      "h": 126,
+      "rw": 85.09,
+      "rh": 106.1,
+      "y_bot": 373,
+      "y_top": 248,
+      "area": 8399,
+      "clipped": false,
+      "contact_m": [
+        0.30582,
+        0.04379
+      ],
+      "bearing_rad": 0.22718
+    },
+    "o1": {
+      "cx": 207.61,
+      "cy": 273.08,
+      "w": 104,
+      "h": 122,
+      "rw": 82.93,
+      "rh": 101.8,
+      "y_bot": 333,
+      "y_top": 212,
+      "area": 7973,
+      "clipped": false,
+      "contact_m": [
+        0.3311,
+        0.04
+      ],
+      "bearing_rad": 0.18081
+    }
+  },
+  {
+    "trial": 25,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 42.32,
+    "dy_mm": -3.95,
+    "dyaw_rad": -0.07117,
+    "dyaw_deg": -4.08,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 207.52,
+      "cy": 272.57,
+      "w": 104,
+      "h": 123,
+      "rw": 82.55,
+      "rh": 102.25,
+      "y_bot": 334,
+      "y_top": 212,
+      "area": 7927,
+      "clipped": false,
+      "contact_m": [
+        0.33104,
+        0.03995
+      ],
+      "bearing_rad": 0.18087
+    },
+    "o1": {
+      "cx": 187.74,
+      "cy": 340.46,
+      "w": 112,
+      "h": 126,
+      "rw": 85.57,
+      "rh": 107.01,
+      "y_bot": 401,
+      "y_top": 276,
+      "area": 8567,
+      "clipped": false,
+      "contact_m": [
+        0.28872,
+        0.0439
+      ],
+      "bearing_rad": 0.25204
+    }
+  },
+  {
+    "trial": 26,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -39.23,
+    "dy_mm": 4.06,
+    "dyaw_rad": 0.06933,
+    "dyaw_deg": 3.97,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 187.74,
+      "cy": 340.46,
+      "w": 112,
+      "h": 126,
+      "rw": 85.57,
+      "rh": 107.01,
+      "y_bot": 401,
+      "y_top": 276,
+      "area": 8567,
+      "clipped": false,
+      "contact_m": [
+        0.28872,
+        0.0439
+      ],
+      "bearing_rad": 0.25204
+    },
+    "o1": {
+      "cx": 207.04,
+      "cy": 275.34,
+      "w": 103,
+      "h": 122,
+      "rw": 82.76,
+      "rh": 101.77,
+      "y_bot": 336,
+      "y_top": 215,
+      "area": 7926,
+      "clipped": false,
+      "contact_m": [
+        0.32795,
+        0.03984
+      ],
+      "bearing_rad": 0.18271
+    }
+  },
+  {
+    "trial": 27,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 41.63,
+    "dy_mm": -5.3,
+    "dyaw_rad": -0.0791,
+    "dyaw_deg": -4.53,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 206.96,
+      "cy": 275.65,
+      "w": 103,
+      "h": 123,
+      "rw": 82.53,
+      "rh": 102.12,
+      "y_bot": 336,
+      "y_top": 214,
+      "area": 7956,
+      "clipped": false,
+      "contact_m": [
+        0.32832,
+        0.0399
+      ],
+      "bearing_rad": 0.18299
+    },
+    "o1": {
+      "cx": 184.31,
+      "cy": 343.69,
+      "w": 111,
+      "h": 126,
+      "rw": 84.91,
+      "rh": 106.89,
+      "y_bot": 405,
+      "y_top": 280,
+      "area": 8522,
+      "clipped": false,
+      "contact_m": [
+        0.28669,
+        0.0452
+      ],
+      "bearing_rad": 0.26209
+    }
+  },
+  {
+    "trial": 28,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -41.7,
+    "dy_mm": 5.97,
+    "dyaw_rad": 0.08339,
+    "dyaw_deg": 4.78,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 184.31,
+      "cy": 343.69,
+      "w": 111,
+      "h": 126,
+      "rw": 84.91,
+      "rh": 106.89,
+      "y_bot": 405,
+      "y_top": 280,
+      "area": 8522,
+      "clipped": false,
+      "contact_m": [
+        0.28669,
+        0.0452
+      ],
+      "bearing_rad": 0.26209
+    },
+    "o1": {
+      "cx": 208.95,
+      "cy": 276.35,
+      "w": 104,
+      "h": 122,
+      "rw": 82.55,
+      "rh": 102.11,
+      "y_bot": 337,
+      "y_top": 216,
+      "area": 7947,
+      "clipped": false,
+      "contact_m": [
+        0.32839,
+        0.03923
+      ],
+      "bearing_rad": 0.1787
+    }
+  },
+  {
+    "trial": 29,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 41.73,
+    "dy_mm": -4.74,
+    "dyaw_rad": -0.07479,
+    "dyaw_deg": -4.29,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 208.92,
+      "cy": 276.69,
+      "w": 103,
+      "h": 122,
+      "rw": 82.26,
+      "rh": 101.46,
+      "y_bot": 337,
+      "y_top": 216,
+      "area": 7953,
+      "clipped": false,
+      "contact_m": [
+        0.32765,
+        0.03885
+      ],
+      "bearing_rad": 0.17887
+    },
+    "o1": {
+      "cx": 187.96,
+      "cy": 345.02,
+      "w": 112,
+      "h": 126,
+      "rw": 85.74,
+      "rh": 107.75,
+      "y_bot": 406,
+      "y_top": 281,
+      "area": 8600,
+      "clipped": false,
+      "contact_m": [
+        0.28592,
+        0.04359
+      ],
+      "bearing_rad": 0.25366
+    }
+  },
+  {
+    "trial": 30,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -39.04,
+    "dy_mm": 4.26,
+    "dyaw_rad": 0.07088,
+    "dyaw_deg": 4.06,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 187.96,
+      "cy": 345.02,
+      "w": 112,
+      "h": 126,
+      "rw": 85.74,
+      "rh": 107.75,
+      "y_bot": 406,
+      "y_top": 281,
+      "area": 8600,
+      "clipped": false,
+      "contact_m": [
+        0.28592,
+        0.04359
+      ],
+      "bearing_rad": 0.25366
+    },
+    "o1": {
+      "cx": 207.65,
+      "cy": 280.44,
+      "w": 104,
+      "h": 124,
+      "rw": 83.01,
+      "rh": 102.46,
+      "y_bot": 342,
+      "y_top": 219,
+      "area": 8019,
+      "clipped": false,
+      "contact_m": [
+        0.32496,
+        0.03933
+      ],
+      "bearing_rad": 0.18278
+    }
+  },
+  {
+    "trial": 31,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 40.69,
+    "dy_mm": -5.64,
+    "dyaw_rad": -0.08166,
+    "dyaw_deg": -4.68,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 207.6,
+      "cy": 280.82,
+      "w": 104,
+      "h": 123,
+      "rw": 83.14,
+      "rh": 102.1,
+      "y_bot": 341,
+      "y_top": 219,
+      "area": 8023,
+      "clipped": false,
+      "contact_m": [
+        0.3246,
+        0.03927
+      ],
+      "bearing_rad": 0.18301
+    },
+    "o1": {
+      "cx": 184.39,
+      "cy": 349.27,
+      "w": 113,
+      "h": 126,
+      "rw": 86.31,
+      "rh": 105.99,
+      "y_bot": 410,
+      "y_top": 285,
+      "area": 8627,
+      "clipped": false,
+      "contact_m": [
+        0.28391,
+        0.04491
+      ],
+      "bearing_rad": 0.26467
+    }
+  },
+  {
+    "trial": 32,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -37.35,
+    "dy_mm": 1.88,
+    "dyaw_rad": 0.06039,
+    "dyaw_deg": 3.46,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 184.39,
+      "cy": 349.27,
+      "w": 113,
+      "h": 126,
+      "rw": 86.31,
+      "rh": 105.99,
+      "y_bot": 410,
+      "y_top": 285,
+      "area": 8627,
+      "clipped": false,
+      "contact_m": [
+        0.28391,
+        0.04491
+      ],
+      "bearing_rad": 0.26467
+    },
+    "o1": {
+      "cx": 199.0,
+      "cy": 286.54,
+      "w": 105,
+      "h": 123,
+      "rw": 82.73,
+      "rh": 101.96,
+      "y_bot": 347,
+      "y_top": 225,
+      "area": 8009,
+      "clipped": false,
+      "contact_m": [
+        0.32126,
+        0.04303
+      ],
+      "bearing_rad": 0.20428
+    }
+  },
+  {
+    "trial": 33,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 40.54,
+    "dy_mm": -4.6,
+    "dyaw_rad": -0.0807,
+    "dyaw_deg": -4.62,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 198.98,
+      "cy": 286.59,
+      "w": 106,
+      "h": 124,
+      "rw": 83.17,
+      "rh": 102.1,
+      "y_bot": 347,
+      "y_top": 224,
+      "area": 8023,
+      "clipped": false,
+      "contact_m": [
+        0.32156,
+        0.04282
+      ],
+      "bearing_rad": 0.20433
+    },
+    "o1": {
+      "cx": 177.34,
+      "cy": 354.26,
+      "w": 114,
+      "h": 126,
+      "rw": 85.42,
+      "rh": 106.44,
+      "y_bot": 415,
+      "y_top": 290,
+      "area": 8572,
+      "clipped": false,
+      "contact_m": [
+        0.28102,
+        0.04742
+      ],
+      "bearing_rad": 0.28503
+    }
+  },
+  {
+    "trial": 34,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -35.58,
+    "dy_mm": 1.09,
+    "dyaw_rad": 0.05803,
+    "dyaw_deg": 3.32,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 177.34,
+      "cy": 354.26,
+      "w": 114,
+      "h": 126,
+      "rw": 85.42,
+      "rh": 106.44,
+      "y_bot": 415,
+      "y_top": 290,
+      "area": 8572,
+      "clipped": false,
+      "contact_m": [
+        0.28102,
+        0.04742
+      ],
+      "bearing_rad": 0.28503
+    },
+    "o1": {
+      "cx": 190.2,
+      "cy": 294.1,
+      "w": 107,
+      "h": 124,
+      "rw": 82.73,
+      "rh": 102.41,
+      "y_bot": 355,
+      "y_top": 232,
+      "area": 8053,
+      "clipped": false,
+      "contact_m": [
+        0.3166,
+        0.04633
+      ],
+      "bearing_rad": 0.227
+    }
+  },
+  {
+    "trial": 35,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 42.02,
+    "dy_mm": -4.23,
+    "dyaw_rad": -0.08671,
+    "dyaw_deg": -4.97,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 190.14,
+      "cy": 294.29,
+      "w": 107,
+      "h": 124,
+      "rw": 82.73,
+      "rh": 102.41,
+      "y_bot": 355,
+      "y_top": 232,
+      "area": 8050,
+      "clipped": false,
+      "contact_m": [
+        0.31695,
+        0.04639
+      ],
+      "bearing_rad": 0.22722
+    },
+    "o1": {
+      "cx": 168.44,
+      "cy": 365.0,
+      "w": 114,
+      "h": 126,
+      "rw": 85.42,
+      "rh": 107.33,
+      "y_bot": 425,
+      "y_top": 300,
+      "area": 8574,
+      "clipped": false,
+      "contact_m": [
+        0.27493,
+        0.05062
+      ],
+      "bearing_rad": 0.31393
+    }
+  },
+  {
+    "trial": 36,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -38.15,
+    "dy_mm": 1.84,
+    "dyaw_rad": 0.07158,
+    "dyaw_deg": 4.1,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 168.44,
+      "cy": 365.0,
+      "w": 114,
+      "h": 126,
+      "rw": 85.42,
+      "rh": 107.33,
+      "y_bot": 425,
+      "y_top": 300,
+      "area": 8574,
+      "clipped": false,
+      "contact_m": [
+        0.27493,
+        0.05062
+      ],
+      "bearing_rad": 0.31393
+    },
+    "o1": {
+      "cx": 184.44,
+      "cy": 299.54,
+      "w": 107,
+      "h": 125,
+      "rw": 82.73,
+      "rh": 103.75,
+      "y_bot": 361,
+      "y_top": 237,
+      "area": 8048,
+      "clipped": false,
+      "contact_m": [
+        0.31308,
+        0.04878
+      ],
+      "bearing_rad": 0.24235
+    }
+  },
+  {
+    "trial": 37,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 54.75,
+    "dy_mm": -3.72,
+    "dyaw_rad": -0.11768,
+    "dyaw_deg": -6.74,
+    "voltage_v": 7.482,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 184.28,
+      "cy": 299.46,
+      "w": 107,
+      "h": 125,
+      "rw": 82.32,
+      "rh": 104.35,
+      "y_bot": 360,
+      "y_top": 236,
+      "area": 8028,
+      "clipped": false,
+      "contact_m": [
+        0.31342,
+        0.04884
+      ],
+      "bearing_rad": 0.24267
+    },
+    "o1": {
+      "cx": 158.59,
+      "cy": 394.46,
+      "w": 115,
+      "h": 122,
+      "rw": 86.76,
+      "rh": 106.88,
+      "y_bot": 452,
+      "y_top": 331,
+      "area": 8573,
+      "clipped": false,
+      "contact_m": [
+        0.25867,
+        0.05256
+      ],
+      "bearing_rad": 0.36035
+    }
+  },
+  {
+    "trial": 38,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -53.78,
+    "dy_mm": 6.75,
+    "dyaw_rad": 0.13093,
+    "dyaw_deg": 7.5,
+    "voltage_v": 7.482,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 158.59,
+      "cy": 394.46,
+      "w": 115,
+      "h": 122,
+      "rw": 86.76,
+      "rh": 106.88,
+      "y_bot": 452,
+      "y_top": 331,
+      "area": 8573,
+      "clipped": false,
+      "contact_m": [
+        0.25867,
+        0.05256
+      ],
+      "bearing_rad": 0.36035
+    },
+    "o1": {
+      "cx": 190.09,
+      "cy": 299.93,
+      "w": 107,
+      "h": 125,
+      "rw": 83.18,
+      "rh": 103.31,
+      "y_bot": 361,
+      "y_top": 237,
+      "area": 8109,
+      "clipped": false,
+      "contact_m": [
+        0.31245,
+        0.04581
+      ],
+      "bearing_rad": 0.22942
+    }
+  },
+  {
+    "trial": 39,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 54.48,
+    "dy_mm": -5.86,
+    "dyaw_rad": -0.12671,
+    "dyaw_deg": -7.26,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 190.11,
+      "cy": 300.06,
+      "w": 107,
+      "h": 125,
+      "rw": 83.63,
+      "rh": 103.31,
+      "y_bot": 361,
+      "y_top": 237,
+      "area": 8105,
+      "clipped": false,
+      "contact_m": [
+        0.31245,
+        0.04581
+      ],
+      "bearing_rad": 0.22944
+    },
+    "o1": {
+      "cx": 160.97,
+      "cy": 397.27,
+      "w": 117,
+      "h": 123,
+      "rw": 87.37,
+      "rh": 106.27,
+      "y_bot": 456,
+      "y_top": 334,
+      "area": 8636,
+      "clipped": false,
+      "contact_m": [
+        0.25797,
+        0.05167
+      ],
+      "bearing_rad": 0.35615
+    }
+  },
+  {
+    "trial": 40,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -52.64,
+    "dy_mm": 7.96,
+    "dyaw_rad": 0.13527,
+    "dyaw_deg": 7.75,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 160.97,
+      "cy": 397.27,
+      "w": 117,
+      "h": 123,
+      "rw": 87.37,
+      "rh": 106.27,
+      "y_bot": 456,
+      "y_top": 334,
+      "area": 8636,
+      "clipped": false,
+      "contact_m": [
+        0.25797,
+        0.05167
+      ],
+      "bearing_rad": 0.35615
+    },
+    "o1": {
+      "cx": 194.12,
+      "cy": 302.16,
+      "w": 107,
+      "h": 125,
+      "rw": 84.08,
+      "rh": 103.75,
+      "y_bot": 364,
+      "y_top": 240,
+      "area": 8156,
+      "clipped": false,
+      "contact_m": [
+        0.31061,
+        0.04371
+      ],
+      "bearing_rad": 0.22088
+    }
+  },
+  {
+    "trial": 41,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 54.62,
+    "dy_mm": -5.12,
+    "dyaw_rad": -0.12273,
+    "dyaw_deg": -7.03,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 194.2,
+      "cy": 302.35,
+      "w": 107,
+      "h": 125,
+      "rw": 84.08,
+      "rh": 103.31,
+      "y_bot": 364,
+      "y_top": 240,
+      "area": 8177,
+      "clipped": false,
+      "contact_m": [
+        0.31095,
+        0.04377
+      ],
+      "bearing_rad": 0.22076
+    },
+    "o1": {
+      "cx": 166.18,
+      "cy": 399.19,
+      "w": 117,
+      "h": 124,
+      "rw": 88.46,
+      "rh": 107.03,
+      "y_bot": 458,
+      "y_top": 335,
+      "area": 8745,
+      "clipped": false,
+      "contact_m": [
+        0.25633,
+        0.04889
+      ],
+      "bearing_rad": 0.34349
+    }
+  },
+  {
+    "trial": 42,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -52.8,
+    "dy_mm": 7.66,
+    "dyaw_rad": 0.1344,
+    "dyaw_deg": 7.7,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 166.18,
+      "cy": 399.19,
+      "w": 117,
+      "h": 124,
+      "rw": 88.46,
+      "rh": 107.03,
+      "y_bot": 458,
+      "y_top": 335,
+      "area": 8745,
+      "clipped": false,
+      "contact_m": [
+        0.25633,
+        0.04889
+      ],
+      "bearing_rad": 0.34349
+    },
+    "o1": {
+      "cx": 199.57,
+      "cy": 304.75,
+      "w": 107,
+      "h": 125,
+      "rw": 83.69,
+      "rh": 103.52,
+      "y_bot": 366,
+      "y_top": 242,
+      "area": 8261,
+      "clipped": false,
+      "contact_m": [
+        0.30913,
+        0.04123
+      ],
+      "bearing_rad": 0.20909
+    }
+  },
+  {
+    "trial": 43,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 52.57,
+    "dy_mm": -5.45,
+    "dyaw_rad": -0.1188,
+    "dyaw_deg": -6.81,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 199.55,
+      "cy": 304.64,
+      "w": 107,
+      "h": 126,
+      "rw": 83.91,
+      "rh": 103.84,
+      "y_bot": 366,
+      "y_top": 241,
+      "area": 8264,
+      "clipped": false,
+      "contact_m": [
+        0.30884,
+        0.04122
+      ],
+      "bearing_rad": 0.2091
+    },
+    "o1": {
+      "cx": 172.29,
+      "cy": 400.69,
+      "w": 118,
+      "h": 125,
+      "rw": 88.1,
+      "rh": 107.33,
+      "y_bot": 460,
+      "y_top": 336,
+      "area": 8778,
+      "clipped": false,
+      "contact_m": [
+        0.25627,
+        0.04667
+      ],
+      "bearing_rad": 0.3279
+    }
+  },
+  {
+    "trial": 44,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -50.12,
+    "dy_mm": 6.15,
+    "dyaw_rad": 0.11951,
+    "dyaw_deg": 6.85,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 172.29,
+      "cy": 400.69,
+      "w": 118,
+      "h": 125,
+      "rw": 88.1,
+      "rh": 107.33,
+      "y_bot": 460,
+      "y_top": 336,
+      "area": 8778,
+      "clipped": false,
+      "contact_m": [
+        0.25627,
+        0.04667
+      ],
+      "bearing_rad": 0.3279
+    },
+    "o1": {
+      "cx": 200.66,
+      "cy": 310.11,
+      "w": 109,
+      "h": 126,
+      "rw": 84.97,
+      "rh": 103.75,
+      "y_bot": 372,
+      "y_top": 247,
+      "area": 8380,
+      "clipped": false,
+      "contact_m": [
+        0.30639,
+        0.04052
+      ],
+      "bearing_rad": 0.20839
+    }
+  },
+  {
+    "trial": 45,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 53.39,
+    "dy_mm": -4.46,
+    "dyaw_rad": -0.11708,
+    "dyaw_deg": -6.71,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 200.56,
+      "cy": 310.17,
+      "w": 109,
+      "h": 126,
+      "rw": 84.52,
+      "rh": 103.75,
+      "y_bot": 372,
+      "y_top": 247,
+      "area": 8361,
+      "clipped": false,
+      "contact_m": [
+        0.30672,
+        0.04057
+      ],
+      "bearing_rad": 0.20866
+    },
+    "o1": {
+      "cx": 174.5,
+      "cy": 406.02,
+      "w": 118,
+      "h": 124,
+      "rw": 88.99,
+      "rh": 107.35,
+      "y_bot": 465,
+      "y_top": 342,
+      "area": 8731,
+      "clipped": false,
+      "contact_m": [
+        0.25333,
+        0.04503
+      ],
+      "bearing_rad": 0.32574
+    }
+  },
+  {
+    "trial": 46,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -50.03,
+    "dy_mm": 4.58,
+    "dyaw_rad": 0.11412,
+    "dyaw_deg": 6.54,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 174.5,
+      "cy": 406.02,
+      "w": 118,
+      "h": 124,
+      "rw": 88.99,
+      "rh": 107.35,
+      "y_bot": 465,
+      "y_top": 342,
+      "area": 8731,
+      "clipped": false,
+      "contact_m": [
+        0.25333,
+        0.04503
+      ],
+      "bearing_rad": 0.32574
+    },
+    "o1": {
+      "cx": 200.08,
+      "cy": 315.26,
+      "w": 110,
+      "h": 126,
+      "rw": 84.52,
+      "rh": 104.65,
+      "y_bot": 377,
+      "y_top": 252,
+      "area": 8445,
+      "clipped": false,
+      "contact_m": [
+        0.30336,
+        0.04045
+      ],
+      "bearing_rad": 0.21162
+    }
+  },
+  {
+    "trial": 47,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 51.75,
+    "dy_mm": -5.41,
+    "dyaw_rad": -0.12374,
+    "dyaw_deg": -7.09,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 200.07,
+      "cy": 315.23,
+      "w": 110,
+      "h": 126,
+      "rw": 84.97,
+      "rh": 104.65,
+      "y_bot": 377,
+      "y_top": 252,
+      "area": 8452,
+      "clipped": false,
+      "contact_m": [
+        0.30308,
+        0.04044
+      ],
+      "bearing_rad": 0.21163
+    },
+    "o1": {
+      "cx": 172.35,
+      "cy": 410.77,
+      "w": 119,
+      "h": 124,
+      "rw": 89.11,
+      "rh": 106.54,
+      "y_bot": 469,
+      "y_top": 346,
+      "area": 8793,
+      "clipped": false,
+      "contact_m": [
+        0.25133,
+        0.04585
+      ],
+      "bearing_rad": 0.33537
+    }
+  },
+  {
+    "trial": 48,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 60,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -50.52,
+    "dy_mm": 6.25,
+    "dyaw_rad": 0.12619,
+    "dyaw_deg": 7.23,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 172.35,
+      "cy": 410.77,
+      "w": 119,
+      "h": 124,
+      "rw": 89.11,
+      "rh": 106.54,
+      "y_bot": 469,
+      "y_top": 346,
+      "area": 8793,
+      "clipped": false,
+      "contact_m": [
+        0.25133,
+        0.04585
+      ],
+      "bearing_rad": 0.33537
+    },
+    "o1": {
+      "cx": 201.49,
+      "cy": 317.78,
+      "w": 111,
+      "h": 127,
+      "rw": 85.42,
+      "rh": 105.1,
+      "y_bot": 380,
+      "y_top": 254,
+      "area": 8490,
+      "clipped": false,
+      "contact_m": [
+        0.30185,
+        0.0396
+      ],
+      "bearing_rad": 0.20918
+    }
+  },
+  {
+    "trial": 49,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": 43.54,
+    "dy_mm": -4.31,
+    "dyaw_rad": -0.09655,
+    "dyaw_deg": -5.53,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 201.55,
+      "cy": 317.98,
+      "w": 111,
+      "h": 127,
+      "rw": 84.97,
+      "rh": 105.1,
+      "y_bot": 380,
+      "y_top": 254,
+      "area": 8478,
+      "clipped": false,
+      "contact_m": [
+        0.3019,
+        0.03964
+      ],
+      "bearing_rad": 0.20911
+    },
+    "o1": {
+      "cx": 179.33,
+      "cy": 396.56,
+      "w": 118,
+      "h": 125,
+      "rw": 87.92,
+      "rh": 107.01,
+      "y_bot": 456,
+      "y_top": 332,
+      "area": 8813,
+      "clipped": false,
+      "contact_m": [
+        0.25836,
+        0.04395
+      ],
+      "bearing_rad": 0.30566
+    }
+  },
+  {
+    "trial": 50,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": -41.12,
+    "dy_mm": 4.84,
+    "dyaw_rad": 0.09722,
+    "dyaw_deg": 5.57,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 179.33,
+      "cy": 396.56,
+      "w": 118,
+      "h": 125,
+      "rw": 87.92,
+      "rh": 107.01,
+      "y_bot": 456,
+      "y_top": 332,
+      "area": 8813,
+      "clipped": false,
+      "contact_m": [
+        0.25836,
+        0.04395
+      ],
+      "bearing_rad": 0.30566
+    },
+    "o1": {
+      "cx": 202.23,
+      "cy": 320.67,
+      "w": 110,
+      "h": 127,
+      "rw": 85.42,
+      "rh": 105.54,
+      "y_bot": 383,
+      "y_top": 257,
+      "area": 8513,
+      "clipped": false,
+      "contact_m": [
+        0.29948,
+        0.03911
+      ],
+      "bearing_rad": 0.20844
+    }
+  },
+  {
+    "trial": 51,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": 42.42,
+    "dy_mm": -5.14,
+    "dyaw_rad": -0.10045,
+    "dyaw_deg": -5.76,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 202.21,
+      "cy": 320.92,
+      "w": 111,
+      "h": 127,
+      "rw": 85.42,
+      "rh": 104.65,
+      "y_bot": 383,
+      "y_top": 257,
+      "area": 8523,
+      "clipped": false,
+      "contact_m": [
+        0.2998,
+        0.03895
+      ],
+      "bearing_rad": 0.2086
+    },
+    "o1": {
+      "cx": 178.93,
+      "cy": 399.9,
+      "w": 119,
+      "h": 126,
+      "rw": 88.14,
+      "rh": 107.56,
+      "y_bot": 460,
+      "y_top": 335,
+      "area": 8834,
+      "clipped": false,
+      "contact_m": [
+        0.25738,
+        0.04409
+      ],
+      "bearing_rad": 0.30905
+    }
+  },
+  {
+    "trial": 52,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": -41.2,
+    "dy_mm": 5.76,
+    "dyaw_rad": 0.10221,
+    "dyaw_deg": 5.86,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 178.93,
+      "cy": 399.9,
+      "w": 119,
+      "h": 126,
+      "rw": 88.14,
+      "rh": 107.56,
+      "y_bot": 460,
+      "y_top": 335,
+      "area": 8834,
+      "clipped": false,
+      "contact_m": [
+        0.25738,
+        0.04409
+      ],
+      "bearing_rad": 0.30905
+    },
+    "o1": {
+      "cx": 203.19,
+      "cy": 322.57,
+      "w": 111,
+      "h": 127,
+      "rw": 85.87,
+      "rh": 105.1,
+      "y_bot": 384,
+      "y_top": 258,
+      "area": 8565,
+      "clipped": false,
+      "contact_m": [
+        0.29858,
+        0.03833
+      ],
+      "bearing_rad": 0.20684
+    }
+  },
+  {
+    "trial": 53,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 40,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": 43.32,
+    "dy_mm": -4.86,
+    "dyaw_rad": -0.10126,
+    "dyaw_deg": -5.8,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 203.18,
+      "cy": 322.52,
+      "w": 111,
+      "h": 128,
+      "rw": 85.42,
+      "rh": 105.1,
+      "y_bot": 385,
+      "y_top": 258,
+      "area": 8548,
+      "clipped": false,
+      "contact_m": [
+        0.29922,
+        0.03843
+      ],
+      "bearing_rad": 0.20683
+    },
+    "o1": {
+      "cx": 179.87,
+      "cy": 402.25,
+      "w": 120,
+      "h": 124,
+      "rw": 88.65,
+      "rh": 107.65,
+      "y_bot": 461,
+      "y_top": 338,
+      "area": 8828,
+      "clipped": false,
+      "contact_m": [
+        0.2559,
+        0.04329
+      ],
+      "bearing_rad": 0.30809
+    }
+  },
+  {
+    "trial": 54,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 40,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": -41.27,
+    "dy_mm": 4.14,
+    "dyaw_rad": 0.09694,
+    "dyaw_deg": 5.55,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 179.87,
+      "cy": 402.25,
+      "w": 120,
+      "h": 124,
+      "rw": 88.65,
+      "rh": 107.65,
+      "y_bot": 461,
+      "y_top": 338,
+      "area": 8828,
+      "clipped": false,
+      "contact_m": [
+        0.2559,
+        0.04329
+      ],
+      "bearing_rad": 0.30809
+    },
+    "o1": {
+      "cx": 201.88,
+      "cy": 325.66,
+      "w": 111,
+      "h": 127,
+      "rw": 85.42,
+      "rh": 105.54,
+      "y_bot": 388,
+      "y_top": 262,
+      "area": 8591,
+      "clipped": false,
+      "contact_m": [
+        0.29717,
+        0.03915
+      ],
+      "bearing_rad": 0.21115
+    }
+  },
+  {
+    "trial": 55,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 201.92,
+      "cy": 325.59,
+      "w": 112,
+      "h": 127,
+      "rw": 85.42,
+      "rh": 105.99,
+      "y_bot": 388,
+      "y_top": 262,
+      "area": 8565,
+      "clipped": false,
+      "contact_m": [
+        0.29744,
+        0.03895
+      ],
+      "bearing_rad": 0.21103
+    },
+    "o1": {
+      "cx": 173.16,
+      "cy": 439.14,
+      "w": 122,
+      "h": 97,
+      "rw": 90.33,
+      "rh": 105.63,
+      "y_bot": 479,
+      "y_top": 383,
+      "area": 7521,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.3572
+    }
+  },
+  {
+    "trial": 56,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 173.16,
+      "cy": 439.14,
+      "w": 122,
+      "h": 97,
+      "rw": 90.33,
+      "rh": 105.63,
+      "y_bot": 479,
+      "y_top": 383,
+      "area": 7521,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.3572
+    },
+    "o1": {
+      "cx": 203.65,
+      "cy": 332.23,
+      "w": 113,
+      "h": 128,
+      "rw": 85.87,
+      "rh": 105.99,
+      "y_bot": 395,
+      "y_top": 268,
+      "area": 8649,
+      "clipped": false,
+      "contact_m": [
+        0.2937,
+        0.03793
+      ],
+      "bearing_rad": 0.2093
+    }
+  },
+  {
+    "trial": 57,
+    "split": "fit",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 203.56,
+      "cy": 332.25,
+      "w": 112,
+      "h": 127,
+      "rw": 85.87,
+      "rh": 105.99,
+      "y_bot": 394,
+      "y_top": 268,
+      "area": 8620,
+      "clipped": false,
+      "contact_m": [
+        0.29305,
+        0.03756
+      ],
+      "bearing_rad": 0.20954
+    },
+    "o1": {
+      "cx": 174.78,
+      "cy": 443.35,
+      "w": 123,
+      "h": 89,
+      "rw": 89.85,
+      "rh": 104.19,
+      "y_bot": 479,
+      "y_top": 391,
+      "area": 7036,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.35628
+    }
+  },
+  {
+    "trial": 58,
+    "split": "fit",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 174.78,
+      "cy": 443.35,
+      "w": 123,
+      "h": 89,
+      "rw": 89.85,
+      "rh": 104.19,
+      "y_bot": 479,
+      "y_top": 391,
+      "area": 7036,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.35628
+    },
+    "o1": {
+      "cx": 206.93,
+      "cy": 338.37,
+      "w": 113,
+      "h": 128,
+      "rw": 86.43,
+      "rh": 105.85,
+      "y_bot": 401,
+      "y_top": 274,
+      "area": 8703,
+      "clipped": false,
+      "contact_m": [
+        0.29001,
+        0.03622
+      ],
+      "bearing_rad": 0.20353
+    }
+  },
+  {
+    "trial": 59,
+    "split": "holdout",
+    "direction": "forward",
+    "board_speed": 50,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 206.9,
+      "cy": 338.32,
+      "w": 114,
+      "h": 128,
+      "rw": 86.29,
+      "rh": 105.72,
+      "y_bot": 401,
+      "y_top": 274,
+      "area": 8701,
+      "clipped": false,
+      "contact_m": [
+        0.29027,
+        0.03602
+      ],
+      "bearing_rad": 0.20358
+    },
+    "o1": {
+      "cx": 173.77,
+      "cy": 447.04,
+      "w": 120,
+      "h": 82,
+      "rw": 90.82,
+      "rh": 97.08,
+      "y_bot": 479,
+      "y_top": 398,
+      "area": 6295,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.36286
+    }
+  },
+  {
+    "trial": 60,
+    "split": "holdout",
+    "direction": "backward",
+    "board_speed": 50,
+    "pulse_s": 0.15,
+    "measured_pulse_s": 0.15,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 173.77,
+      "cy": 447.04,
+      "w": 120,
+      "h": 82,
+      "rw": 90.82,
+      "rh": 97.08,
+      "y_bot": 479,
+      "y_top": 398,
+      "area": 6295,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.36286
+    },
+    "o1": {
+      "cx": 209.42,
+      "cy": 344.22,
+      "w": 114,
+      "h": 127,
+      "rw": 87.24,
+      "rh": 106.64,
+      "y_bot": 406,
+      "y_top": 280,
+      "area": 8827,
+      "clipped": false,
+      "contact_m": [
+        0.28666,
+        0.03482
+      ],
+      "bearing_rad": 0.1995
+    }
+  },
+  {
+    "trial": 61,
+    "split": "fit",
+    "direction": "rotate-left",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -5.58,
+    "dy_mm": 32.92,
+    "dyaw_rad": 0.19907,
+    "dyaw_deg": 11.41,
+    "voltage_v": 7.482,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 209.45,
+      "cy": 344.16,
+      "w": 114,
+      "h": 127,
+      "rw": 86.76,
+      "rh": 106.44,
+      "y_bot": 406,
+      "y_top": 280,
+      "area": 8824,
+      "clipped": false,
+      "contact_m": [
+        0.28726,
+        0.03491
+      ],
+      "bearing_rad": 0.1994
+    },
+    "o1": {
+      "cx": 287.56,
+      "cy": 333.19,
+      "w": 110,
+      "h": 125,
+      "rw": 92.36,
+      "rh": 107.43,
+      "y_bot": 395,
+      "y_top": 271,
+      "area": 9363,
+      "clipped": false,
+      "contact_m": [
+        0.29284,
+        0.00199
+      ],
+      "bearing_rad": 0.00033
+    }
+  },
+  {
+    "trial": 62,
+    "split": "fit",
+    "direction": "rotate-right",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 10.09,
+    "dy_mm": -32.87,
+    "dyaw_rad": -0.20648,
+    "dyaw_deg": -11.83,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 287.56,
+      "cy": 333.19,
+      "w": 110,
+      "h": 125,
+      "rw": 92.36,
+      "rh": 107.43,
+      "y_bot": 395,
+      "y_top": 271,
+      "area": 9363,
+      "clipped": false,
+      "contact_m": [
+        0.29284,
+        0.00199
+      ],
+      "bearing_rad": 0.00033
+    },
+    "o1": {
+      "cx": 207.41,
+      "cy": 349.96,
+      "w": 114,
+      "h": 128,
+      "rw": 87.3,
+      "rh": 106.55,
+      "y_bot": 412,
+      "y_top": 285,
+      "area": 8860,
+      "clipped": false,
+      "contact_m": [
+        0.28275,
+        0.03486
+      ],
+      "bearing_rad": 0.20681
+    }
+  },
+  {
+    "trial": 63,
+    "split": "fit",
+    "direction": "rotate-left",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -7.24,
+    "dy_mm": 32.55,
+    "dyaw_rad": 0.20197,
+    "dyaw_deg": 11.57,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 207.37,
+      "cy": 350.0,
+      "w": 115,
+      "h": 128,
+      "rw": 87.21,
+      "rh": 106.44,
+      "y_bot": 412,
+      "y_top": 285,
+      "area": 8878,
+      "clipped": false,
+      "contact_m": [
+        0.28333,
+        0.03518
+      ],
+      "bearing_rad": 0.20694
+    },
+    "o1": {
+      "cx": 285.73,
+      "cy": 337.41,
+      "w": 111,
+      "h": 127,
+      "rw": 92.44,
+      "rh": 107.31,
+      "y_bot": 400,
+      "y_top": 274,
+      "area": 9413,
+      "clipped": false,
+      "contact_m": [
+        0.29057,
+        0.00263
+      ],
+      "bearing_rad": 0.00497
+    }
+  },
+  {
+    "trial": 64,
+    "split": "fit",
+    "direction": "rotate-right",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 9.73,
+    "dy_mm": -34.31,
+    "dyaw_rad": -0.21627,
+    "dyaw_deg": -12.39,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 285.73,
+      "cy": 337.41,
+      "w": 111,
+      "h": 127,
+      "rw": 92.44,
+      "rh": 107.31,
+      "y_bot": 400,
+      "y_top": 274,
+      "area": 9413,
+      "clipped": false,
+      "contact_m": [
+        0.29057,
+        0.00263
+      ],
+      "bearing_rad": 0.00497
+    },
+    "o1": {
+      "cx": 202.64,
+      "cy": 355.38,
+      "w": 116,
+      "h": 128,
+      "rw": 86.76,
+      "rh": 106.88,
+      "y_bot": 417,
+      "y_top": 290,
+      "area": 8840,
+      "clipped": false,
+      "contact_m": [
+        0.28084,
+        0.03694
+      ],
+      "bearing_rad": 0.22124
+    }
+  },
+  {
+    "trial": 65,
+    "split": "holdout",
+    "direction": "rotate-left",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -6.67,
+    "dy_mm": 31.28,
+    "dyaw_rad": 0.19791,
+    "dyaw_deg": 11.34,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 202.64,
+      "cy": 355.34,
+      "w": 116,
+      "h": 129,
+      "rw": 86.76,
+      "rh": 106.88,
+      "y_bot": 418,
+      "y_top": 290,
+      "area": 8869,
+      "clipped": false,
+      "contact_m": [
+        0.28055,
+        0.0369
+      ],
+      "bearing_rad": 0.22124
+    },
+    "o1": {
+      "cx": 278.57,
+      "cy": 342.83,
+      "w": 111,
+      "h": 126,
+      "rw": 92.5,
+      "rh": 107.37,
+      "y_bot": 405,
+      "y_top": 280,
+      "area": 9428,
+      "clipped": false,
+      "contact_m": [
+        0.28722,
+        0.00562
+      ],
+      "bearing_rad": 0.02333
+    }
+  },
+  {
+    "trial": 66,
+    "split": "holdout",
+    "direction": "rotate-right",
+    "board_speed": 40,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 9.47,
+    "dy_mm": -33.14,
+    "dyaw_rad": -0.21435,
+    "dyaw_deg": -12.28,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 278.57,
+      "cy": 342.83,
+      "w": 111,
+      "h": 126,
+      "rw": 92.5,
+      "rh": 107.37,
+      "y_bot": 405,
+      "y_top": 280,
+      "area": 9428,
+      "clipped": false,
+      "contact_m": [
+        0.28722,
+        0.00562
+      ],
+      "bearing_rad": 0.02333
+    },
+    "o1": {
+      "cx": 197.02,
+      "cy": 359.78,
+      "w": 116,
+      "h": 126,
+      "rw": 86.91,
+      "rh": 107.14,
+      "y_bot": 420,
+      "y_top": 295,
+      "area": 8832,
+      "clipped": false,
+      "contact_m": [
+        0.27775,
+        0.03876
+      ],
+      "bearing_rad": 0.23768
+    }
+  },
+  {
+    "trial": 67,
+    "split": "fit",
+    "direction": "rotate-left",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -12.77,
+    "dy_mm": 52.46,
+    "dyaw_rad": 0.32562,
+    "dyaw_deg": 18.66,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 196.93,
+      "cy": 359.77,
+      "w": 116,
+      "h": 129,
+      "rw": 86.93,
+      "rh": 107.31,
+      "y_bot": 422,
+      "y_top": 294,
+      "area": 8822,
+      "clipped": false,
+      "contact_m": [
+        0.278,
+        0.03877
+      ],
+      "bearing_rad": 0.23791
+    },
+    "o1": {
+      "cx": 322.01,
+      "cy": 343.1,
+      "w": 111,
+      "h": 125,
+      "rw": 94.64,
+      "rh": 107.43,
+      "y_bot": 406,
+      "y_top": 282,
+      "area": 9594,
+      "clipped": false,
+      "contact_m": [
+        0.29077,
+        -0.01369
+      ],
+      "bearing_rad": -0.08771
+    }
+  },
+  {
+    "trial": 68,
+    "split": "fit",
+    "direction": "rotate-right",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 16.8,
+    "dy_mm": -53.79,
+    "dyaw_rad": -0.33884,
+    "dyaw_deg": -19.41,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 322.01,
+      "cy": 343.1,
+      "w": 111,
+      "h": 125,
+      "rw": 94.64,
+      "rh": 107.43,
+      "y_bot": 406,
+      "y_top": 282,
+      "area": 9594,
+      "clipped": false,
+      "contact_m": [
+        0.29077,
+        -0.01369
+      ],
+      "bearing_rad": -0.08771
+    },
+    "o1": {
+      "cx": 193.23,
+      "cy": 367.16,
+      "w": 116,
+      "h": 127,
+      "rw": 86.35,
+      "rh": 107.18,
+      "y_bot": 428,
+      "y_top": 302,
+      "area": 8784,
+      "clipped": false,
+      "contact_m": [
+        0.27397,
+        0.0401
+      ],
+      "bearing_rad": 0.25113
+    }
+  },
+  {
+    "trial": 69,
+    "split": "fit",
+    "direction": "rotate-left",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -11.57,
+    "dy_mm": 51.4,
+    "dyaw_rad": 0.32801,
+    "dyaw_deg": 18.79,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 193.27,
+      "cy": 367.25,
+      "w": 116,
+      "h": 128,
+      "rw": 86.35,
+      "rh": 106.96,
+      "y_bot": 429,
+      "y_top": 302,
+      "area": 8775,
+      "clipped": false,
+      "contact_m": [
+        0.27373,
+        0.04009
+      ],
+      "bearing_rad": 0.25107
+    },
+    "o1": {
+      "cx": 317.32,
+      "cy": 351.14,
+      "w": 111,
+      "h": 125,
+      "rw": 94.91,
+      "rh": 107.5,
+      "y_bot": 414,
+      "y_top": 290,
+      "area": 9663,
+      "clipped": false,
+      "contact_m": [
+        0.2853,
+        -0.01131
+      ],
+      "bearing_rad": -0.07694
+    }
+  },
+  {
+    "trial": 70,
+    "split": "fit",
+    "direction": "rotate-right",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 15.88,
+    "dy_mm": -53.29,
+    "dyaw_rad": -0.34847,
+    "dyaw_deg": -19.97,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 317.32,
+      "cy": 351.14,
+      "w": 111,
+      "h": 125,
+      "rw": 94.91,
+      "rh": 107.5,
+      "y_bot": 414,
+      "y_top": 290,
+      "area": 9663,
+      "clipped": false,
+      "contact_m": [
+        0.2853,
+        -0.01131
+      ],
+      "bearing_rad": -0.07694
+    },
+    "o1": {
+      "cx": 187.23,
+      "cy": 375.85,
+      "w": 117,
+      "h": 127,
+      "rw": 86.61,
+      "rh": 107.5,
+      "y_bot": 436,
+      "y_top": 310,
+      "area": 8780,
+      "clipped": false,
+      "contact_m": [
+        0.26942,
+        0.04198
+      ],
+      "bearing_rad": 0.27153
+    }
+  },
+  {
+    "trial": 71,
+    "split": "holdout",
+    "direction": "rotate-left",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -12.72,
+    "dy_mm": 49.09,
+    "dyaw_rad": 0.32465,
+    "dyaw_deg": 18.6,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 187.21,
+      "cy": 375.73,
+      "w": 117,
+      "h": 125,
+      "rw": 86.5,
+      "rh": 107.65,
+      "y_bot": 435,
+      "y_top": 311,
+      "area": 8771,
+      "clipped": false,
+      "contact_m": [
+        0.26942,
+        0.04198
+      ],
+      "bearing_rad": 0.27152
+    },
+    "o1": {
+      "cx": 307.95,
+      "cy": 355.81,
+      "w": 112,
+      "h": 126,
+      "rw": 94.92,
+      "rh": 107.57,
+      "y_bot": 419,
+      "y_top": 294,
+      "area": 9643,
+      "clipped": false,
+      "contact_m": [
+        0.28214,
+        -0.00711
+      ],
+      "bearing_rad": -0.05313
+    }
+  },
+  {
+    "trial": 72,
+    "split": "holdout",
+    "direction": "rotate-right",
+    "board_speed": 50,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 15.65,
+    "dy_mm": -50.88,
+    "dyaw_rad": -0.34212,
+    "dyaw_deg": -19.6,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 307.95,
+      "cy": 355.81,
+      "w": 112,
+      "h": 126,
+      "rw": 94.92,
+      "rh": 107.57,
+      "y_bot": 419,
+      "y_top": 294,
+      "area": 9643,
+      "clipped": false,
+      "contact_m": [
+        0.28214,
+        -0.00711
+      ],
+      "bearing_rad": -0.05313
+    },
+    "o1": {
+      "cx": 181.78,
+      "cy": 380.96,
+      "w": 117,
+      "h": 126,
+      "rw": 86.91,
+      "rh": 107.29,
+      "y_bot": 441,
+      "y_top": 316,
+      "area": 8761,
+      "clipped": false,
+      "contact_m": [
+        0.26649,
+        0.04377
+      ],
+      "bearing_rad": 0.28899
+    }
+  },
+  {
+    "trial": 73,
+    "split": "fit",
+    "direction": "left",
+    "board_speed": 55,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -16.72,
+    "dy_mm": 4.01,
+    "dyaw_rad": 0.05379,
+    "dyaw_deg": 3.08,
+    "voltage_v": 7.472,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 181.75,
+      "cy": 380.92,
+      "w": 117,
+      "h": 126,
+      "rw": 86.6,
+      "rh": 107.43,
+      "y_bot": 441,
+      "y_top": 316,
+      "area": 8738,
+      "clipped": false,
+      "contact_m": [
+        0.26649,
+        0.04377
+      ],
+      "bearing_rad": 0.28903
+    },
+    "o1": {
+      "cx": 196.27,
+      "cy": 350.32,
+      "w": 114,
+      "h": 128,
+      "rw": 86.31,
+      "rh": 106.44,
+      "y_bot": 412,
+      "y_top": 285,
+      "area": 8718,
+      "clipped": false,
+      "contact_m": [
+        0.28321,
+        0.03976
+      ],
+      "bearing_rad": 0.23524
+    }
+  },
+  {
+    "trial": 74,
+    "split": "fit",
+    "direction": "right",
+    "board_speed": 55,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 20.22,
+    "dy_mm": -20.21,
+    "dyaw_rad": -0.16163,
+    "dyaw_deg": -9.26,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 196.27,
+      "cy": 350.32,
+      "w": 114,
+      "h": 128,
+      "rw": 86.31,
+      "rh": 106.44,
+      "y_bot": 412,
+      "y_top": 285,
+      "area": 8718,
+      "clipped": false,
+      "contact_m": [
+        0.28321,
+        0.03976
+      ],
+      "bearing_rad": 0.23524
+    },
+    "o1": {
+      "cx": 142.57,
+      "cy": 387.17,
+      "w": 115,
+      "h": 126,
+      "rw": 83.2,
+      "rh": 106.54,
+      "y_bot": 447,
+      "y_top": 322,
+      "area": 8179,
+      "clipped": false,
+      "contact_m": [
+        0.26299,
+        0.05997
+      ],
+      "bearing_rad": 0.39687
+    }
+  },
+  {
+    "trial": 75,
+    "split": "fit",
+    "direction": "left",
+    "board_speed": 55,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -15.86,
+    "dy_mm": 7.36,
+    "dyaw_rad": 0.07844,
+    "dyaw_deg": 4.49,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 142.44,
+      "cy": 387.22,
+      "w": 115,
+      "h": 126,
+      "rw": 82.98,
+      "rh": 106.8,
+      "y_bot": 447,
+      "y_top": 322,
+      "area": 8142,
+      "clipped": false,
+      "contact_m": [
+        0.26299,
+        0.05997
+      ],
+      "bearing_rad": 0.39724
+    },
+    "o1": {
+      "cx": 164.93,
+      "cy": 358.49,
+      "w": 113,
+      "h": 126,
+      "rw": 83.02,
+      "rh": 106.82,
+      "y_bot": 419,
+      "y_top": 294,
+      "area": 8268,
+      "clipped": false,
+      "contact_m": [
+        0.27885,
+        0.05261
+      ],
+      "bearing_rad": 0.3188
+    }
+  },
+  {
+    "trial": 76,
+    "split": "fit",
+    "direction": "right",
+    "board_speed": 55,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 20.68,
+    "dy_mm": -16.55,
+    "dyaw_rad": -0.14504,
+    "dyaw_deg": -8.31,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 164.93,
+      "cy": 358.49,
+      "w": 113,
+      "h": 126,
+      "rw": 83.02,
+      "rh": 106.82,
+      "y_bot": 419,
+      "y_top": 294,
+      "area": 8268,
+      "clipped": false,
+      "contact_m": [
+        0.27885,
+        0.05261
+      ],
+      "bearing_rad": 0.3188
+    },
+    "o1": {
+      "cx": 119.75,
+      "cy": 395.53,
+      "w": 113,
+      "h": 122,
+      "rw": 83.04,
+      "rh": 104.65,
+      "y_bot": 453,
+      "y_top": 332,
+      "area": 7866,
+      "clipped": false,
+      "contact_m": [
+        0.25817,
+        0.06916
+      ],
+      "bearing_rad": 0.46384
+    }
+  },
+  {
+    "trial": 77,
+    "split": "holdout",
+    "direction": "left",
+    "board_speed": 55,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -17.82,
+    "dy_mm": 9.47,
+    "dyaw_rad": 0.0989,
+    "dyaw_deg": 5.67,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 119.79,
+      "cy": 395.68,
+      "w": 113,
+      "h": 123,
+      "rw": 82.6,
+      "rh": 104.66,
+      "y_bot": 454,
+      "y_top": 332,
+      "area": 7855,
+      "clipped": false,
+      "contact_m": [
+        0.25817,
+        0.06916
+      ],
+      "bearing_rad": 0.46389
+    },
+    "o1": {
+      "cx": 147.89,
+      "cy": 363.47,
+      "w": 113,
+      "h": 126,
+      "rw": 82.01,
+      "rh": 106.8,
+      "y_bot": 424,
+      "y_top": 299,
+      "area": 8022,
+      "clipped": false,
+      "contact_m": [
+        0.27599,
+        0.05969
+      ],
+      "bearing_rad": 0.36499
+    }
+  },
+  {
+    "trial": 78,
+    "split": "holdout",
+    "direction": "right",
+    "board_speed": 55,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 21.62,
+    "dy_mm": -14.93,
+    "dyaw_rad": -0.14225,
+    "dyaw_deg": -8.15,
+    "voltage_v": 7.452,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 147.89,
+      "cy": 363.47,
+      "w": 113,
+      "h": 126,
+      "rw": 82.01,
+      "rh": 106.8,
+      "y_bot": 424,
+      "y_top": 299,
+      "area": 8022,
+      "clipped": false,
+      "contact_m": [
+        0.27599,
+        0.05969
+      ],
+      "bearing_rad": 0.36499
+    },
+    "o1": {
+      "cx": 105.51,
+      "cy": 401.84,
+      "w": 111,
+      "h": 121,
+      "rw": 81.68,
+      "rh": 103.54,
+      "y_bot": 459,
+      "y_top": 339,
+      "area": 7574,
+      "clipped": false,
+      "contact_m": [
+        0.25437,
+        0.07462
+      ],
+      "bearing_rad": 0.50724
+    }
+  },
+  {
+    "trial": 79,
+    "split": "fit",
+    "direction": "left",
+    "board_speed": 65,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -23.19,
+    "dy_mm": 10.55,
+    "dyaw_rad": 0.12025,
+    "dyaw_deg": 6.89,
+    "voltage_v": 7.482,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 105.51,
+      "cy": 402.03,
+      "w": 111,
+      "h": 122,
+      "rw": 81.68,
+      "rh": 103.7,
+      "y_bot": 459,
+      "y_top": 338,
+      "area": 7577,
+      "clipped": false,
+      "contact_m": [
+        0.25414,
+        0.0746
+      ],
+      "bearing_rad": 0.50746
+    },
+    "o1": {
+      "cx": 137.84,
+      "cy": 359.52,
+      "w": 110,
+      "h": 125,
+      "rw": 79.82,
+      "rh": 105.65,
+      "y_bot": 419,
+      "y_top": 295,
+      "area": 7741,
+      "clipped": false,
+      "contact_m": [
+        0.27733,
+        0.06405
+      ],
+      "bearing_rad": 0.38721
+    }
+  },
+  {
+    "trial": 80,
+    "split": "fit",
+    "direction": "right",
+    "board_speed": 65,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 26.95,
+    "dy_mm": -17.78,
+    "dyaw_rad": -0.17308,
+    "dyaw_deg": -9.92,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 137.84,
+      "cy": 359.52,
+      "w": 110,
+      "h": 125,
+      "rw": 79.82,
+      "rh": 105.65,
+      "y_bot": 419,
+      "y_top": 295,
+      "area": 7741,
+      "clipped": false,
+      "contact_m": [
+        0.27733,
+        0.06405
+      ],
+      "bearing_rad": 0.38721
+    },
+    "o1": {
+      "cx": 87.59,
+      "cy": 407.91,
+      "w": 107,
+      "h": 120,
+      "rw": 79.79,
+      "rh": 102.89,
+      "y_bot": 464,
+      "y_top": 345,
+      "area": 7150,
+      "clipped": false,
+      "contact_m": [
+        0.25038,
+        0.08183
+      ],
+      "bearing_rad": 0.56029
+    }
+  },
+  {
+    "trial": 81,
+    "split": "fit",
+    "direction": "left",
+    "board_speed": 65,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -23.22,
+    "dy_mm": 10.74,
+    "dyaw_rad": 0.1259,
+    "dyaw_deg": 7.21,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 87.76,
+      "cy": 407.69,
+      "w": 107,
+      "h": 120,
+      "rw": 80.72,
+      "rh": 102.04,
+      "y_bot": 464,
+      "y_top": 345,
+      "area": 7208,
+      "clipped": false,
+      "contact_m": [
+        0.25012,
+        0.08176
+      ],
+      "bearing_rad": 0.55959
+    },
+    "o1": {
+      "cx": 121.13,
+      "cy": 366.04,
+      "w": 108,
+      "h": 123,
+      "rw": 78.49,
+      "rh": 105.12,
+      "y_bot": 425,
+      "y_top": 303,
+      "area": 7387,
+      "clipped": false,
+      "contact_m": [
+        0.27334,
+        0.07102
+      ],
+      "bearing_rad": 0.43369
+    }
+  },
+  {
+    "trial": 82,
+    "split": "fit",
+    "direction": "right",
+    "board_speed": 65,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": 24.51,
+    "dy_mm": -15.88,
+    "dyaw_rad": -0.16107,
+    "dyaw_deg": -9.23,
+    "voltage_v": 7.432,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 121.13,
+      "cy": 366.04,
+      "w": 108,
+      "h": 123,
+      "rw": 78.49,
+      "rh": 105.12,
+      "y_bot": 425,
+      "y_top": 303,
+      "area": 7387,
+      "clipped": false,
+      "contact_m": [
+        0.27334,
+        0.07102
+      ],
+      "bearing_rad": 0.43369
+    },
+    "o1": {
+      "cx": 75.79,
+      "cy": 411.44,
+      "w": 105,
+      "h": 118,
+      "rw": 77.3,
+      "rh": 101.61,
+      "y_bot": 467,
+      "y_top": 350,
+      "area": 6847,
+      "clipped": false,
+      "contact_m": [
+        0.24883,
+        0.0869
+      ],
+      "bearing_rad": 0.59476
+    }
+  },
+  {
+    "trial": 83,
+    "split": "holdout",
+    "direction": "left",
+    "board_speed": 65,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": -16.88,
+    "dy_mm": 1.35,
+    "dyaw_rad": 0.06344,
+    "dyaw_deg": 3.63,
+    "voltage_v": 7.442,
+    "mode": "floor",
+    "obs_ok": true,
+    "o0": {
+      "cx": 75.83,
+      "cy": 411.47,
+      "w": 105,
+      "h": 118,
+      "rw": 77.49,
+      "rh": 102.38,
+      "y_bot": 467,
+      "y_top": 350,
+      "area": 6806,
+      "clipped": false,
+      "contact_m": [
+        0.24883,
+        0.0869
+      ],
+      "bearing_rad": 0.59468
+    },
+    "o1": {
+      "cx": 86.28,
+      "cy": 378.72,
+      "w": 104,
+      "h": 119,
+      "rw": 74.07,
+      "rh": 104.34,
+      "y_bot": 435,
+      "y_top": 317,
+      "area": 6710,
+      "clipped": false,
+      "contact_m": [
+        0.26571,
+        0.08555
+      ],
+      "bearing_rad": 0.53124
+    }
+  },
+  {
+    "trial": 84,
+    "split": "holdout",
+    "direction": "right",
+    "board_speed": 65,
+    "pulse_s": 0.1,
+    "measured_pulse_s": 0.1,
+    "dx_mm": null,
+    "dy_mm": null,
+    "dyaw_rad": null,
+    "dyaw_deg": null,
+    "voltage_v": 7.462,
+    "mode": "floor",
+    "obs_ok": false,
+    "o0": {
+      "cx": 86.28,
+      "cy": 378.72,
+      "w": 104,
+      "h": 119,
+      "rw": 74.07,
+      "rh": 104.34,
+      "y_bot": 435,
+      "y_top": 317,
+      "area": 6710,
+      "clipped": false,
+      "contact_m": [
+        0.26571,
+        0.08555
+      ],
+      "bearing_rad": 0.53124
+    },
+    "o1": {
+      "cx": 41.94,
+      "cy": 430.3,
+      "w": 92,
+      "h": 107,
+      "rw": 71.42,
+      "rh": 101.12,
+      "y_bot": 479,
+      "y_top": 373,
+      "area": 5940,
+      "clipped": true,
+      "contact_m": null,
+      "bearing_rad": 0.70625
+    }
+  }
+]

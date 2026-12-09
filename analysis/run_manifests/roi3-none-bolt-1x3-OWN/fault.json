@@ -1,0 +1,7 @@
+{
+  "fault_mode": "none",
+  "step_s": 3.0,
+  "hybrid_heartbeat_s": null,
+  "inner_launcher": "run_chen2d.py",
+  "fault_3r_launch_py_sha256": "586bd549fb6387b0b49797f64657e4287fcd11eb97feaaf28bd26be0ebc55feb"
+}

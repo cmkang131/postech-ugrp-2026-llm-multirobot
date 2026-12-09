@@ -1,0 +1,17 @@
+series,model,robots,map_set,structure,provider,limit_k,limit_tokens,successes,n,n_target,status,success_rate,wilson_lo,wilson_hi,mean_dr,median_calls,first_cut,n_first,first_cut_rate,folders
+NIM,Super 120B,12,scaled:1,CMAS,NIM,8,8192,0,12,12,complete,0.0,0.0,0.2425,0.0,9.0,12,12,1.0,rdo8-super-4x3-CMAS
+NIM,Super 120B,12,scaled:1,CMAS,NIM,16,16384,3,12,12,complete,0.25,0.0889,0.5323,0.3472,12.5,11,12,0.9167,rd1-super-4x3-CMAS
+NIM,Super 120B,12,scaled:1,CMAS,NIM,20,20480,10,12,12,complete,0.8333,0.552,0.953,0.8542,14.5,10,12,0.8333,bd20k-super-4x3-CMAS
+NIM,Super 120B,12,scaled:1,CMAS,NIM,24,24576,12,12,12,complete,1.0,0.7575,1.0,1.0,9.5,5,12,0.4167,rdo24-super-4x3-CMAS
+NIM,Super 120B,12,scaled:1,CMAS,NIM,32,32768,12,12,12,complete,1.0,0.7575,1.0,1.0,8.5,0,12,0.0,rd1o32-super-4x3-CMAS;rdo32b-super-4x3-CMAS
+NIM,Super 120B,12,scaled:1,GROUP,NIM,12,12288,1,12,12,complete,0.0833,0.0149,0.3539,0.5903,82.0,9,12,0.75,bd12k-super-4x3-GROUP
+NIM,Super 120B,12,scaled:1,GROUP,NIM,16,16384,12,12,12,complete,1.0,0.7575,1.0,1.0,62.5,6,12,0.5,rd1-super-4x3-GROUP
+NIM,Super 120B,12,scaled:1,GROUP,NIM,32,32768,12,12,12,complete,1.0,0.7575,1.0,1.0,36.5,0,12,0.0,rp32-super-4x3-GROUP
+NIM,Super 120B,12,scaled:1,OWN,NIM,12,12288,12,12,12,complete,1.0,0.7575,1.0,1.0,165.5,2,12,0.1667,bd12k-super-4x3-OWN
+NIM,Super 120B,12,scaled:1,OWN,NIM,16,16384,12,12,12,complete,1.0,0.7575,1.0,1.0,118.5,1,12,0.0833,rd1-super-4x3-OWN
+NIM,Super 120B,12,scaled:1,OWN,NIM,32,32768,12,12,12,complete,1.0,0.7575,1.0,1.0,109.5,0,12,0.0,rp32-super-4x3-OWN
+OpenRouter,Super 120B,12,scaled:1,CMAS,OpenRouter,20,20480,9,12,12,complete,0.75,0.4677,0.9111,0.7917,9.0,9,12,0.75,bd20k-superor-4x3-CMAS
+OpenRouter,Super 120B,12,scaled:1,GROUP,OpenRouter,12,12288,4,7,12,partial,0.5714,0.2505,0.8418,0.75,67.0,7,7,1.0,bd12k-superor-4x3-GROUP
+NIM-ext42,Super 120B,12,scaled:1,CMAS,NIM,16,16384,11,42,42,complete,0.2619,0.153,0.4107,0.375,12.0,37,42,0.881,rd1-super-4x3-CMAS;rd1m-super-4x3-CMAS;rfu-confirm-16k-super-4x3-CMAS
+NIM-ext42,Super 120B,12,scaled:1,CMAS,NIM,32,32768,42,42,42,complete,1.0,0.9162,1.0,1.0,7.5,2,42,0.0476,rd1o32-super-4x3-CMAS;rdo32b-super-4x3-CMAS;rd1m32-super-4x3-CMAS;rfu-confirm-32k-super-4x3-CMAS
+NIM-ext42,Super 120B,12,scaled:1,GROUP,NIM,16,16384,41,42,42,complete,0.9762,0.8768,0.9958,0.9881,54.0,23,42,0.5476,rd1-super-4x3-GROUP;rd1m-super-4x3-GROUP;rfu-confirm-team3-super-4x3-GROUP

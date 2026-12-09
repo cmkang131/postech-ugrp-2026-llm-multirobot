@@ -1,0 +1,8 @@
+{
+  "fault_mode": "planner_offline_moves",
+  "k_moves": 4,
+  "step_s": 3.0,
+  "hybrid_heartbeat_s": null,
+  "inner_launcher": "run_chen2d.py",
+  "fault_3r_launch_py_sha256": "753eeecb305c96c1ae130090cec9a1c6fe32b6c88edcf7407227ea38a47389a8"
+}

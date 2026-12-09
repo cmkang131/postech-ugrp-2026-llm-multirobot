@@ -1,0 +1,11 @@
+{
+  "async_exec": true,
+  "async_model_version": 2,
+  "wake_mode": "event",
+  "step_s": 3.0,
+  "earlier_mode": "pending",
+  "hybrid_heartbeat_s": 30.0,
+  "fake_latency": "",
+  "inner_launcher": "run_chen2d.py",
+  "async_launch_py_sha256": "54039d9b1ebd98df34db2dc62b9b828d7cb9f7f78dcf45c02b06fc0f1416bfa9"
+}

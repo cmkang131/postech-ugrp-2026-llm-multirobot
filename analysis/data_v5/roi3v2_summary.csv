@@ -1,0 +1,19 @@
+model,fault,structure,successes,n,n_target,status,success_rate,wilson_lo,wilson_hi,mean_dr,q25_dr,q75_dr,has_makespan,makespan_med_s,makespan_q25_s,makespan_q75_s,sim_clock_med_s,median_calls,q25_calls,q75_calls,planner_offline_med_s,n_switched,hybrid_switch_med_s,hybrid_heartbeat_s,delayed_eps,door_collisions_per_ep,stop_reasons,folder
+Bolt 4B,none,CMAS,11,12,12,complete,0.9167,0.6461,0.9851,0.9861,1.0,1.0,1,257.69,195.04,278.57,259.7,7.0,5.0,9.0,-1.0,0,-1.0,0.0,0,0.67,complete:11; Syntactic Error:1,roi3v2-none-bolt-1x3-CMAS
+Bolt 4B,none,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,277.38,224.8,304.73,277.38,17.5,16.75,20.25,-1.0,0,-1.0,0.0,0,2.33,complete:12,roi3v2-none-bolt-1x3-OWN
+Bolt 4B,none,HYBRID,10,12,12,complete,0.8333,0.552,0.953,0.9722,1.0,1.0,1,233.83,162.36,267.57,233.83,6.5,5.75,8.5,-1.0,0,-1.0,120.0,0,0.5,complete:10; no actions proposed:2,roi3v2-none-bolt-1x3-HYBRID
+Bolt 4B,link1m,CMAS,10,12,12,complete,0.8333,0.552,0.953,0.9444,1.0,1.0,1,370.04,291.37,435.75,396.75,11.0,8.5,12.0,-1.0,0,-1.0,0.0,12,2.67,complete:10; Syntactic Error:2,roi3v2-link1m-bolt-1x3-CMAS
+Bolt 4B,link1m,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,314.64,274.6,378.68,314.64,19.5,14.5,24.75,-1.0,0,-1.0,0.0,12,2.42,complete:12,roi3v2-link1m-bolt-1x3-OWN
+Bolt 4B,link1m,HYBRID,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,394.16,258.67,455.15,394.16,10.5,8.75,11.25,-1.0,0,-1.0,120.0,12,1.92,complete:12,roi3v2-link1m-bolt-1x3-HYBRID
+Bolt 4B,poffm4,CMAS,0,12,12,complete,0.0,0.0,0.2425,0.3472,0.1667,0.5,0,-1.0,-1.0,-1.0,47.53,1.0,1.0,1.25,41.25,0,-1.0,0.0,0,0.33,planner_offline:12,roi3v2-poffm4-bolt-1x3-CMAS
+Bolt 4B,poffm4,OWN,11,12,12,complete,0.9167,0.6461,0.9851,0.9861,1.0,1.0,1,268.78,218.45,305.96,267.44,16.5,14.25,21.5,29.31,0,-1.0,0.0,0,2.83,complete:11; no actions proposed:1,roi3v2-poffm4-bolt-1x3-OWN
+Bolt 4B,poffm4,HYBRID,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,366.91,308.93,431.38,366.91,12.5,7.0,15.75,59.73,12,179.73,120.0,0,2.0,complete:12,roi3v2-poffm4-bolt-1x3-HYBRID
+Bolt 4B,hw2m4,CMAS,0,12,12,complete,0.0,0.0,0.2425,0.5417,0.3333,0.7084,0,-1.0,-1.0,-1.0,186.08,4.5,2.75,14.5,-1.0,0,-1.0,0.0,0,3.75,no actions proposed:8; Syntactic Error:2; stalled after door collisions:2,roi3v2-hw2m4-bolt-1x3-CMAS
+Bolt 4B,hw2m4,OWN,0,12,12,complete,0.0,0.0,0.2425,0.625,0.5,0.8333,0,-1.0,-1.0,-1.0,220.1,12.0,6.75,44.25,-1.0,0,-1.0,0.0,0,4.83,no actions proposed:8; planning round ceiling:4,roi3v2-hw2m4-bolt-1x3-OWN
+Bolt 4B,hw2m4,HYBRID,0,12,12,complete,0.0,0.0,0.2425,0.6111,0.5,0.6667,0,-1.0,-1.0,-1.0,251.44,5.5,3.0,8.25,-1.0,1,191.24,120.0,0,2.92,no actions proposed:9; stalled after door collisions:2; planning round ceiling:1,roi3v2-hw2m4-bolt-1x3-HYBRID
+Ultra 550B,poffm4,CMAS,0,12,12,complete,0.0,0.0,0.2425,0.5278,0.4583,0.6667,0,-1.0,-1.0,-1.0,352.69,1.0,1.0,1.0,343.69,0,-1.0,0.0,0,0.08,planner_offline:12,roi3v2-poffm4-ultra-1x3-CMAS
+Ultra 550B,poffm4,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,2297.17,1793.08,3843.14,2297.17,11.5,10.75,14.25,1349.77,0,-1.0,0.0,0,4.0,complete:12,roi3v2-poffm4-ultra-1x3-OWN
+Ultra 550B,poffm4,HYBRID,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,1326.05,1061.04,1717.57,1326.05,7.0,3.0,9.75,271.65,12,828.16,600.0,0,2.58,complete:12,roi3v2-poffm4-ultra-1x3-HYBRID
+GLM-5.3-Flash,poffm4,CMAS,0,12,12,complete,0.0,0.0,0.2425,0.5556,0.5,0.6667,0,-1.0,-1.0,-1.0,568.14,1.0,1.0,2.0,560.64,0,-1.0,0.0,0,0.08,planner_offline:12,roi3v2-poffm4-glm53-1x3-CMAS
+GLM-5.3-Flash,poffm4,OWN,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,2295.06,1536.82,3490.76,2295.06,22.5,17.75,26.75,924.02,0,-1.0,0.0,0,2.75,complete:12,roi3v2-poffm4-glm53-1x3-OWN
+GLM-5.3-Flash,poffm4,HYBRID,12,12,12,complete,1.0,0.7575,1.0,1.0,1.0,1.0,1,1501.46,1206.58,2832.91,1501.46,9.0,4.75,22.25,570.93,11,686.53,600.0,0,2.08,complete:12,roi3v2-poffm4-glm53-1x3-HYBRID

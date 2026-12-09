@@ -1,0 +1,61 @@
+{
+  "robot_id": "ugrp1",
+  "measured": false,
+  "source": null,
+  "_how_to_fill": "Copy to <robot_id>.json. motor/sign: which board channel drives each sim wheel and in which direction (T03 bench, wheels lifted). points: [sim_abs, board_abs] pairs where the measured displacement per 0.1 s pulse matches the sim (T03); sim range is 0.31..0.40, board values must be 35..100. servo_min_duration_s: shortest move time the board accepts (T04). Set measured=true only after the measurements are recorded under experiments/.",
+  "wheels": {
+    "front_left":  {"motor": null, "sign": null, "points": []},
+    "front_right": {"motor": null, "sign": null, "points": []},
+    "rear_left":   {"motor": null, "sign": null, "points": []},
+    "rear_right":  {"motor": null, "sign": null, "points": []}
+  },
+  "servo_min_duration_s": null,
+  "sim_no_motion_max": 0.32,
+  "pulse_scale": {"drive": 1.0, "rotate": 1.0, "strafe": 1.0},
+  "servos": {
+    "1": {"offset_pwm": 0, "min_pwm": 500, "max_pwm": 2500},
+    "3": {"offset_pwm": 0, "min_pwm": 500, "max_pwm": 2500},
+    "4": {"offset_pwm": 0, "min_pwm": 500, "max_pwm": 2500},
+    "5": {"offset_pwm": 0, "min_pwm": 500, "max_pwm": 2500},
+    "6": {"offset_pwm": 0, "min_pwm": 500, "max_pwm": 2500}
+  },
+  "camera": {
+    "enabled": false,
+    "f_real": 450.0,
+    "pitch_offset_deg": 0.0,
+    "yaw_offset_deg": 0.0,
+    "roll_offset_deg": 0.0,
+    "cx_real": 320.0,
+    "cy_real": 240.0,
+    "d_real": null,
+    "jpeg_quality": 90
+  },
+  "vision": {
+    "red_hue_max": 0,
+    "red_hue_min_high": 172,
+    "red_sat_min": 185,
+    "red_v_min": 90,
+    "red_glare_v_min": 256,
+    "red_glare_sat_min": 60,
+    "blue_v_min": 70,
+    "dark_v_max": 45,
+    "body_sat_min": 140,
+    "seg5_clean": false,
+    "survey_early_stop": false,
+    "skip_face_align": false,
+    "abort_on_approach_fail": true,
+    "lost_stop_ticks": 6,
+    "act_max_drive_ticks": 12,
+    "approach_lat_tol_m": 0.006,
+    "approach_dist_tol_m": 0.004,
+    "approach_pos_gate_m": 0.25,
+    "approach_visual_closed_loop": false,
+    "survey_size_ratio_min": 0.0,
+    "approach_contact_target_m": 0.0,
+    "handover_prewarm": false,
+    "face_align_wide_edge_m": 0.039,
+    "face_align_yaw_tol_deg": 4.0,
+    "area_scale": 1.0,
+    "camera_pitch_offset_deg": 0.0
+  }
+}

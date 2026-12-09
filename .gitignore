@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Run outputs (regenerated)
+sim_2d/runs/
+analysis/figs_v4/
+analysis/figs_v5/
+analysis/figs_v5_slide/
+outputs/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+api_key
+id_rsa*
+id_ed25519*
+.claude/
+
+# Model weights and large media
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.mp4
+*.mov
+
+# OS
+.DS_Store
+Thumbs.db
