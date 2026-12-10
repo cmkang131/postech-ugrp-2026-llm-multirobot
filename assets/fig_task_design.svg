@@ -273,9 +273,9 @@
 <text x="815.00" y="431.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">Dead-zone drop</text>
 <text x="1045.00" y="431.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="end" xml:space="preserve">—</text>
 <text x="1185.00" y="431.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="end" xml:space="preserve">49–81 %†</text>
-<text x="815.00" y="448.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">Verified lifts</text>
+<text x="815.00" y="448.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="start" xml:space="preserve">Real lifts (ras1 cal)</text>
 <text x="1045.00" y="448.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="end" xml:space="preserve">—</text>
-<text x="1185.00" y="448.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="end" xml:space="preserve">0†</text>
+<text x="1185.00" y="448.50" font-family="NanumBarunGothic" font-size="10" fill="#111827" text-anchor="end" xml:space="preserve">pick_06, 08m, 3/4 CL</text>
 <polyline points="812.00,454.50 1188.00,454.50" fill="none" stroke="#1F2937" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="1000.00" y="488.00" font-family="NanumBarunGothic" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle" xml:space="preserve">(c) 실물 MasterPi 계측 프로토콜 (ugrp1)</text>
+<text x="1000.00" y="488.00" font-family="NanumBarunGothic" font-size="12" font-weight="bold" fill="#111827" text-anchor="middle" xml:space="preserve">(c) 실물 MasterPi 계측·검증 (ugrp1·ras1)</text>
 </svg>
