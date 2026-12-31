@@ -1,6 +1,8 @@
-# Real-Robot Green-Room & `CMAS vs OWN` Experiment Kit (2026-12-30)
+# Real-Robot Green-Room & `CMAS vs OWN` Experiment Kit (2026-12-31)
 
 Self-contained real-robot skill runner, multi-robot `CMAS vs OWN` communication-architecture harness, fleet preflight helper, calibrated green-room configs, and printable AprilTag 36h11 wall-sign cut-guides for UGRP MasterPi robots (`ras1`, `ras2`, `ugrp1`). Uses only each robot's onboard wrist camera — no overhead camera required.
+
+> **Scope note:** Individual 3-robot AprilTag placements (`ID 0/1/2`), the 2-robot inter-room relay (`ras2` → `ras1`), separate `ras2` live carpet ACT grasp, and the NIM `CMAS/OWN` dry-run matrix (12/12) are verified. Simultaneous 3-robot live LLM autonomous transport is the remaining next step.
 
 ---
 
