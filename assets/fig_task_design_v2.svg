@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560pt" height="404pt" viewBox="0 0 560 404">
+<rect x="0" y="0" width="560" height="404" fill="#FFFFFF"/>
+<rect x="8.00" y="6.00" width="266.00" height="192.00" rx="0.0" fill="none" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="16.00" y="21.00" font-family="NanumBarunGothic" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="start" xml:space="preserve">(a) 2D 방–문 격자 과제 (rooms-doors)</text>
+<polyline points="28.00,30.00 244.00,30.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="28.00,94.00 244.00,94.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="28.00,30.00 28.00,94.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="244.00,30.00 244.00,94.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="100.00,30.00 100.00,52.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="100.00,72.00 100.00,94.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="94.00" y="56.00" width="12.00" height="12.00" rx="0" fill="none" stroke="#334155" stroke-width="0.85" stroke-dasharray="2,1.5"/>
+<polyline points="172.00,30.00 172.00,52.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="172.00,72.00 172.00,94.00" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="166.00" y="56.00" width="12.00" height="12.00" rx="0" fill="none" stroke="#334155" stroke-width="0.85" stroke-dasharray="2,1.5"/>
+<text x="35.00" y="42.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">방 0</text>
+<text x="107.00" y="42.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">방 1</text>
+<text x="179.00" y="42.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">방 2</text>
+<circle cx="224.00" cy="47.00" r="5.8" fill="none" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="224.00" cy="47.00" r="1.8" fill="#1F2937" stroke="#1F2937" stroke-width="0.3"/>
+<circle cx="154.00" cy="47.00" r="5.8" fill="none" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="154.00" cy="47.00" r="1.8" fill="#1F2937" stroke="#1F2937" stroke-width="0.3"/>
+<circle cx="46.00" cy="78.00" r="5.8" fill="none" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="46.00" cy="78.00" r="1.8" fill="#1F2937" stroke="#1F2937" stroke-width="0.3"/>
+<rect x="43.00" y="49.00" width="10.00" height="10.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.75"/>
+<rect x="117.00" y="49.00" width="10.00" height="10.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.75"/>
+<rect x="185.00" y="73.00" width="10.00" height="10.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.75"/>
+<circle cx="76.00" cy="78.00" r="5.8" fill="#1F2937" stroke="#1F2937" stroke-width="0.5"/>
+<text x="76.00" y="81.00" font-family="NanumBarunGothic" font-size="8.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">1</text>
+<circle cx="148.00" cy="78.00" r="5.8" fill="#1F2937" stroke="#1F2937" stroke-width="0.5"/>
+<text x="148.00" y="81.00" font-family="NanumBarunGothic" font-size="8.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">2</text>
+<circle cx="220.00" cy="78.00" r="5.8" fill="#1F2937" stroke="#1F2937" stroke-width="0.5"/>
+<text x="220.00" y="81.00" font-family="NanumBarunGothic" font-size="8.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">3</text>
+<polyline points="48.00,59.00 48.00,62.00 89.00,62.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polygon points="94.00,62.00 88.60,64.00 88.60,60.00" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<polyline points="107.00,65.00 129.00,65.00" fill="none" stroke="#1E40AF" stroke-width="1.1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="2.5,1.8"/>
+<polygon points="134.00,65.00 128.60,67.00 128.60,63.00" fill="#1E40AF" stroke="none" stroke-width="0"/>
+<text x="118.00" y="78.00" font-family="NanumBarunGothic" font-size="8.4" fill="#1E40AF" text-anchor="middle" xml:space="preserve">릴레이</text>
+<text x="20.00" y="112.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">◎ 목표   ● 로봇   ■ 상자   □ 문 자리(용량 1)</text>
+<text x="20.00" y="139.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">격자</text>
+<rect x="46.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="51.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="56.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<text x="64.00" y="139.00" font-family="NanumBarunGothic" font-size="8.4" fill="#111827" text-anchor="start" xml:space="preserve">1×3</text>
+<rect x="88.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="93.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="98.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="88.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="93.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="98.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<text x="106.00" y="139.00" font-family="NanumBarunGothic" font-size="8.4" fill="#111827" text-anchor="start" xml:space="preserve">2×3</text>
+<rect x="130.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="135.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="140.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="130.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="135.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="140.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="130.00" y="138.80" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="135.00" y="138.80" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="140.00" y="138.80" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="130.00" y="143.20" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="135.00" y="143.20" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="140.00" y="143.20" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<text x="148.00" y="139.00" font-family="NanumBarunGothic" font-size="8.4" fill="#111827" text-anchor="start" xml:space="preserve">4×3</text>
+<rect x="172.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="177.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="182.00" y="130.00" width="5.00" height="4.40" rx="0" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="172.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="177.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="182.00" y="134.40" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="172.00" y="138.80" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="177.00" y="138.80" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="182.00" y="138.80" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="172.00" y="143.20" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="177.00" y="143.20" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="182.00" y="143.20" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="172.00" y="147.60" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="177.00" y="147.60" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="182.00" y="147.60" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="172.00" y="152.00" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="177.00" y="152.00" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<rect x="182.00" y="152.00" width="5.00" height="4.40" rx="0" fill="#F1F5F9" stroke="#1F2937" stroke-width="0.55"/>
+<text x="190.00" y="139.00" font-family="NanumBarunGothic" font-size="8.4" fill="#111827" text-anchor="start" xml:space="preserve">6×3</text>
+<text x="218.00" y="139.00" font-family="NanumBarunGothic" font-size="8.8" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">3–18대</text>
+<text x="20.00" y="173.00" font-family="NanumBarunGothic" font-size="8.9" fill="#111827" text-anchor="start" xml:space="preserve">출력 한도 8k–32k · 계획 지평 H=5 (대조 1)</text>
+<text x="20.00" y="188.00" font-family="NanumBarunGothic" font-size="8.5" fill="#4B5563" text-anchor="start" xml:space="preserve">밀도 R=1–2 · far2 · h12 / 결함 poffm4·link1m·hw2m4</text>
+<rect x="286.00" y="6.00" width="266.00" height="192.00" rx="0.0" fill="none" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="294.00" y="21.00" font-family="NanumBarunGothic" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="start" xml:space="preserve">(b) 3D MuJoCo 3-방 물리 무대</text>
+<rect x="300.00" y="45.00" width="105.13" height="71.56" rx="0" fill="none" stroke="#94A3B8" stroke-width="0.75" stroke-dasharray="3.5,2"/>
+<rect x="384.13" y="47.00" width="105.13" height="67.56" rx="0" fill="none" stroke="#94A3B8" stroke-width="0.75" stroke-dasharray="1.5,1.8"/>
+<polyline points="304.00,50.00 485.26,50.00" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="304.00,111.56 485.26,111.56" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="304.00,50.00 304.00,111.56" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="485.26,50.00 485.26,111.56" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="364.42,50.00 364.42,68.24" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="364.42,93.32 364.42,111.56" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="360.42" y="70.51" width="8.00" height="8.00" rx="0" fill="none" stroke="#1E40AF" stroke-width="0.8" stroke-dasharray="1.8,1.2"/>
+<rect x="360.42" y="83.05" width="8.00" height="8.00" rx="0" fill="none" stroke="#1E40AF" stroke-width="0.8" stroke-dasharray="1.8,1.2"/>
+<polyline points="424.84,50.00 424.84,68.24" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="424.84,93.32 424.84,111.56" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="420.84" y="70.51" width="8.00" height="8.00" rx="0" fill="none" stroke="#1E40AF" stroke-width="0.8" stroke-dasharray="1.8,1.2"/>
+<rect x="420.84" y="83.05" width="8.00" height="8.00" rx="0" fill="none" stroke="#1E40AF" stroke-width="0.8" stroke-dasharray="1.8,1.2"/>
+<rect x="329.71" y="109.36" width="9.00" height="4.40" rx="0" fill="#1F2937" stroke="#1F2937" stroke-width="0.4"/>
+<text x="334.21" y="124.56" font-family="NanumBarunGothic" font-size="8.5" fill="#111827" text-anchor="middle" xml:space="preserve">Sign 11</text>
+<rect x="390.13" y="109.36" width="9.00" height="4.40" rx="0" fill="#1F2937" stroke="#1F2937" stroke-width="0.4"/>
+<text x="394.63" y="124.56" font-family="NanumBarunGothic" font-size="8.5" fill="#111827" text-anchor="middle" xml:space="preserve">Sign 12</text>
+<rect x="450.55" y="109.36" width="9.00" height="4.40" rx="0" fill="#1F2937" stroke="#1F2937" stroke-width="0.4"/>
+<text x="455.05" y="124.56" font-family="NanumBarunGothic" font-size="8.5" fill="#111827" text-anchor="middle" xml:space="preserve">Sign 13</text>
+<rect x="335.20" y="86.78" width="9.60" height="12.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="340.00,86.78 340.00,83.28" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="347.20" y="95.78" font-family="NanumBarunGothic" font-size="8.5" fill="#111827" text-anchor="start" xml:space="preserve">r1</text>
+<rect x="395.62" y="86.78" width="9.60" height="12.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="400.42,86.78 400.42,83.28" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="407.62" y="95.78" font-family="NanumBarunGothic" font-size="8.5" fill="#111827" text-anchor="start" xml:space="preserve">r2</text>
+<rect x="456.04" y="86.78" width="9.60" height="12.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="460.84,86.78 460.84,83.28" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="468.04" y="95.78" font-family="NanumBarunGothic" font-size="8.5" fill="#111827" text-anchor="start" xml:space="preserve">r3</text>
+<rect x="320.88" y="61.18" width="5.00" height="5.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.6"/>
+<rect x="398.40" y="62.32" width="5.00" height="5.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.6"/>
+<rect x="440.58" y="60.04" width="5.00" height="5.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.6"/>
+<polyline points="304.00,37.00 485.26,37.00" fill="none" stroke="#1F2937" stroke-width="0.7" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="301.70,39.30 306.30,34.70" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="304.00,45.00 304.00,39.00" fill="none" stroke="#94A3B8" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="482.96,39.30 487.56,34.70" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="485.26,45.00 485.26,39.00" fill="none" stroke="#94A3B8" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="394.63" y="33.50" font-family="NanumBarunGothic" font-size="8.6" fill="#111827" text-anchor="middle" xml:space="preserve">7.95 m (방 3개 × 2.65 m)</text>
+<polyline points="494.26,50.00 494.26,111.56" fill="none" stroke="#1F2937" stroke-width="0.7" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="491.96,52.30 496.56,47.70" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="487.26,50.00 492.26,50.00" fill="none" stroke="#94A3B8" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="491.96,113.86 496.56,109.26" fill="none" stroke="#1F2937" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="487.26,111.56 492.26,111.56" fill="none" stroke="#94A3B8" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="498.76" y="83.98" font-family="NanumBarunGothic" font-size="8.6" fill="#111827" text-anchor="start" xml:space="preserve">2.70 m</text>
+<text x="296.00" y="146.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">점선 회색: 천장 ArUco ×2 (오차 ≤ 6.6 mm)</text>
+<text x="296.00" y="160.00" font-family="NanumBarunGothic" font-size="8.8" fill="#1E40AF" text-anchor="start" xml:space="preserve">점선 파랑: 문 폭 1.10 m · 넘김 자리 0.55 m</text>
+<text x="296.00" y="174.00" font-family="NanumBarunGothic" font-size="8.8" fill="#111827" text-anchor="start" xml:space="preserve">상자 34×40×32 mm (30 g) · 총 30 액추에이터</text>
+<text x="296.00" y="188.00" font-family="NanumBarunGothic" font-size="8.8" fill="#4B5563" text-anchor="start" xml:space="preserve">2D 시드 0/3/6 바이트 정합 · 미보정 동역학</text>
+<rect x="8.00" y="208.00" width="544.00" height="188.00" rx="0.0" fill="none" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="16.00" y="223.00" font-family="NanumBarunGothic" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="start" xml:space="preserve">(c) 실물 MasterPi 기구·센서 구성 및 3층위 검증 요약</text>
+<rect x="54.00" y="294.00" width="52.00" height="66.00" rx="2" fill="#F8FAFC" stroke="#1F2937" stroke-width="1.1"/>
+<rect x="42.00" y="299.00" width="10.00" height="21.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="43.80,305.00 50.20,302.00" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="43.80,309.40 50.20,306.40" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="43.80,313.80 50.20,310.80" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="43.80,318.20 50.20,315.20" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="108.00" y="299.00" width="10.00" height="21.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="109.80,302.00 116.20,305.00" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="109.80,306.40 116.20,309.40" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="109.80,310.80 116.20,313.80" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="109.80,315.20 116.20,318.20" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="42.00" y="336.00" width="10.00" height="21.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="43.80,339.00 50.20,342.00" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="43.80,343.40 50.20,346.40" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="43.80,347.80 50.20,350.80" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="43.80,352.20 50.20,355.20" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="108.00" y="336.00" width="10.00" height="21.00" rx="1" fill="#FFFFFF" stroke="#1F2937" stroke-width="0.9"/>
+<polyline points="109.80,342.00 116.20,339.00" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="109.80,346.40 116.20,343.40" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="109.80,350.80 116.20,347.80" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="109.80,355.20 116.20,352.20" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<rect x="60.00" y="321.00" width="40.00" height="15.00" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="0.8"/>
+<text x="80.00" y="331.80" font-family="NanumBarunGothic" font-size="8.2" fill="#111827" text-anchor="middle" xml:space="preserve">RPi 4B</text>
+<rect x="60.00" y="340.00" width="40.00" height="15.00" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="0.8"/>
+<text x="80.00" y="350.80" font-family="NanumBarunGothic" font-size="8.2" fill="#111827" text-anchor="middle" xml:space="preserve">STM32</text>
+<polyline points="80.00,317.00 80.00,284.00 80.00,265.00" fill="none" stroke="#1F2937" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="miter"/>
+<circle cx="80.00" cy="317.00" r="3.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="80.00" cy="284.00" r="3.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<circle cx="80.00" cy="265.00" r="3.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.0"/>
+<polyline points="72.50,262.00 87.50,262.00" fill="none" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="72.50,262.00 72.50,252.50" fill="none" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="87.50,262.00 87.50,252.50" fill="none" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+<polyline points="56.00,231.00 80.00,260.00 104.00,231.00" fill="none" stroke="#334155" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="2.5,2"/>
+<rect x="74.50" y="237.00" width="11.00" height="11.00" rx="0" fill="#64748B" stroke="#1F2937" stroke-width="0.8"/>
+<polyline points="98.00,238.00 131.00,238.00" fill="none" stroke="#334155" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<circle cx="98.00" cy="238.00" r="1.4" fill="#334155" stroke="#334155" stroke-width="0.3"/>
+<text x="136.00" y="241.00" font-family="NanumBarunGothic" font-size="8.9" fill="#111827" text-anchor="start" xml:space="preserve">손목 어안 640×480</text>
+<polyline points="86.00,244.00 124.00,244.00 124.00,254.00 131.00,254.00" fill="none" stroke="#334155" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<circle cx="86.00" cy="244.00" r="1.4" fill="#334155" stroke="#334155" stroke-width="0.3"/>
+<text x="136.00" y="257.00" font-family="NanumBarunGothic" font-size="8.9" fill="#111827" text-anchor="start" xml:space="preserve">30 mm 큐브 (벤치 표적)</text>
+<polyline points="84.00,284.00 131.00,284.00" fill="none" stroke="#334155" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<circle cx="84.00" cy="284.00" r="1.4" fill="#334155" stroke="#334155" stroke-width="0.3"/>
+<text x="136.00" y="287.00" font-family="NanumBarunGothic" font-size="8.9" fill="#111827" text-anchor="start" xml:space="preserve">4축 팔 + 집게 (5서보)</text>
+<text x="136.00" y="299.00" font-family="NanumBarunGothic" font-size="8.5" fill="#4B5563" text-anchor="start" xml:space="preserve">PWM 500–2500</text>
+<polyline points="116.00,309.00 131.00,317.00" fill="none" stroke="#334155" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<circle cx="116.00" cy="309.00" r="1.4" fill="#334155" stroke="#334155" stroke-width="0.3"/>
+<text x="136.00" y="320.00" font-family="NanumBarunGothic" font-size="8.9" fill="#111827" text-anchor="start" xml:space="preserve">메카넘 ×4 (속도 35–100)</text>
+<polyline points="100.00,347.00 131.00,347.00" fill="none" stroke="#334155" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<circle cx="100.00" cy="347.00" r="1.4" fill="#334155" stroke="#334155" stroke-width="0.3"/>
+<text x="136.00" y="350.00" font-family="NanumBarunGothic" font-size="8.9" fill="#111827" text-anchor="start" xml:space="preserve">I2C 0x7A · 5 ms 간격</text>
+<text x="80.00" y="375.00" font-family="NanumBarunGothic" font-size="8.5" fill="#4B5563" text-anchor="middle" xml:space="preserve">상단 평면도 · 전방 ↑</text>
+<polyline points="274.00,234.00 542.00,234.00" fill="none" stroke="#1F2937" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="277.00" y="248.30" font-family="NanumBarunGothic" font-size="9.0" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">층위 / 과제</text>
+<text x="361.00" y="248.30" font-family="NanumBarunGothic" font-size="9.0" font-weight="bold" fill="#111827" text-anchor="start" xml:space="preserve">실험 설정</text>
+<text x="539.00" y="248.30" font-family="NanumBarunGothic" font-size="9.0" font-weight="bold" fill="#111827" text-anchor="end" xml:space="preserve">핵심 검증 결과</text>
+<polyline points="274.00,253.50 542.00,253.50" fill="none" stroke="#1F2937" stroke-width="0.65" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="277.00" y="270.30" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">2D 격자 협업</text>
+<text x="361.00" y="270.30" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">13모델 · 7구조</text>
+<text x="539.00" y="270.30" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="end" xml:space="preserve">79검정 Holm</text>
+<text x="277.00" y="289.10" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">3D 넘겨주기</text>
+<text x="361.00" y="289.10" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">12시행 ×2 (교체)</text>
+<text x="539.00" y="289.10" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="end" xml:space="preserve">21/24 (87.5%)</text>
+<text x="277.00" y="307.90" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">3D 파일럿</text>
+<text x="361.00" y="307.90" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">시드 3 · 3구조</text>
+<text x="539.00" y="307.90" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="end" xml:space="preserve">5/6 (호출 4.5배↓)</text>
+<text x="277.00" y="326.70" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">3D 넓시작 ACT</text>
+<text x="361.00" y="326.70" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">40점 (+P5 정렬)</text>
+<text x="539.00" y="326.70" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="end" xml:space="preserve">2→8 → 38/40</text>
+<text x="277.00" y="345.50" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">실물 벤치</text>
+<text x="361.00" y="345.50" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">ugrp1 84회 펄스</text>
+<text x="539.00" y="345.50" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="end" xml:space="preserve">15.3 mm (+40%)</text>
+<text x="277.00" y="364.30" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">초록 아레나</text>
+<text x="361.00" y="364.30" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="start" xml:space="preserve">ras1·ras2 손목 단독</text>
+<text x="539.00" y="364.30" font-family="NanumBarunGothic" font-size="9.0" fill="#111827" text-anchor="end" xml:space="preserve">시야 밖·2대 릴레이</text>
+<polyline points="274.00,369.50 542.00,369.50" fill="none" stroke="#1F2937" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="274.00" y="386.00" font-family="NanumBarunGothic" font-size="8.5" fill="#4B5563" text-anchor="start" xml:space="preserve">※ 전 층위 동일 방–문–표지 구조 · 세부 매니페스트는 GitHub 공개</text>
+</svg>
