@@ -1,0 +1,199 @@
+{
+  "robot_id": "ras1",
+  "measured": true,
+  "source": {
+    "note": "Calibrated ras1 profile (2026-12-05..2026-12-08). Wheel map M1=FL:+1, M2=FR:+1, M3=RL:+1, M4=RR:+1 verified on live floor pulses (16 paired 0.05-0.10s trials at board speed 35: drive 11.45 mm/0.10s = 97% sim, strafe 11.43 mm/0.10s = 100% sim, rotate 4.43 deg/0.10s = 86% sim). 8-posture camera_pitch_table fitted from 3-station sweep (0.387/0.284/0.225 m) and T04 servo-4 offset verified with static pinch+lift at 18.3 cm. All PR #738 safety guards armed.",
+    "wheel_map": "M1=FL:+1, M2=FR:+1, M3=RL:+1, M4=RR:+1",
+    "wheel_bench_speed35_mm_per_0.1s": {
+      "drive_fwd": 11.01,
+      "drive_bwd": 11.88,
+      "strafe_left": 8.82,
+      "strafe_right": 14.03,
+      "rotate_extrap_deg": 4.43
+    },
+    "camera_lens": "ras1-lens.json (stock K fx=619.52 fy=622.17 cx=287.69 cy=218.70, opencv_fisheye D)",
+    "near_pitch_fix_20261208": "T04 calibrated on ras1 (2026-12-08): servos.4.offset_pwm=-100 extends elbow outward +1.8cm at cube mid-height (physically verified grip+lift at 18.3cm golden station). camera_pitch_table NEAR posture [500,2500,-9.8] verified in full autonomous physical red-cube pick+lift (ras1_pick_06: finished=true, act_drive_ticks=0, rigid-hold verified) with UGRP_SEG5_SIM_RIM=1 + wood-floor HSV mask."
+  },
+  "wheels": {
+    "front_left": {
+      "motor": 1,
+      "sign": 1,
+      "points": [
+        [
+          0.32,
+          35.0
+        ],
+        [
+          0.4,
+          35.0
+        ]
+      ]
+    },
+    "front_right": {
+      "motor": 2,
+      "sign": 1,
+      "points": [
+        [
+          0.32,
+          35.0
+        ],
+        [
+          0.4,
+          35.0
+        ]
+      ]
+    },
+    "rear_left": {
+      "motor": 3,
+      "sign": 1,
+      "points": [
+        [
+          0.32,
+          35.0
+        ],
+        [
+          0.4,
+          35.0
+        ]
+      ]
+    },
+    "rear_right": {
+      "motor": 4,
+      "sign": 1,
+      "points": [
+        [
+          0.32,
+          35.0
+        ],
+        [
+          0.4,
+          35.0
+        ]
+      ]
+    }
+  },
+  "servo_min_duration_s": 0.02,
+  "sim_no_motion_max": 0.32,
+  "pulse_scale": {
+    "drive": 1.0,
+    "rotate": 1.0,
+    "strafe": 1.0
+  },
+  "servos": {
+    "1": {
+      "offset_pwm": 0,
+      "min_pwm": 500,
+      "max_pwm": 2500
+    },
+    "3": {
+      "offset_pwm": 0,
+      "min_pwm": 500,
+      "max_pwm": 2500
+    },
+    "4": {
+      "offset_pwm": -100,
+      "min_pwm": 500,
+      "max_pwm": 2500
+    },
+    "5": {
+      "offset_pwm": 0,
+      "min_pwm": 500,
+      "max_pwm": 2500
+    },
+    "6": {
+      "offset_pwm": 0,
+      "min_pwm": 500,
+      "max_pwm": 2500
+    }
+  },
+  "camera": {
+    "enabled": true,
+    "f_real": 620.8,
+    "pitch_offset_deg": 6.0,
+    "yaw_offset_deg": 0.0,
+    "roll_offset_deg": 0.0,
+    "cx_real": 287.68910608896766,
+    "cy_real": 218.69686648455726,
+    "d_real": [
+      -0.0199819517209417,
+      -0.1707593617153504,
+      -0.2568318201202376,
+      0.9650933421665181
+    ],
+    "jpeg_quality": 90
+  },
+  "vision": {
+    "red_hue_max": 0,
+    "red_hue_min_high": 158,
+    "red_sat_min": 150,
+    "red_v_min": 150,
+    "red_glare_v_min": 240,
+    "red_glare_sat_min": 35,
+    "blue_v_min": 140,
+    "dark_v_max": 0,
+    "body_sat_min": 230,
+    "seg5_clean": true,
+    "survey_early_stop": true,
+    "skip_face_align": false,
+    "abort_on_approach_fail": true,
+    "lost_stop_ticks": 6,
+    "act_max_drive_ticks": 12,
+    "act_max_lateral_run": 3,
+    "act_max_cube_shift_px": 40.0,
+    "approach_lat_tol_m": 0.006,
+    "approach_dist_tol_m": 0.008,
+    "approach_pos_gate_m": 0.6,
+    "approach_visual_closed_loop": true,
+    "face_align_wide_edge_m": 0.0,
+    "face_align_yaw_tol_deg": 10.0,
+    "area_scale": 0.5,
+    "survey_size_ratio_min": 0.45,
+    "camera_pitch_offset_deg": -3.0,
+    "camera_pitch_table": [
+      [
+        740,
+        2320,
+        -3.0
+      ],
+      [
+        760,
+        2360,
+        -4.4
+      ],
+      [
+        780,
+        2380,
+        -4.4
+      ],
+      [
+        740,
+        2380,
+        -4.5
+      ],
+      [
+        700,
+        2440,
+        -5.0
+      ],
+      [
+        640,
+        2440,
+        -5.4
+      ],
+      [
+        556,
+        2476,
+        -6.8
+      ],
+      [
+        500,
+        2500,
+        -9.8
+      ]
+    ],
+    "approach_posture_commit": true,
+    "approach_oscillation_watchdog": true,
+    "approach_contact_target_m": 0.22,
+    "handover_prewarm": true
+  }
+}

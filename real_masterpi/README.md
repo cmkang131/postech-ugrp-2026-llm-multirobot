@@ -18,7 +18,8 @@
 | `real_robot/pi_check.py` | Pi에서 도는 읽기 전용 점검(배터리, 카메라, I2C, 온도) |
 | `scripts/masterpi_robot_server.py` | Pi 쪽 실행 진입점 |
 | `scripts/masterpi_control.py`, `solo_pipeline/harness/` | 위 모듈이 불러 쓰는 보드 제어, 명령 계약, 지면 투영 코드 |
-| `configs/ugrp1.json`, `configs/ras2.json` | 로봇별 보정(구조도의 `configs/real_robot/`). `ras1`의 보정 파일은 없다 |
+| `configs/ugrp1.json`, `configs/ras1.json`, `configs/ras2.json` | 로봇별 보정(구조도의 `configs/real_robot/`) |
+| `green_room_kit/` | 12/23–30 초록 아레나 자율 스킬(`green_room_skill.py`, `track_door_segment_v2.py`), `CMAS/OWN` 실물 실험기(`run_real_comm_exp.py`), 프리플라이트(`preflight_fleet.sh`), 그린룸 보정(`ras1_green_20261223.json`, `ras2_green_oof_v2.json`), AprilTag PDF, 오프라인 단위 테스트(`test_green_room_skill.py`, `test_door_v2_unit.py`) |
 | `bench/ugrp1_t03_camera_bench.json`, `bench/bench_pitch8deg_30mm.csv` | `ugrp1` 84회 벤치 원자료(30 mm 빨간 큐브, 손목 카메라 8° 기울임) |
 
 ## 하드웨어 없이 확인
@@ -39,3 +40,11 @@ print(l.stop('done'))"
 ```
 
 실제 보드로 돌릴 때는 Pi에서 `--board i2c`로 서버를 띄우고, 노트북에서 `RobotLink('<ROBOT_IP>', 8765)`로 연결한다.
+
+초록 아레나 스킬·`CMAS/OWN` 실물 키트 오프라인 검증:
+
+```bash
+cd real_masterpi/green_room_kit
+python3 -m pytest -q test_green_room_skill.py test_door_v2_unit.py
+python3 run_real_comm_exp.py --mode cmas --robots ras1,ras2 --sign-ids 0,1 --marker-dict apriltag36h11 --planner replay --dry-run
+```

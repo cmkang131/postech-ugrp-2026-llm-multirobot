@@ -109,9 +109,10 @@ class Executor:
             return event
         pulse_motion = 'stop' if not any(speeds) else classify_pulse_motion(value['wheels'])
         scale = self.cal.pulse_scale_for(pulse_motion)
-        written = []
-        effective_durations = []
-        for i, speed in enumerate(speeds):
+        written = [None] * 4
+        effective_durations = [0.0] * 4
+
+        def write_wheel(i, speed):
             motor = self.cal.wheels[_wheel_name(i)].motor
             self.board.write_motor(motor, speed)
             t_w = self.board.clock()
@@ -122,8 +123,16 @@ class Executor:
             else:
                 eff_dur = 0.0
                 self.deadlines[i] = None
-            effective_durations.append(eff_dur)
-            written.append({'motor': motor, 'speed': speed, 't_write': t_w})
+            effective_durations[i] = eff_dur
+            written[i] = {'motor': motor, 'speed': speed, 't_write': t_w}
+
+        # Wheel stops first (never delayed), then the servos, then the wheel starts. Each servo write blocks about
+        # 30 ms on the board; with the wheels started first, a command that also moves 3-4 servos (every ACT tick)
+        # delayed the stop deadline by 25-90 ms, so a 0.03 s strafe pulse ran 0.055-0.12 s (ras2 pick-08,
+        # 2026-12-05: pulse_end late_s 0.025-0.09, the cube slid ~4x the bench strafe per pulse).
+        for i, speed in enumerate(speeds):
+            if not speed:
+                write_wheel(i, speed)
         servos = []
         for servo, target, phys_target, clamped, duration, sim_duration, raised in servo_moves:
             self.board.write_servo(servo, phys_target, duration)
@@ -135,6 +144,9 @@ class Executor:
                 item['sim_pwm'] = target
                 item['clamped'] = clamped
             servos.append(item)
+        for i, speed in enumerate(speeds):
+            if speed:
+                write_wheel(i, speed)
         self.last_seq = seq
         event.update(status='applied', motors=written, servos=servos,
                      deadlines=list(self.deadlines),

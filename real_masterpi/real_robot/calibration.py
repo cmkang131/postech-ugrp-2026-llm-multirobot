@@ -41,6 +41,8 @@ SURVEY_EARLY_STOP_DEFAULT = False
 SKIP_FACE_ALIGN_DEFAULT = False
 ABORT_ON_APPROACH_FAIL_DEFAULT = False
 LOST_STOP_TICKS_DEFAULT = 0
+ACT_MAX_LATERAL_RUN_DEFAULT = 0
+ACT_MAX_CUBE_SHIFT_PX_DEFAULT = 0.0
 ACT_MAX_DRIVE_TICKS_DEFAULT = 0
 APPROACH_LAT_TOL_M_DEFAULT = 0.006
 APPROACH_DIST_TOL_M_DEFAULT = 0.004
@@ -97,6 +99,8 @@ class VisionConfig:
     abort_on_approach_fail: bool = ABORT_ON_APPROACH_FAIL_DEFAULT
     lost_stop_ticks: int = LOST_STOP_TICKS_DEFAULT
     act_max_drive_ticks: int = ACT_MAX_DRIVE_TICKS_DEFAULT
+    act_max_lateral_run: int = ACT_MAX_LATERAL_RUN_DEFAULT
+    act_max_cube_shift_px: float = ACT_MAX_CUBE_SHIFT_PX_DEFAULT
     approach_lat_tol_m: float = APPROACH_LAT_TOL_M_DEFAULT
     approach_dist_tol_m: float = APPROACH_DIST_TOL_M_DEFAULT
     approach_pos_gate_m: float = APPROACH_POS_GATE_M_DEFAULT
@@ -108,6 +112,11 @@ class VisionConfig:
     approach_contact_target_m: float = APPROACH_CONTACT_TARGET_M_DEFAULT
     handover_prewarm: bool = HANDOVER_PREWARM_DEFAULT
     camera_pitch_offset_deg: float = 0.0
+    # Posture-dependent pitch offset: ((servo3_pwm, servo4_pwm, offset_deg), ...) in descent order; empty = the scalar
+    # camera_pitch_offset_deg is used for every posture. Same meaning as the scalar (on top of any camera warp pitch).
+    camera_pitch_table: tuple = ()
+    approach_posture_commit: bool = False
+    approach_oscillation_watchdog: bool = False
 
 
 @dataclass(frozen=True)
@@ -272,12 +281,13 @@ def _parse_vision(raw) -> VisionConfig:
         'red_hue_max', 'red_hue_min_high', 'red_sat_min', 'red_v_min',
         'red_glare_v_min', 'red_glare_sat_min', 'blue_v_min', 'dark_v_max', 'body_sat_min',
         'seg5_clean', 'survey_early_stop', 'skip_face_align',
-        'abort_on_approach_fail', 'lost_stop_ticks', 'act_max_drive_ticks',
+        'abort_on_approach_fail', 'lost_stop_ticks', 'act_max_drive_ticks', 'act_max_lateral_run', 'act_max_cube_shift_px',
         'approach_lat_tol_m', 'approach_dist_tol_m', 'approach_pos_gate_m',
         'approach_visual_closed_loop',
         'face_align_wide_edge_m', 'face_align_yaw_tol_deg',
         'area_scale', 'camera_pitch_offset_deg', 'survey_size_ratio_min',
         'approach_contact_target_m', 'handover_prewarm',
+        'camera_pitch_table', 'approach_posture_commit', 'approach_oscillation_watchdog',
     }
     unknown = set(raw) - allowed
     if unknown:
@@ -327,6 +337,12 @@ def _parse_vision(raw) -> VisionConfig:
     amdt = _exact_int('vision.act_max_drive_ticks', raw.get('act_max_drive_ticks', ACT_MAX_DRIVE_TICKS_DEFAULT))
     if not 0 <= amdt <= 500:
         raise ValueError(f'vision.act_max_drive_ticks must be in 0..500, got {amdt}')
+    amlr = _exact_int('vision.act_max_lateral_run', raw.get('act_max_lateral_run', ACT_MAX_LATERAL_RUN_DEFAULT))
+    if not 0 <= amlr <= 50:
+        raise ValueError(f'vision.act_max_lateral_run must be in 0..50, got {amlr}')
+    amcs = _finite('vision.act_max_cube_shift_px', raw.get('act_max_cube_shift_px', ACT_MAX_CUBE_SHIFT_PX_DEFAULT))
+    if not 0.0 <= amcs <= 400.0:
+        raise ValueError(f'vision.act_max_cube_shift_px must be in [0, 400], got {amcs}')
     alat = _finite('vision.approach_lat_tol_m', raw.get('approach_lat_tol_m', APPROACH_LAT_TOL_M_DEFAULT))
     if not 0.002 <= alat <= 0.10:
         raise ValueError(f'vision.approach_lat_tol_m must be in [0.002, 0.10], got {alat}')
@@ -358,16 +374,42 @@ def _parse_vision(raw) -> VisionConfig:
     if type(hpw) is not bool:
         raise ValueError(f'vision.handover_prewarm must be a boolean, got {hpw!r}')
     cp = _finite('vision.camera_pitch_offset_deg', raw.get('camera_pitch_offset_deg', 0.0))
+    cpt_raw = raw.get('camera_pitch_table', ())
+    cpt = ()
+    if cpt_raw not in ((), None, []):
+        if not isinstance(cpt_raw, (list, tuple)) or len(cpt_raw) < 2:
+            raise ValueError('vision.camera_pitch_table must be a list of at least 2 rows [servo3_pwm, servo4_pwm, offset_deg]')
+        rows = []
+        for row in cpt_raw:
+            if not isinstance(row, (list, tuple)) or len(row) != 3:
+                raise ValueError('vision.camera_pitch_table rows are [servo3_pwm, servo4_pwm, offset_deg]')
+            p3 = _finite('vision.camera_pitch_table servo3', row[0])
+            p4 = _finite('vision.camera_pitch_table servo4', row[1])
+            off = _finite('vision.camera_pitch_table offset', row[2])
+            if not (SERVO_PWM_MIN <= p3 <= SERVO_PWM_MAX and SERVO_PWM_MIN <= p4 <= SERVO_PWM_MAX):
+                raise ValueError('vision.camera_pitch_table servo PWM must be within 500..2500')
+            if not -30.0 <= off <= 40.0:
+                raise ValueError(f'vision.camera_pitch_table offset must be in [-30, 40] deg, got {off}')
+            rows.append((p3, p4, off))
+        cpt = tuple(rows)
+    apc = raw.get('approach_posture_commit', False)
+    if type(apc) is not bool:
+        raise ValueError(f'vision.approach_posture_commit must be a boolean, got {apc!r}')
+    aow = raw.get('approach_oscillation_watchdog', False)
+    if type(aow) is not bool:
+        raise ValueError(f'vision.approach_oscillation_watchdog must be a boolean, got {aow!r}')
     return VisionConfig(
         red_hue_max=rhm, red_hue_min_high=rhmh, red_sat_min=rsm, red_v_min=rvm,
         red_glare_v_min=rgv, red_glare_sat_min=rgs, blue_v_min=bvm, dark_v_max=dvm,
         body_sat_min=bsm, seg5_clean=s5c, survey_early_stop=ses, skip_face_align=sfa,
         abort_on_approach_fail=aaf, lost_stop_ticks=lst, act_max_drive_ticks=amdt,
+        act_max_lateral_run=amlr, act_max_cube_shift_px=amcs,
         approach_lat_tol_m=alat, approach_dist_tol_m=adist, approach_pos_gate_m=apg,
         approach_visual_closed_loop=avcl,
         face_align_wide_edge_m=fa_wide, face_align_yaw_tol_deg=fa_yaw,
         area_scale=asc, camera_pitch_offset_deg=cp, survey_size_ratio_min=ssr,
         approach_contact_target_m=act_m, handover_prewarm=hpw,
+        camera_pitch_table=cpt, approach_posture_commit=apc, approach_oscillation_watchdog=aow,
     )
 
 

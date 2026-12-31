@@ -80,8 +80,9 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   └── handover/               넘겨주기 시행 기록·채점
 ├── real_masterpi/              실물 Hiwonder MasterPi 코드와 보정·벤치 기록
 │   ├── real_robot/             노트북–Pi TCP 서버, 실행기, STM32 I2C 보드, 카메라 리맵
+│   ├── green_room_kit/         12/23–30 초록 아레나 자율 파지·릴레이 스킬 및 CMAS/OWN 실물 실험 키트
 │   ├── scripts/, solo_pipeline/  Pi 쪽 진입점과 위 모듈이 불러 쓰는 명령 계약·보드 제어
-│   ├── configs/                로봇별 보정 (ugrp1, ras2)
+│   ├── configs/                로봇별 보정 (ugrp1, ras1, ras2)
 │   └── bench/                  ugrp1 84회 벤치 원자료
 ├── analysis/
 │   ├── HYPERPARAMETERS.md      보고서 부록 A
@@ -153,7 +154,7 @@ python3 -c "import mujoco; m = mujoco.MjModel.from_xml_path('rooms3/scenes/seed-
 
 ### 5. 실물 MasterPi
 
-하드웨어 없이 가짜 보드로 Pi 서버를 띄워 명령 적용과 범위 밖 명령 거부를 확인할 수 있다. 방법은 [`real_masterpi/README.md`](real_masterpi/README.md)에 있다. 실물에서 검증된 상자 들기는 아직 없다.
+하드웨어 없이 가짜 보드로 Pi 서버 명령 적용·범위 밖 거부를 검증하거나, 초록 아레나 릴레이·`CMAS/OWN` 실험 키트(`real_masterpi/green_room_kit/`)의 단위 테스트와 오프라인 드라이런을 실행할 수 있다. 자세한 절차와 검증 기록은 [`real_masterpi/README.md`](real_masterpi/README.md) 및 [`real_masterpi/green_room_kit/README.md`](real_masterpi/green_room_kit/README.md)에 있다.
 
 ## 인용과 라이선스
 
