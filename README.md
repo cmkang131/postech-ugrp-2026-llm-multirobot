@@ -15,7 +15,7 @@
 | 팀원 | 강창민(팀장), 김준오, 이현승, 공경빈 |
 | 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (25쪽) |
 | 연구 포스터 | [`docs/UGRP_연구포스터_A1_4.0033844.01.pdf`](docs/UGRP_연구포스터_A1_4.0033844.01.pdf) (A1) |
-| 발표 슬라이드 | [`docs/UGRP_2026_최종발표_11장.pdf`](docs/UGRP_2026_최종발표_11장.pdf) (11장) |
+| 발표 슬라이드 | [`docs/UGRP_2026_최종발표_15장.pdf`](docs/UGRP_2026_최종발표_15장.pdf) (15장) |
 | AprilTag 마커 | [`docs/apriltag36h11_id0_1_2_80mm_A4.pdf`](docs/apriltag36h11_id0_1_2_80mm_A4.pdf) (80 mm A4 인쇄용) |
 | 실물 단독 저장소 | [`cmkang131/UGRP-Sim2Real-MultiRobot-Final`](https://github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final) (실물 Sim2Real·3색 ACT·그린룸 키트 전용) |
 | 검증 레퍼런스 | [`docs/verified_robot_code_tasks.md`](docs/verified_robot_code_tasks.md) |
@@ -111,7 +111,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   ├── data_v5/                그림·검정 CSV 15개 (stats_v5_all.csv = 79개 검정 Holm 행렬)
 │   ├── run_manifests/          그림·검정에 쓴 156개 2D 실행의 설정과 판별 결과
 │   └── scripts/                그림 데이터·그림·표 생성 스크립트
-└── docs/                       최종보고서 PDF(25쪽), A1 포스터 PDF, 발표 슬라이드 PDF(11장), AprilTag A4 PDF, 검증 레퍼런스
+└── docs/                       최종보고서 PDF(25쪽), A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
 ```
 
 ## 재현
