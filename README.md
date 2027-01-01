@@ -13,7 +13,7 @@
 | 연구기간 | 2026. 5. 21. ~ 2027. 1. 5. |
 | 지도교수 | 한수희 (POSTECH 전자전기공학과) |
 | 팀원 | 강창민(팀장), 김준오, 이현승, 공경빈 |
-| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (22쪽) |
+| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (23쪽) |
 | 연구 포스터 | [`docs/UGRP_연구포스터_A1_4.0033844.01.pdf`](docs/UGRP_연구포스터_A1_4.0033844.01.pdf) (A1) |
 | 발표 슬라이드 | [`docs/UGRP_2026_최종발표_11장.pdf`](docs/UGRP_2026_최종발표_11장.pdf) (11장) |
 | AprilTag 마커 | [`docs/apriltag36h11_id0_1_2_80mm_A4.pdf`](docs/apriltag36h11_id0_1_2_80mm_A4.pdf) (80 mm A4 인쇄용) |
@@ -56,7 +56,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 | 2D 격자 | 12대 16k에서 추론만 8k로 제한 (`think8k`) | `CMAS` 3–18대 모두 12/12 | Holm $p=0.0222$, McNemar $p=0.00391$ (9쌍) |
 | 2D 격자 | Super 120B(NIM), 12대, 출력 한도 12k | `GROUP`($k=3$) 1/12, `OWN` 12/12 | Holm $p=7.11\times 10^{-4}$, McNemar $p=0.000977$ (11쌍) |
 | 2D 격자 | Bolt 4B, 3대 비동기, 이동 4회 뒤 중앙 단절 (`poffm4`) | `CMAS` 0/12, `HYBRID` 12/12, `OWN` 11/12 | Holm $p=5.77\times 10^{-5}$, McNemar $p=0.000488$ (12쌍) |
-| 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판은 `OWN` 대비 호출 4.5배 절감 | 보고서 제4장 표 4.1 |
+| 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판은 `OWN` 대비 호출 약 77.8% 감소(2회 vs 9회) | 보고서 제4장 표 4.1 |
 | 3D MuJoCo | 넓은 시작점 40개, ACT 앞 손목 RGB 사전 정렬 (`P5`) | 들기 38/40† (기본 ACT 2/40 → `P5` 38/40, Wilson 95% CI 83.5–98.6%) | 보고서 제4장 표 4.2 |
 | 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–31) | **3대 개별 AprilTag 배치(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2)**, **2대 방 간 릴레이 풀 사이클(`ras2` 문 배치 → `ras1` 수거 94.7 s → `ID 1` 배치 89.1 s)**, `ras2` 별도 라이브 ACT 빨강 파지(233.4 s) | 보고서 제4장 표 4.4 |
 | 실물 NIM 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, 0.255 s 지연) | 오프라인 단위 테스트 **44/44**, `CMAS/OWN` 드라이런 **12/12** 통과 (모터 미구동 검증) | `real_masterpi/green_room_kit/` |
@@ -79,7 +79,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 ├── LICENSE                     MIT (예외는 THIRD_PARTY_NOTICES.md)
 ├── THIRD_PARTY_NOTICES.md      Chen 외 BoxNet(MIT), Nav2 AMCL 파생 파일 4개(LGPL-2.1+) 등
 ├── licenses/                   LGPL-2.1 전문
-├── assets/                     보고서·포스터 최종 15개 그림 및 PNG 미리보기 (PDF, PNG)
+├── assets/                     보고서·포스터 최종 16개 순수 학술 그림 및 PNG 미리보기 (PDF, PNG)
 ├── sim_2d/                     2D rooms-doors 격자 시뮬레이터와 LLM 협업 실행기
 │   ├── run_chen2d.py           기본 진입점 (동기 라운드)
 │   ├── async_launch.py         이산사건 비동기 실행 오버레이 (HYBRID 포함)
@@ -107,7 +107,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   ├── data_v5/                그림·검정 CSV 15개 (stats_v5_all.csv = 79개 검정 Holm 행렬)
 │   ├── run_manifests/          그림·검정에 쓴 156개 2D 실행의 설정과 판별 결과
 │   └── scripts/                그림 데이터·그림·표 생성 스크립트
-└── docs/                       최종보고서 PDF(22쪽), A1 포스터 PDF, 발표 슬라이드 PDF(11장), AprilTag A4 PDF, 검증 레퍼런스
+└── docs/                       최종보고서 PDF(23쪽), A1 포스터 PDF, 발표 슬라이드 PDF(11장), AprilTag A4 PDF, 검증 레퍼런스
 ```
 
 ## 재현
