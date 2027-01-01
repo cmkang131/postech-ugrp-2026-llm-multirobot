@@ -534,12 +534,12 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 \end{figure}
 
 \subsection{ACT 모방학습 설계, 파지 병목 진단 및 3D 실시간 LLM 협업 (RQ5)}
-연구 초반에는 두 로봇이 하나의 상자를 함께 드는 공동 운반 모방학습을 시도하였으나, 저가 개루프 메카넘 기체의 미세한 속도·타이밍 오차로 0/20 실패를 겪었다. 이를 계기로 상위 역할 조율(LLM)과 하위 단독 파지(ACT~\cite{zhao2023act}, 5,183만 파라미터)를 분리하고 방 경계 문에서 순차 인계하는 구조로 전환하였다. 그림~\ref{fig:act_arch}는 본 연구에서 설계한 손목 RGB 사전 정렬(\tw{SurveyApproach})과 ACT 정책의 입·출력 텐서 구조, 그리고 동기 시뮬레이터와 실물 2코어 CPU 사이의 추론 타이밍 격차를 정리한 도식이다. 정책은 과거 4시점(\tw{-5.2, -1.5, -0.5, 0.0\,s}) 손목 세그멘테이션 타일 \tw{[3, 480, 640]}과 252차원 상태 벡터(16스텝 명령 이력 224 + 작업 정보 28)를 받아 \tw{CHUNK=8$\times$14}(공통 13차원 명령 + 완료 플래그 1)를 출력한다(학습 하이퍼파라미터와 298시연 데이터 분할은 부록~C 참조).
+연구 초반에는 두 로봇이 하나의 상자를 함께 드는 공동 운반 모방학습을 시도하였으나, 개루프 메카넘 기체의 미세한 속도·타이밍 오차로 0/20 실패를 겪었다. 이를 계기로 상위 역할 조율(LLM)과 하위 단독 파지(ACT~\cite{zhao2023act}, 5,183만 파라미터)를 분리하고 방 경계 문에서 순차 인계하는 구조로 전환하였다. 그림~\ref{fig:act_arch}는 본 연구에서 설계한 손목 RGB 사전 정렬(\tw{SurveyApproach})과 ACT 정책의 입·출력 텐서 구조를 정리한 도식이다. 정책은 과거 4시점(\tw{-5.2, -1.5, -0.5, 0.0\,s}) 손목 세그멘테이션 타일 \tw{[3, 480, 640]}과 252차원 상태 벡터(16스텝 명령 이력 224 + 작업 정보 28)를 받아 \tw{CHUNK=8$\times$14}(공통 13차원 명령 + 완료 플래그 1)를 출력한다(학습 하이퍼파라미터와 298시연 데이터 분할은 부록~C 참조).
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig_act_pipeline_arch.pdf}
-\caption{(a) 손목 RGB 사전 정렬(\tw{SurveyApproach}) 및 ACT 모방학습 정책 입·출력 텐서(252D$\to$8$\times$14) 설계와 (b) 동기 MuJoCo 대 실물 2코어 CPU 추론·행동 청크(0.8\,s) 실행 타임라인 격차.}
+\caption{손목 RGB 사전 정렬(\tw{SurveyApproach}) 및 ACT 모방학습 정책 입·출력 텐서(252D$\to$8$\times$14) 아키텍처.}
 \label{fig:act_arch}
 \end{figure}
 
