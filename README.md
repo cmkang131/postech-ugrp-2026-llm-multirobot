@@ -1,6 +1,6 @@
 # LLM-based multi-robot coordination: 2D grid, 3D MuJoCo, and Hiwonder MasterPi
 
-2026 POSTECH UGRP Track 1 (project `4.0033844.01`, `2026. 5. 21. ~ 2027. 1. 5.`). Inspired by industrial zone-handoff logistics—smart warehouses, semiconductor/manufacturing bays, and hospital/cleanroom airlocks where robots operate in separated zones and relay payloads through capacity-1 doorways—this repository provides code, run manifests, statistical tables, and real-robot kits for multi-robot LLM coordination (`CMAS`, `GROUP`, `OWN`, `HYBRID`) from 2D grids to 3D MuJoCo and real $190 Hiwonder MasterPi robots. Unlike prior studies that assumed non-reasoning LLMs with ample fault-free output budgets (Chen et al., ICRA 2024), dialectic dialogue on high-cost industrial arms or abstracted skills (RoCo / SMART-LLM / COHERENT), or single-agent reasoning control (Elastic Reasoning, ICLR 2026), we pinpoint how reasoning-model token exhaustion (`finish=length`), mid-task async faults (`poffm4`, `hw2m4`), and wrist-camera-only Sim2Real constraints shift the efficient planning unit under one shared NL–JSON protocol.
+2026 POSTECH UGRP Track 1 (project `4.0033844.01`, `2026. 5. 21. ~ 2027. 1. 5.`). In real-world multi-robot fleets where repeated planning calls scale with team size, deploying unconstrained flagship cloud models is infeasible—requiring cost-, latency-, and output-budget-constrained lightweight/open-weight LLMs or budgeted reasoning APIs. This repository provides code, run manifests, statistical tables, deterministic BFS baselines, and real-robot kits for multi-robot LLM coordination (`CMAS`, `GROUP`, `OWN`, `HYBRID`) from 2D rooms-doors grids (3–18 robots) to 3D MuJoCo and 3 Hiwonder MasterPi mobile robots (`Real2Sim2Real`). Unlike prior studies that assumed non-reasoning LLMs with ample fault-free output budgets (Chen et al., ICRA 2024), dialectic dialogue on industrial arms or abstracted skills (RoCo / SMART-LLM / COHERENT), or single-agent reasoning control (Elastic Reasoning, ICLR 2026), we pinpoint how reasoning-model token exhaustion (`finish=length`), mid-task async faults (`poffm4`, `hw2m4`), and onboard wrist-camera-only Sim2Real constraints shift the efficient planning unit under one shared NL–JSON protocol.
 
 ---
 
@@ -13,7 +13,7 @@
 | 연구기간 | 2026. 5. 21. ~ 2027. 1. 5. |
 | 지도교수 | 한수희 (POSTECH 전자전기공학과) |
 | 팀원 | 강창민(팀장), 김준오, 이현승, 공경빈 |
-| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (21쪽, 본문 11쪽+부록 A-E) |
+| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.docx`](docs/UGRP_최종보고서_4.0033844.01.docx) (공식 양식 Word, 26쪽) · [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (22쪽, 본문 13쪽+참고문헌 1쪽+부록 A–D) |
 | 연구 포스터 | [`docs/UGRP_연구포스터_A1_4.0033844.01.pdf`](docs/UGRP_연구포스터_A1_4.0033844.01.pdf) (A1) |
 | 발표 슬라이드 | [`docs/UGRP_2026_최종발표_15장.pdf`](docs/UGRP_2026_최종발표_15장.pdf) (15장) |
 | AprilTag 마커 | [`docs/apriltag36h11_id0_1_2_80mm_A4.pdf`](docs/apriltag36h11_id0_1_2_80mm_A4.pdf) (80 mm A4 인쇄용) |
@@ -22,7 +22,7 @@
 
 ![전체 시스템 통합 아키텍처](assets/fig_system_master_arch.png)
 
-**그림 1.** 전체 시스템 4-패널 통합 아키텍처. (A) LLM 협업 프로토콜, (B) 비동기 실행·결함 주입 하네스, (C) 2D·3D 이중 백엔드, (D) 실물 MasterPi 하드웨어 제어 버스.
+**그림 1.** 종단간 다중 로봇 협업 시스템 아키텍처. (a) 상위 LLM 협업 계획·비동기 실행 계층(공통 자연어–JSON 규약), (b) 2D–3D–실물 수직 검증 및 학습↔실물↔시뮬레이션(Real2Sim2Real) 폐루프.
 
 ![2D 4x3 블록 분할 및 경계 문 아키텍처](assets/fig_block_partition_arch.png)
 
@@ -34,7 +34,7 @@
 
 ## 무엇을 했나
 
-스마트 물류 창고·제조 공정·병원/클린룸처럼 안전·오염 구획으로 나뉜 산업 현장의 구역 간 물품 인계 문제에서 출발해, 기존 LLM 다중 로봇 연구의 3대 암묵 전제—(1) 비추론형 LLM·여유 출력·동기 무장애(Chen et al., ICRA 2024), (2) 고가 산업용 암·추상화 스킬(RoCo·SMART-LLM·COHERENT), (3) 단일 에이전트 추론 제어(Elastic Reasoning, ICLR 2026)—가 깨지는 경계를 검증했다.
+현실의 다중 로봇 협업 현장에서는 로봇 수에 비례해 반복 호출이 쌓이므로 무제한 클라우드 플래그십 모델 대신 호출 비용·지연·출력 한도가 묶인 저가형·경량·오픈웨이트 LLM이나 고정 예산 추론형 API를 운용해야 한다. 본 연구는 기존 LLM 다중 로봇 연구의 3대 암묵 전제—(1) 비추론형 LLM·여유 출력·동기 무장애(Chen et al., ICRA 2024), (2) 고가 산업용 암·추상화 스킬(RoCo·SMART-LLM·COHERENT), (3) 단일 에이전트 추론 제어(Elastic Reasoning, ICLR 2026)—가 깨지는 경계를 검증했다.
 
 로봇마다 방이 하나씩 있고, 다른 방의 목표로 가야 하는 상자는 용량 1짜리 문 자리를 거쳐 넘긴다. 하네스가 생성한 자연어 상태와 선행 작성자 계획을 바탕으로 언어 모델이 누가 어느 상자를 언제 문으로 보낼지 JSON으로 쓰고, 시뮬레이터나 하위 제어기가 그 계획을 실행한다. 협업 구조는 호출 한 번에 몇 대의 계획을 쓰느냐(블록 크기 $k$)로 나뉜다. 중앙 구조 `CMAS`는 $k=N$, 블록 구조 `GROUP`은 $1<k<N$, 로봇별 작성 `OWN`은 $k=1$이다. `HYBRID`는 `CMAS`로 돌다가 중앙 응답이 하트비트 $\tau_{\text{hb}}$(`120 s` Bolt, `600 s` Ultra·GLM) 안에 오지 않으면 `OWN`으로 한 번 전환한다.
 
@@ -65,7 +65,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 | 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–31) | **3대 개별 AprilTag 배치(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2)**, **2대 방 간 릴레이 풀 사이클(`ras2` 문 배치 → `ras1` 수거 94.7 s → `ID 1` 배치 89.1 s)**, `ras2` 별도 라이브 ACT 빨강 파지(233.4 s) | 보고서 제4장 표 4.4 |
 | 실물 NIM 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, `--check-nim` 비추론 단문 점검 0.255 s) | 오프라인 단위 테스트 **44/44**, `CMAS/OWN` 드라이런 **12/12** 통과 (모터 미구동 검증; 전체 3D 추론 계획 지연 10.8–23.2 s와 구분) | `real_masterpi/green_room_kit/` |
 
-> **검증 범위 명시:** 실물 MasterPi 3대를 동시에 연결해 실시간 NIM LLM 계획으로 자율 협력 이송을 반복 수행하는 본 실험은 아직 실행하지 않은 후속 과제다(재구성 10과업 기준 달성도 95%). 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, 별도 라이브 ACT 파지, 그리고 오프라인·드라이런 통신 키트 검증을 구분해 적었다.
+> **검증 범위 명시:** 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, 별도 라이브 ACT 파지, 오프라인·드라이런 통신 키트 검증을 구분해 적었으며, Zero-Shot 3색 ACT(`step8000`)와 1:1 초록 3방 트윈 역검증(공통 버그 4건 수정)을 거친 최종 3D·실물 원테이크 통합 검증은 보고서 부록 C 표 C.5 지정 슬롯에 확정 반영할 계획이다(재구성 10과업 기준 달성도 95%).
 
 † 선행 팀 원고·요약 기록에서 인용한 수치로, 원 실행 로그를 재집계하지 않고 표기했다. 코드·실행 기록으로 직접 확인된 수치와 원고 인용 수치의 구분은 [`docs/verified_robot_code_tasks.md`](docs/verified_robot_code_tasks.md)에 정리해 두었다.
 
@@ -111,7 +111,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   ├── data_v5/                그림·검정 CSV 15개 (stats_v5_all.csv = 79개 검정 Holm 행렬)
 │   ├── run_manifests/          그림·검정에 쓴 156개 2D 실행의 설정과 판별 결과
 │   └── scripts/                그림 데이터·그림·표 생성 스크립트
-└── docs/                       최종보고서 PDF(21쪽, 본문 11쪽+부록 A-E), A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
+└── docs/                       최종보고서 공식 양식 Word(.docx, 26쪽) · PDF(22쪽, 본문 13쪽+부록 A–D) · LaTeX, A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
 ```
 
 ## 재현
