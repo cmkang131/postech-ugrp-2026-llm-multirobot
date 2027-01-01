@@ -287,7 +287,7 @@ TRACK & 연구 프로젝트 (Track 1) \\
 \hline
 4 & 3D 물리 시뮬레이션과 실물 MasterPi 공학 구현 및 검증 & \pageref{sec:res3d}--\pageref{sec:res3d_end} \\
 \hline
-5 & 결론, 적용 조건 및 후속 과제 & \pageref{sec:disc} \\
+5 & 결론 및 고찰 & \pageref{sec:disc}--\pageref{sec:disc_end} \\
 \hline
 참고문헌 & 주요 인용 문헌 & \pageref{sec:refs} \\
 \hline
@@ -562,9 +562,9 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 이 하위 제어기에 실시간 NIM Super 120B 계획기를 연결한 3-방 협업 예비 실험(\tw{seed=3}, 상자 3개, 구조당 $n{=}2$, 그림~\ref{fig:pipeline3d}, \ref{fig:pilot3d}(a))에서는 관측 기반 미매칭 상자 필터와 파지 재시도를 더해 5/6 완주, 파지 32/41(78.0\%), JSON 거절 0건을 기록하였다. 완주한 CMAS 1회(\tw{p00-a})는 2회 호출(4,992토큰)로 OWN(각 9회, 14,967--17,186토큰)보다 호출이 약 77.8\% 적었으나, CMAS 완주율이 1/2(OWN·INTENT 각 2/2)이므로 제1.2절 기준에 따라 단일 완주 사례($n{=}1$) 관찰로만 제한 해석한다(전 실행 원표는 부록~C 표~\ref{tab:pilot3d} 참조).
 
 \subsection{실물 MasterPi 초기 실패 진단, 보정 및 온보드 손목 카메라 릴레이}
-3D에서 95\% 파지율에 도달한 정책을 미보정 실물 기체 \tw{ugrp1}에 그대로 올리자 초기 종단간 시험 11회에서 파지 성공 0건에 머물렀다. 30\,mm 빨간 큐브로 84회 단펄스 벤치(유효 77회)를 실측해 원인을 해부한 결과, 종방향 최소 전진 거리 차이(15.3\,mm 대 시뮬 10.95\,mm) 자체보다 세 가지 물리 격차가 결정적이었다. 전진 시 옆으로 흐르는 측면 누수가 $-2.2\sim-5.5$\,mm(전진 거리의 14.4--35.9\%)였고, 제자리 회전 오차는 2--4.5배에 달했으며, 2코어 CPU의 직렬 ACT 추론 지연(1.0--1.1\,s $>$ 0.8\,s 청크, 그림~\ref{fig:act_arch}(b))과 미세 바퀴 데드존 드롭(49--81\%)까지 겹쳤다.
+3D에서 95\% 파지율에 도달한 정책을 미보정 실물 기체 \tw{ugrp1}에 그대로 올리자 초기 종단간 시험 11회에서 파지 성공 0건에 머물렀다. 30\,mm 빨간 큐브로 84회 단펄스 벤치(유효 77회)를 실측해 원인을 해부한 결과, 종방향 최소 전진 거리 차이(15.3\,mm 대 시뮬 10.95\,mm) 자체보다 세 가지 물리 격차가 결정적이었다. 전진 시 옆으로 흐르는 측면 누수가 $-2.2\sim-5.5$\,mm(전진 거리의 14.4--35.9\%)였고, 제자리 회전 오차는 2--4.5배에 달했으며, 초기 온보드 직렬 추론 지연과 미세 바퀴 데드존 드롭(49--81\%)까지 겹쳤다.
 
-이를 풀기 위해 기체별(\tw{ugrp1}·\tw{ras1}·\tw{ras2}) 단펄스·서보 PWM 오프셋 보정, 어안 리맵(320$\times$240), HSV 반사광 필터와 2단계 화이트밸런스 전환을 구축하였다(5대 Sim2Real 문제·원인·해결 현황은 부록~C 표~\ref{tab:sim2real_gap}). 아울러 2코어 CPU 지연 환경에서도 실시간 방 간 인계를 확보하기 위해 그림~\ref{fig:real_skill}과 같이 안전 가드 P1--P4(배터리 6,850\,mV 정지, 펄스 $\le 0.15$\,s 등)를 갖춘 온보드 4모드 릴레이 상태 머신(\tw{green\_room\_skill})과 동적 목표 변경(\tw{order\_change})을 지원하는 실물용 NIM 통신 키트(\tw{run\_real\_comm\_exp})를 설계하였다.
+이를 풀기 위해 기체별(\tw{ugrp1}·\tw{ras1}·\tw{ras2}) 단펄스·서보 PWM 오프셋 보정, 어안 리맵(320$\times$240), HSV 반사광 필터와 2단계 화이트밸런스 전환을 구축하였다(5대 Sim2Real 문제·원인·해결 현황은 부록~C 표~\ref{tab:sim2real_gap}). 아울러 제한된 온보드 연산 환경에서도 안정적인 방 간 인계를 확보하기 위해 그림~\ref{fig:real_skill}와 같이 안전 가드 P1--P4(배터리 6,850\,mV 정지, 펄스 $\le 0.15$\,s 등)를 갖춘 온보드 4모드 릴레이 상태 머신(\tw{green\_room\_skill})과 동적 목표 변경(\tw{order\_change})을 지원하는 실물용 NIM 통신 키트(\tw{run\_real\_comm\_exp})를 설계하였다.
 
 \begin{figure}[!htb]
 \centering
@@ -598,18 +598,25 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 
 % =====================================================================
 \FloatBarrier
-\section{결론, 적용 조건 및 후속 과제}\label{sec:disc}
+\section{결론 및 고찰}\label{sec:disc}
 
-2D 대규모 실험과 3D·실물 Real2Sim2Real 수직 검증을 통해, 비용·출력 한도·통신 단절이 존재하는 현실 다중 로봇 LLM 협업에는 모든 조건에서 앞서는 단일 통신 구조가 없다는 점을 확인하였다. 유리한 계획 단위는 팀 규모, 출력 토큰 한도, 모델 응답 속도, 통신 신뢰성에 따라 달라진다. 평균 출력 부하비 $\eta(N){=}\mathbb{E}[L_{\text{out}}(N)]/L_{\max}<1$만으로는 꼬리 구간 절단을 막지 못하므로, 단일 호출 안전 조건은 상위 분위수 제약 $Q_{1-\epsilon}(k)\le L_{\max}$로 판단해야 한다. 추론 토큰 상한($B_{\text{think}}$)을 지원하지 않는 API 모델에서는 블록 크기 $k$를 줄이거나 계획 지평 $H$를 짧게 잡아 출력 절단 확률을 낮출 수 있다(표~\ref{tab:decision}).
+\subsection{핵심 결과 종합 및 운용 조건별 통신 구조 제언}
+2D 대규모 실험과 3D·실물 Real2Sim2Real 수직 검증을 통해, 호출 비용·출력 한도·통신 단절이 존재하는 현실 다중 로봇 LLM 협업에는 모든 조건에서 앞서는 단일 통신 구조가 없다는 점을 확인하였다. 유리한 계획 단위 $k$는 팀 규모 $N$, 출력 토큰 한도 $L_{\max}$, 추론 상한 제어($B_{\text{think}}$) 지원 여부, 모델 응답 지연, 중앙 서버 가용성에 따라 구조적으로 이동한다. 실증 결과에서 도출한 다중 로봇 LLM 시스템 설계 제언은 세 가지로 요약된다(표~\ref{tab:decision}).
+
+\begin{itemize}
+\item \textbf{제언 1 (상위 분위수 기준 출력 예산 설계와 $B_{\text{think}}$ 우선 제어):} 평균 출력 부하비 $\eta(N){=}\mathbb{E}[L_{\text{out}}(N)]/L_{\max}<1$만으로는 긴 추론 꼬리 구간에서 발생하는 \tw{finish=length} 절단을 막지 못한다. 단일 호출 안전 조건은 상위 분위수 제약 $Q_{1-\epsilon}(k)\le L_{\max}$로 판단해야 한다. 추론 토큰 상한($B_{\text{think}}$)을 지원하는 모델은 \tw{think8k}처럼 사고 길이만 묶어 중앙 계획(CMAS)의 전역 조율 이점을 보존하는 편이 가장 효율적이며, $B_{\text{think}}$ 제어가 불가능한 API 모델에서는 블록 크기 $k$ 축소(GROUP)나 계획 지평 $H$ 단축으로 구조적 분할을 적용해야 한다.
+\item \textbf{제언 2 (평시 효율과 단절 복원력의 분리 — HYBRID 하트비트 설계):} 무선 통신 단절 위험이 있는 현장에서는 평시 CMAS 효율을 유지하되 중앙 응답 지연이 하트비트 임계값 $\tau_{\text{hb}}$를 넘으면 개별 계획(OWN)으로 단방향 전환하는 HYBRID가 실용적이다. 다만 일시적 링크 지연(\tw{link1m})에서의 오탐 전환을 피하려면 $\tau_{\text{hb}}$를 평시 응답 지연의 꼬리 분포보다 넉넉히 두어야 하며, 로봇 물리 고장(\tw{hw2m4})은 통신 전환만으로 복구할 수 없으므로 인접 로봇의 동적 구역 인수 계층과 분리해 다루어야 한다.
+\item \textbf{제언 3 (고전 스케줄러와 LLM의 역할 경계 설정):} 방 구조와 목표가 고정된 정적 격자에서는 결정론적 규칙/BFS 기준선(0.50--13.53\,ms, 0토큰, 문 충돌 0건, 부록~A 표~\ref{tab:rule_bfs})이 시간과 비용 모두에서 월등하다. 따라서 LLM은 매 스텝 최단 경로 계산기로 상시 호출하기보다, 작업 도중 비정형 자연어 지시로 목적지가 바뀌거나 예외 상황에서 역할을 재구성해야 하는 구간에 선택적으로 투입할 때 현장 효용이 커진다.
+\end{itemize}
 
 \begin{table}[!htbp]
 \centering
-\caption{실험 결과에 근거한 환경 조건별 계획 구조 선택 기준(실물 적용은 2D·3D 시뮬레이션 기반 제안; $T_{\text{resp}}$는 중앙 서버 응답 지연).}
+\caption{실험 결과에 근거한 환경 조건별 통신 구조 선택 제언(실물 적용은 2D·3D 시뮬레이션 기반 제안; $T_{\text{resp}}$는 중앙 서버 응답 지연).}
 \label{tab:decision}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4.5pt}
 \begin{tabularx}{\textwidth}{|L{0.27\textwidth}|C{0.18\textwidth}|Y|}
 \hline
-\rowcolor{tblgray}\textbf{관측 조건 및 제약} & \textbf{검토할 방식} & \textbf{실증 근거 및 적용 한계} \\
+\rowcolor{tblgray}\textbf{관측 조건 및 제약} & \textbf{제언 방식} & \textbf{실증 근거 및 적용 범위} \\
 \hline
 출력 여유 충분\newline ($Q_{1-\epsilon}(N)\le L_{\max}$ 또는 $B_{\text{think}}$ 제어) & CMAS ($k{=}N$) & 12대 Super 24k 12/12, 16k+\tw{think8k} 3--18대 각 12/12. 평시 Ultra 소요 시간 약 69.6\% 감소(빠른 Bolt 4B는 평시 차이 작음). 3D는 완주 CMAS $n{=}1$ 단일 실행 관찰(2회 대 OWN 9회). \\
 \hline
@@ -619,13 +626,17 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 \hline
 비동기·중앙 단절 위험\newline ($\mathbb{P}(T_{\text{resp}}>\tau_{\text{hb}})>0$) & HYBRID 또는 OWN & 3대 \tw{poffm4}: CMAS 0/12 대 HYBRID 3모델 모두 12/12 완주(단절 후 복구 Bolt·Ultra 12/12, GLM 11/11)·OWN 11--12/12. 평시 효율·복원력 겸비. \\
 \hline
-담당 로봇 물리 고장 & 동적 구역 재할당\newline (후속 과제) & 3대 \tw{hw2m4}: CMAS·OWN·HYBRID 모두 0/12. 통신 전환만으로 해결 불가하며 인접 로봇 구역 인수 필요. \\
+담당 로봇 물리 고장 & 동적 구역 재할당\newline (통신 외 계층) & 3대 \tw{hw2m4}: CMAS·OWN·HYBRID 모두 0/12. 통신 구조 전환만으로 해결 불가하며 인접 로봇의 구역 인수 메커니즘 필요. \\
 \hline
 \end{tabularx}
 \end{table}
 
-\paragraph{반례·한계 및 향후 과제.}
-20초 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 단일 호출이 빠른 Bolt 4B 평시에서는 CMAS의 시간 단축이 일정하지 않았다. Bolt 외 4B 이하 구문 오류와 Gemma-4 오류는 출력 한도를 늘려도 남았으며, 정적 격자에서는 규칙/BFS 기준선(0.50--13.53\,ms, 0토큰, 부록~A 표~\ref{tab:rule_bfs})이 훨씬 빠르므로 LLM은 비정형 목표 변경·예외 조율 조건에 선택 적용해야 한다. 원격 ACT 서빙은 중앙 의존성을 다시 높여 장애 내성과 상충하므로 온보드 소켓 데몬(\tw{act\_daemon})·경량 양자화와 절충해야 한다. 마무리 중인 Real2Sim2Real 3D·실물 결과(부록~C 표~\ref{tab:r2s2r_slot}) 이후에는 $4{\times}3$의 $k{=}4$($4{\times}1$)·동일 총 토큰 예산 대조, 도메인 무작위화~\cite{tobin2017domain} 재학습, 고장 구역 동적 재할당을 추진한다.\FloatBarrier\label{sec:disc_end}
+\subsection{다중 로봇 LLM--물리 통합에 관한 고찰 및 연구 한계}
+본 연구에서 2D 계획 계층과 3D·실물 물리 계층을 같은 규약으로 끝까지 연결해 보며 확인한 핵심 시사점은 \textbf{상위 통신 구조의 효율 이득이 하위 물리 제어의 신뢰도 하한에 강하게 종속된다}는 사실이다. 2D에서 CMAS가 평시 소요 시간을 69.6\% 줄이고 3D 완주 사례에서도 호출을 77.8\% 줄였지만, 하위 ACT 파지가 5.0\%(2/40)에 머물렀을 때는 상위 계획 차이가 임무 성패로 이어지지 않았다. 손목 RGB 사전 정렬(\tw{SurveyApproach})로 측면 오차를 36.8\,mm에서 3.1\,mm로 줄여 38/40 파지를 확보하고, 실물 기체별 역변환 보정(\tw{OwnHistory})과 1:1 초록 3방 트윈 역검증으로 공통 버그 4건을 제거한 뒤에야 비로소 상위 협업 비교가 의미를 가졌다.
+
+추론 실행 위치와 장애 내성 사이의 구조적 상충 관계도 분명히 드러났다. 현장 이동 로봇의 제한된 온보드 연산을 우회해 호스트 상주 데몬(\tw{act\_daemon.py})이나 원격 GPU 서버에서 정책·LLM을 추론하면 지연은 크게 줄지만, 중앙 호스트가 다시 단일 실패점이 되어 HYBRID가 확보한 분산 복원력과 충돌한다. 따라서 실제 다중 로봇 배치에서는 원격 고속 추론과 별개로, 통신이 끊겨도 기체 단독으로 현재 인계 단계를 안전하게 마무리할 수 있는 경량 온보드 정책이나 결정론 안전 스킬(\tw{green\_room\_skill}, 가드 P1--P4)을 폴백 계층으로 유지하는 이중화 구조가 필요하다.
+
+마지막으로 본 연구 결과의 해석 시 고려해야 할 반례와 적용 한계는 다음과 같다. 첫째, 20초 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 단일 호출이 빠른 Bolt 4B 평시에서는 CMAS의 시간 단축 효과가 일정하지 않았다. Bolt 외 4B 이하 비추론 모델의 JSON 구문 오류와 Gemma-4 오류는 출력 한도를 늘려도 해소되지 않았다. 둘째, 본 연구의 정량 기준은 방 경계가 고정되고 문 용량이 1인 실내 릴레이 과제에서 얻어진 결과이며, 초기 계획의 두 로봇 동시 공동 운반(0/20 실패 뒤 과업 재구성)과 고장 구역 동적 재할당은 검증 범위 밖에 있다. 셋째, 3D 실시간 LLM 예비 실험(\tw{f96x8})은 구조당 $n{=}2$(CMAS 1/2) 소표본 관찰이며, 도메인 무작위화~\cite{tobin2017domain}를 거치지 않은 단일 시뮬 학습 정책의 물리 일반화에는 기체별 보정이 필수였다. 또한 3D 38/40$^\dagger$와 미보정 실물 0/11$^\dagger$는 원시 로그 아카이브 이전 선행 요약 기록에 의존한다(세부 한계와 표본 구분은 부록~C·D 참조).\FloatBarrier\label{sec:disc_end}
 
 % =====================================================================
 %  참고문헌 (본문 직후 배치)
@@ -804,7 +815,7 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \hline
 규모·밀도·지평 & $1{\times}3$(3대)--$6{\times}3$(18대), 라운드 상한 30--120($1{\times}3$: 30--40, $4{\times}3$: 60--80, $5{\times}3$--$6{\times}3$: 90--120), 밀도 \tw{scaled:1}--\tw{scaled:3}·\tw{far2}·\tw{h12}(24상자). 3대는 GROUP($k{=}3$)=CMAS이므로 6대 이상 분리 비교. 지평 $H{=}5$(대조 $H{=}1$). \\
 \hline
-모델 및 생성 설정 & 핵심 13종(NIM 7: Ultra 550B, Super 120B-A12B, Nano 30B-A3B, Lightning 30B-A3B, Bolt 4B, GLM-5.3-Flash, Laguna-XS-2.1; AI Studio 2: Gemma-4 31B, 26B-A4B; OpenRouter 4: Gemma-3 4B, Ministral 3B, Llama-3.2 3B, LFM-3 1.7B) + 후속 Ember 1.1. 온도 0--0.6, 출력 8k--32k(기본 16k), NIM·OpenRouter 무료 경로 분리 집계. \\
+모델 및 생성 설정 & 핵심 13종(NIM 7: Ultra 550B [\tw{nim/nvidia/nemotron-3-ultra-550b-a55b}], Super 120B-A12B [\tw{nim/nvidia/nemotron-3.5-super-vl-120b-a12b}, 무료 경로 \tw{or/nvidia/nemotron-3.5-super-vl:free}], Nano 30B-A3B [\tw{nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning}], Lightning 30B-A3B [\tw{nim/nvidia/nemotron-3.5-lightning-30b-a3b}], Bolt 4B [\tw{nim/nvidia/nemotron-3.5-bolt-e4b}], GLM-5.3-Flash [\tw{nim/z-ai/glm-5.3-flash}], Laguna-XS-2.1 [\tw{nim/poolside/laguna-xs-2.1}]; AI Studio 2: Gemma-4 31B [\tw{gai/gemma-4-31b-it}], 26B-A4B [\tw{gai/gemma-4-26b-a4b-it}]; OpenRouter 4: Gemma-3 4B [\tw{google/gemma-3-4b-it}], Ministral 3B [\tw{mistralai/ministral-3b-2512}], Llama-3.2 3B [\tw{meta-llama/llama-3.2-3b-instruct}], LFM-3 1.7B [\tw{or/liquid/lfm-3-1.7b:free}]) + 후속 일반화 모델 1종(Ember 1.1). 온도 0--0.6, 출력 8k--32k(기본 16k), NIM·OpenRouter 무료 경로 분리 집계. \\
 \hline
 비동기·충돌·장애 & \tw{async\_launch.py}: 요청 시각+실측 API 지연, 이동 3.0\,s/걸음, \tw{wake=event}. 문 충돌은 계획 순서 우선(\tw{h12} 2조건만 \tw{--door-priority hash}); 동시 도착 타이브레이크 sha256. 장애(\tw{roi3v2}): 누적 유효 이동 4회 직후 \tw{poffm4}(중앙 차단), \tw{hw2m4}(로봇 2 고장), 0--10회 \tw{link1m}(20\,s 지연). 4회 이전 종료 판은 미주입 구분. \\
 \hline
@@ -875,7 +886,7 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \hline
 조명 반사광·시야 이탈 & 바닥 반사광 오검출, 어안 왜곡, 60\,cm 녹색 벽 후진 & 320$\times$240 어안 리맵, HSV 반사광 필터, 2단계 WB 전환, \tw{paint\_walls=False} 3색 전경 주입 & 해결 \\
 \hline
-ACT CPU 추론 지연 & 2코어 CPU 중앙값 1.0--1.1\,s(동기 시뮬은 시계 정지) & 결정론 4모드 스킬(\tw{green\_room\_skill}) + \tw{act\_daemon.py} 유닉스 소켓 상주 서버(로딩 $\sim 0.01$\,s) & 부분 해결 \\
+ACT 추론·로딩 지연 & 초기 직렬 온보드 추론 지연 및 프로세스 재기동 오버헤드 & 결정론 4모드 스킬(\tw{green\_room\_skill}) 폴백 + \tw{act\_daemon.py} 유닉스 소켓 상주 서버(모델 로딩 $\sim 0.01$\,s, 수치 오차 $<10^{-5}$) & 부분 해결 \\
 \hline
 3대 동시 LLM 연동 & NIM 연결 점검 0.255\,s·드라이런 12/12, Real2Sim 버그 4건 수정 & 3D 1:1 트윈 10회 배치 및 실물 MasterPi 2--3대 원테이크 본 실험 진행 중(표~\ref{tab:r2s2r_slot} 반영 예정) & 마무리 중 \\
 \hline
@@ -962,7 +973,7 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \hline
 소프트웨어 스택 & Ubuntu Linux, Python 3.10+, MuJoCo 3.16.0, OpenCV 5.0.0, PyTorch / LeRobot ACT, AprilTag 36h11 \\
 \hline
-하드웨어 구성 & 호스트 노트북(2코어 CPU 실물 ACT 추론), Hiwonder MasterPi 3대(RPi 4B + STM32 \tw{0x7A} + 640$\times$480 손목 카메라) \\
+하드웨어 구성 & 호스트 노트북(실물 제어·\tw{act\_daemon} 추론), Hiwonder MasterPi 3대(RPi 4B + STM32 \tw{0x7A} + 640$\times$480 손목 카메라) \\
 \hline
 2D 규약·실행·장애 & \tw{sim\_2d/matched\_protocol.py}, \tw{sim\_2d/async\_launch.py}, \tw{sim\_2d/fault\_3r\_launch.py} \\
 \hline
@@ -974,6 +985,6 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \hline
 \end{tabularx}
 \end{table}
-\label{sec:app_end}
+\FloatBarrier\label{sec:app_end}
 
 \end{document}
