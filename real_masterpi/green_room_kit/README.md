@@ -33,7 +33,7 @@ All hardware metrics below were measured live on `ras2` in the green room under 
 | **`ras2` Red 30 mm cube pick** | **2 / 2 rigid holds** | Pan-hold shift **`0.71 px`** (well below `45 px` gate), including a **FAR-search repeat**. |
 | **`ras2` Blue 30 mm cube pick** | **1 / 1 rigid hold** | Pan-hold shift **`0.5 px`** with automatic **diamond-orientation orbit** (`str_r` + `rot_l`) squaring the cube face before descent. |
 | **`ras2` Blue cube → `AprilTag 36h11 ID 0` E2E placement** | **1 / 1 `finished=true`** | Full `pick-and-sign-place` (`--color blue --sign 0 --marker-dict auto`): pick → pan-hold verify → Auto WB=1 → carry search (zero `init_servos`, gripper locked `s1 <= 1700`) → marker approach → floor-touch release & verify. |
-| **Live NVIDIA NIM planner** | **Verified online** | `nvidia/nemotron-3.5-super-vl-120b-a12b` live call latency **`0.255 s`** (API key read per request from `~/.config/nvidia/api_key`, never printed or logged). |
+| **Live NVIDIA NIM planner** | **Verified online** | `nvidia/nemotron-3.5-super-vl-120b-a12b` `--check-nim` non-thinking healthcheck ping (`enable_thinking=False`, `max_tokens=32`) latency **`0.255 s`** (distinct from full 3D CoT planning calls `10.8–23.2 s`; API key read per request from `~/.config/nvidia/api_key`, never printed or logged). |
 | **Multi-robot `CMAS vs OWN` dry-run matrix** | **12 / 12 PASS** | Full sweep across `CMAS` & `OWN`, fault modes (`none`, `drop_r2`, `order_change`), `green_room` sign/door backends, and `AprilTag 36h11` / `ArUco 4x4_50` marker configs. |
 
 ---

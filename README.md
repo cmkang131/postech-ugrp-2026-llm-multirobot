@@ -1,6 +1,6 @@
 # LLM-based multi-robot coordination: 2D grid, 3D MuJoCo, and Hiwonder MasterPi
 
-2026 POSTECH UGRP Track 1 (project `4.0033844.01`, `2026. 5. 21. ~ 2027. 1. 5.`). Code, run manifests, analysis tables, and real-robot calibration/experiment kits studying how LLM planning structures (`CMAS`, `GROUP`, `OWN`, `HYBRID`) behave as team size, output-token budget, and mid-task faults change on a rooms-and-doors box transport task, carried through to a 3D MuJoCo scene and real Hiwonder MasterPi robots.
+2026 POSTECH UGRP Track 1 (project `4.0033844.01`, `2026. 5. 21. ~ 2027. 1. 5.`). Inspired by industrial zone-handoff logistics—smart warehouses, semiconductor/manufacturing bays, and hospital/cleanroom airlocks where robots operate in separated zones and relay payloads through capacity-1 doorways—this repository provides code, run manifests, statistical tables, and real-robot kits for multi-robot LLM coordination (`CMAS`, `GROUP`, `OWN`, `HYBRID`) from 2D grids to 3D MuJoCo and real $190 Hiwonder MasterPi robots. Unlike prior studies that assumed non-reasoning LLMs with ample fault-free output budgets (Chen et al., ICRA 2024), dialectic dialogue on high-cost industrial arms or abstracted skills (RoCo / SMART-LLM / COHERENT), or single-agent reasoning control (Elastic Reasoning, ICLR 2026), we pinpoint how reasoning-model token exhaustion (`finish=length`), mid-task async faults (`poffm4`, `hw2m4`), and wrist-camera-only Sim2Real constraints shift the efficient planning unit under one shared NL–JSON protocol.
 
 ---
 
@@ -13,7 +13,7 @@
 | 연구기간 | 2026. 5. 21. ~ 2027. 1. 5. |
 | 지도교수 | 한수희 (POSTECH 전자전기공학과) |
 | 팀원 | 강창민(팀장), 김준오, 이현승, 공경빈 |
-| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (23쪽) |
+| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (25쪽) |
 | 연구 포스터 | [`docs/UGRP_연구포스터_A1_4.0033844.01.pdf`](docs/UGRP_연구포스터_A1_4.0033844.01.pdf) (A1) |
 | 발표 슬라이드 | [`docs/UGRP_2026_최종발표_11장.pdf`](docs/UGRP_2026_최종발표_11장.pdf) (11장) |
 | AprilTag 마커 | [`docs/apriltag36h11_id0_1_2_80mm_A4.pdf`](docs/apriltag36h11_id0_1_2_80mm_A4.pdf) (80 mm A4 인쇄용) |
@@ -34,7 +34,9 @@
 
 ## 무엇을 했나
 
-로봇마다 방이 하나씩 있고, 다른 방의 목표로 가야 하는 상자는 용량 1짜리 문 자리를 거쳐 넘긴다. 언어 모델이 누가 어느 상자를 언제 문으로 보낼지 JSON으로 쓰고, 시뮬레이터나 하위 제어기가 그 계획을 실행한다. 협업 구조는 호출 한 번에 몇 대의 계획을 쓰느냐(블록 크기 $k$)로 나뉜다. 중앙 구조 `CMAS`는 $k=N$, 블록 구조 `GROUP`은 $1<k<N$, 로봇별 작성 `OWN`은 $k=1$이다. `HYBRID`는 `CMAS`로 돌다가 중앙 응답이 하트비트 $\tau_{\text{hb}}$ 안에 오지 않으면 `OWN`으로 한 번 전환한다.
+스마트 물류 창고·제조 공정·병원/클린룸처럼 안전·오염 구획으로 나뉜 산업 현장의 구역 간 물품 인계 문제에서 출발해, 기존 LLM 다중 로봇 연구의 3대 암묵 전제—(1) 비추론형 LLM·여유 출력·동기 무장애(Chen et al., ICRA 2024), (2) 고가 산업용 암·추상화 스킬(RoCo·SMART-LLM·COHERENT), (3) 단일 에이전트 추론 제어(Elastic Reasoning, ICLR 2026)—가 깨지는 경계를 검증했다.
+
+로봇마다 방이 하나씩 있고, 다른 방의 목표로 가야 하는 상자는 용량 1짜리 문 자리를 거쳐 넘긴다. 하네스가 생성한 자연어 상태와 선행 작성자 계획을 바탕으로 언어 모델이 누가 어느 상자를 언제 문으로 보낼지 JSON으로 쓰고, 시뮬레이터나 하위 제어기가 그 계획을 실행한다. 협업 구조는 호출 한 번에 몇 대의 계획을 쓰느냐(블록 크기 $k$)로 나뉜다. 중앙 구조 `CMAS`는 $k=N$, 블록 구조 `GROUP`은 $1<k<N$, 로봇별 작성 `OWN`은 $k=1$이다. `HYBRID`는 `CMAS`로 돌다가 중앙 응답이 하트비트 $\tau_{\text{hb}}$(`120 s` Bolt, `600 s` Ultra·GLM) 안에 오지 않으면 `OWN`으로 한 번 전환한다.
 
 구조 선택은 출력 한도를 넘을 확률을 제약으로 둔 조정 비용 최소화로 정리했다.
 
@@ -42,9 +44,10 @@ $$
 \min_{k}\; \Big\lceil \tfrac{N}{k} \Big\rceil \tau_{\text{lat}} + \lambda_{\text{bnd}} E_{\text{cut}}(k)
 \quad \text{s.t.} \quad
 \mathbb{P}\big(L_{\text{out}}(k,\rho,H) > L_{\max}\big) \le \epsilon
+\iff Q_{1-\epsilon}(k) \le L_{\max}
 $$
 
-$L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(추론+답), $\rho$는 로봇당 상자 수, $H$는 한 번에 계획하는 걸음 수, $E_{\text{cut}}(k)$는 블록 경계를 가로지르는 문 자리 수다. $k$가 커지면 호출과 경계 비용은 줄고 출력 길이는 늘어난다. 출력 한도가 넉넉하면 $k=N$이 낫고, 한도가 줄면 제약을 만족하는 가장 큰 $k$로 내려간다. 중앙 응답이 끊길 수 있으면 $k=N$에 `HYBRID` 전환 규칙을 붙인다. 이 식은 결과를 정리하는 기준이며, $\lambda_{\text{bnd}}$와 $\epsilon$을 데이터에 맞춰 추정하지는 않았다.
+$L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(추론+답), $\rho$는 로봇당 상자 수, $H$는 한 번에 계획하는 걸음 수, $E_{\text{cut}}(k)$는 블록 경계를 가로지르는 문 자리 수, $Q_{1-\epsilon}(k)$는 단일 호출 출력의 상위 분위수다. $k$가 커지면 호출과 경계 비용은 줄고 출력 길이는 늘어난다. 출력 한도가 넉넉하면 $k=N$이 낫고, 한도가 줄면 제약을 만족하는 가장 큰 $k$로 내려간다(단, 식은 단일 호출 안전 조건이며 에피소드 단위 완주는 `GROUP`의 작성자 격리·2회 재호출·후속 부하 감소로 단일 호출 초과율 0.480에서도 달성됐다). 중앙 응답이 끊길 수 있으면 $k=N$에 `HYBRID` 전환 규칙을 붙인다. 이 식은 결과를 정리하는 기준이며, $\lambda_{\text{bnd}}$와 $\epsilon$을 데이터에 맞춰 추정하지는 않았다.
 
 ## 주요 결과
 
@@ -52,16 +55,17 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 
 | 층위 | 조건 | 결과 | 통계·근거 |
 |---|---|---|---|
-| 2D 격자 | Super 120B, 12대, 출력 한도 16k | `CMAS` 3/12(실패 전원 출력 절단), `GROUP`($k=3$) 6–18대 모두 12/12 | 보고서 제3장 |
-| 2D 격자 | 12대 16k에서 추론만 8k로 제한 (`think8k`) | `CMAS` 3–18대 모두 12/12 | Holm $p=0.0222$, McNemar $p=0.00391$ (9쌍) |
+| 2D 격자 | Super 120B, 12대, 출력 한도 16k | `CMAS` 3/12(실패 전원 출력 절단), `GROUP`($k=3$) 6–18대 모두 12/12 (`OWN` 대비 호출 **47.3%** 절감) | 보고서 제3장 |
+| 2D 격자 | 12대 16k에서 추론만 8k로 제한 (`think8k`, 동일 $1{\times}16\text{k}$·2회 수정 인과 통제) | `CMAS` 3–18대 모두 12/12 회복 | Holm $p=0.0222$, McNemar $p=0.00391$ (9쌍) |
 | 2D 격자 | Super 120B(NIM), 12대, 출력 한도 12k | `GROUP`($k=3$) 1/12, `OWN` 12/12 | Holm $p=7.11\times 10^{-4}$, McNemar $p=0.000977$ (11쌍) |
-| 2D 격자 | Bolt 4B, 3대 비동기, 이동 4회 뒤 중앙 단절 (`poffm4`) | `CMAS` 0/12, `HYBRID` 12/12, `OWN` 11/12 | Holm $p=5.77\times 10^{-5}$, McNemar $p=0.000488$ (12쌍) |
-| 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판은 `OWN` 대비 호출 약 77.8% 감소(2회 vs 9회) | 보고서 제4장 표 4.1 |
+| 2D 격자 | 3대 비동기, 이동 4회 뒤 중앙 단절 (`poffm4`, $\tau_{\text{hb}}=120\text{ s}$ Bolt · $600\text{ s}$ Ultra·GLM) | `CMAS` 0/12, `HYBRID` 3모델 모두 12/12(실제 단절 복구 Bolt·Ultra 12/12, GLM 11/11), `OWN` 11–12/12 | Holm $p=5.77\times 10^{-5}$, McNemar $p=0.000488$ (12쌍) |
+| 2D 격자 | 3대 비동기, 담당 로봇 영구 물리 고장 (`hw2m4`, Bolt 4B) | `CMAS`·`OWN`·`HYBRID` **3구조 모두 0/12** (통신 구조 전환만으로 해결 불가, 동적 구역 재할당 필요) | 보고서 제3·5장 (`stats_v5_all.csv`) |
+| 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판($n=1$ 단일 완주 실행 관찰, 동일 완주 비교 아님)은 `OWN` 대비 호출 약 77.8% 감소(2회 vs 9회) | 보고서 제4장 표 4.1 |
 | 3D MuJoCo | 넓은 시작점 40개, ACT 앞 손목 RGB 사전 정렬 (`P5`) | 들기 38/40† (기본 ACT 2/40 → `P5` 38/40, Wilson 95% CI 83.5–98.6%) | 보고서 제4장 표 4.2 |
 | 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–31) | **3대 개별 AprilTag 배치(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2)**, **2대 방 간 릴레이 풀 사이클(`ras2` 문 배치 → `ras1` 수거 94.7 s → `ID 1` 배치 89.1 s)**, `ras2` 별도 라이브 ACT 빨강 파지(233.4 s) | 보고서 제4장 표 4.4 |
-| 실물 NIM 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, 0.255 s 지연) | 오프라인 단위 테스트 **44/44**, `CMAS/OWN` 드라이런 **12/12** 통과 (모터 미구동 검증) | `real_masterpi/green_room_kit/` |
+| 실물 NIM 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, `--check-nim` 비추론 단문 점검 0.255 s) | 오프라인 단위 테스트 **44/44**, `CMAS/OWN` 드라이런 **12/12** 통과 (모터 미구동 검증; 전체 3D 추론 계획 지연 10.8–23.2 s와 구분) | `real_masterpi/green_room_kit/` |
 
-> **검증 범위 명시:** 실물 MasterPi 3대를 동시에 연결해 실시간 NIM LLM 계획으로 자율 협력 이송을 반복 수행하는 본 실험은 아직 실행하지 않은 후속 과제다(연구계획 대비 달성도 95%). 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, 별도 라이브 ACT 파지, 그리고 오프라인·드라이런 통신 키트 검증을 구분해 적었다.
+> **검증 범위 명시:** 실물 MasterPi 3대를 동시에 연결해 실시간 NIM LLM 계획으로 자율 협력 이송을 반복 수행하는 본 실험은 아직 실행하지 않은 후속 과제다(재구성 10과업 기준 달성도 95%). 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, 별도 라이브 ACT 파지, 그리고 오프라인·드라이런 통신 키트 검증을 구분해 적었다.
 
 † 선행 팀 원고·요약 기록에서 인용한 수치로, 원 실행 로그를 재집계하지 않고 표기했다. 코드·실행 기록으로 직접 확인된 수치와 원고 인용 수치의 구분은 [`docs/verified_robot_code_tasks.md`](docs/verified_robot_code_tasks.md)에 정리해 두었다.
 
@@ -107,7 +111,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   ├── data_v5/                그림·검정 CSV 15개 (stats_v5_all.csv = 79개 검정 Holm 행렬)
 │   ├── run_manifests/          그림·검정에 쓴 156개 2D 실행의 설정과 판별 결과
 │   └── scripts/                그림 데이터·그림·표 생성 스크립트
-└── docs/                       최종보고서 PDF(23쪽), A1 포스터 PDF, 발표 슬라이드 PDF(11장), AprilTag A4 PDF, 검증 레퍼런스
+└── docs/                       최종보고서 PDF(25쪽), A1 포스터 PDF, 발표 슬라이드 PDF(11장), AprilTag A4 PDF, 검증 레퍼런스
 ```
 
 ## 재현
@@ -146,7 +150,7 @@ python3 -B fault_3r_launch.py $COMMON --sizes 1x3 --frameworks CMAS --map-set sc
   --model nim/nvidia/nemotron-3.5-bolt-e4b --out runs/roi3v2-poffm4-bolt-1x3-HYBRID
 ```
 
-`UGRP_HYBRID_HEARTBEAT_S`를 주지 않으면 같은 명령이 `CMAS` 대조군이 되고, `--frameworks OWN`이면 `OWN` 대조군이 된다.
+`UGRP_HYBRID_HEARTBEAT_S`를 주지 않으면 같은 명령이 `CMAS` 대조군이 되고, `--frameworks OWN`이면 `OWN` 대조군이 된다(하트비트 임계값 $\tau_{\text{hb}}$는 Bolt 4B `120 s`, Ultra 550B·GLM-5.3-Flash `600 s`).
 
 그림과 검정에 쓴 156개 실행의 `run.json`에 기록된 소스 해시 4,992개는 이 저장소의 `sim_2d/` 파일과 모두 일치한다(`code_version a445aebb191f`). 모델 클라이언트 `brain/llm.py`는 156개 중 151개 실행의 `real_client_sha256`과 같다(나머지 Nano 5개 실행은 직전 클라이언트 판으로 수행).
 
@@ -179,4 +183,4 @@ python3 -c "import mujoco; m = mujoco.MjModel.from_xml_path('rooms3/scenes/seed-
 
 > Y. Chen, J. Arkin, Y. Zhang, N. Roy, C. Fan. "Scalable Multi-Robot Collaboration with Large Language Models: Centralized or Decentralized Systems?" ICRA 2024.
 
-문의: ugrp@postech.ac.kr
+문의 및 재현 이슈: [GitHub Issues](https://github.com/cmkang131/postech-ugrp-2026-llm-multirobot/issues) (POSTECH UGRP `4.0033844.01` 연구팀 · 팀장 강창민 외)
