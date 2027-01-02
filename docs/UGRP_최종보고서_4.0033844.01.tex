@@ -266,9 +266,9 @@ TRACK & 연구 프로젝트 (Track 1) \\
 \hline
 \cellcolor{tblgray}\textbf{연구제목} & \multicolumn{3}{L{0.78\textwidth}|}{\ReportTitle} \\
 \hline
-\cellcolor{tblgray}\textbf{계획 대비 완성 정도} & \multicolumn{3}{L{0.78\textwidth}|}{\CompletionRate\% / 100\% (10개 세부 과업 동일 가중치 자체 평가, 부록~D 참조)} \\
+\cellcolor{tblgray}\textbf{계획 대비 완성 정도} & \multicolumn{3}{L{0.78\textwidth}|}{\CompletionRate\% / 100\% (10개 세부 과업 동일 가중치 기준; 핵심 통합 가중 시 87.5\%, 부록~D 참조)} \\
 \hline
-\cellcolor{tblgray}\textbf{공개 연구 자료} & \multicolumn{3}{L{0.78\textwidth}|}{\RepoURL} \\
+\cellcolor{tblgray}\textbf{공개 연구 자료} & \multicolumn{3}{L{0.78\textwidth}|}{\RepoURL\; / \; \tw{github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final}} \\
 \hline
 \end{tabularx}}
 
@@ -300,11 +300,11 @@ TRACK & 연구 프로젝트 (Track 1) \\
 \noindent{\sffamily\normalsize\bfseries 요약}\par\vspace{0.16em}
 
 {\small\linespread{1.26}\selectfont\setlength{\parskip}{0.28em}
-현실의 다중 로봇 협업 현장에서는 로봇 수에 비례해 반복 호출이 쌓이므로, 무제한 클라우드 플래그십 모델 대신 호출 비용과 지연, 출력 토큰 한도가 묶인 저가형·경량·오픈웨이트 LLM이나 고정 예산 추론형 API를 써야 한다. 기존 연구는 여유 출력의 비추론형 모델과 무장애 동기 조건에서 중앙--국소 피드백 혼합형(HMAS-2)이 높은 성공률을, 중앙 집중형(CMAS)이 적은 호출 비용을 보인다고 보고하였다. 본 연구에서는 각 로봇의 담당 구역이 고정된 순차 인계(방--문 릴레이) 과제를 두고, 예산 제약 추론형 LLM 운용, 팀 규모 확대, 비동기 중앙 조율 서버 단절, 현장 이동 로봇의 연산·구동 제약이 겹칠 때 유리한 통신 구조가 어떻게 바뀌는지 검증하였다.
+현실의 다중 로봇 협업 현장에서는 로봇 수에 비례해 반복 호출이 쌓이므로, 무제한 클라우드 플래그십 대신 호출 비용·지연·출력 토큰 한도가 묶인 경량·오픈웨이트 LLM이나 고정 예산 추론형 API를 운용해야 한다. 기존 연구는 여유 출력의 비추론형 모델과 무장애 동기 조건에서 중앙--국소 피드백 혼합형(HMAS-2)이 높은 성공률을, 중앙 집중형(CMAS)이 적은 호출 비용을 보인다고 보고하였다. 본 연구에서는 각 로봇의 담당 구역이 고정된 순차 인계(방--문 릴레이) 과제를 표준 통제 모델계로 두고, 예산 제약 추론형 LLM 운용, 팀 규모 확대, 비동기 중앙 조율 서버 단절, 현장 이동 로봇의 연산·구동 제약이 겹칠 때 유리한 통신 구조가 어떻게 바뀌는지 검증하였다.
 
-2D 방--문 릴레이 격자에서 14개 모델과 7개 협업 구조를 비교하고(핵심 규모·예산 전이는 Super 120B 중심, 4개 모델 교차 확인; 79개 비교 Holm 보정·대응 McNemar 검정, 중앙·분산·국소 폴백 BFS 기준선 대조), 출력 여유가 충분한 3대 평시에서는 대형 추론 모델(Ultra 550B)의 CMAS가 OWN보다 소요 시간을 약 69.6\% 줄인다는 점을 확인하였다. 그러나 출력 한도를 16k로 묶고 로봇을 12대로 늘리면 추론형 Super 120B의 CMAS는 내부 추론이 출력을 잠식해 3/12까지 떨어졌다. 추론 토큰만 8k로 제한하자 3--18대 전 구간이 12/12로 회복되었고, 추론 제한이 없을 때는 출력 한도가 24k$\to$16k$\to$12k로 줄수록 유리한 계획 단위가 CMAS$\to$GROUP($k{=}3$, 호출 47.3\% 절감)$\to$OWN 순으로 이동하였다. 개별 LLM 추론 경로는 유지된 채 중앙 조율 서버만 끊기는 3대 비동기 단절에서는 폴백이 없는 CMAS가 0/12로 멈춘 반면, 하트비트 임계값 뒤 OWN으로 전환하는 HYBRID는 3개 모델 모두 12/12를 완주하였다.
+2D 방--문 릴레이 격자에서 14개 모델과 7개 협업 구조를 비교하였다(핵심 규모·예산 전이는 추론형 Super 120B 중심, 4개 모델 교차 확인; 79개 비교 Holm 보정·대응 McNemar 검정, 중앙·분산·국소 폴백 결정론 최단경로(BFS) 대조). 출력 여유가 충분한 3대 평시에서는 대형 추론 모델(Ultra 550B)의 CMAS가 개별 분산형(OWN)보다 소요 시간을 약 69.6\% 줄였다. 그러나 출력 한도를 16k로 묶고 로봇을 12대로 늘리면 Super 120B의 CMAS는 내부 추론이 출력을 잠식해 3/12까지 떨어졌다. 추론 토큰만 8k로 제한하자 3--18대 전 구간이 12/12로 회복되었고, 추론 제한이 없을 때는 출력 한도가 24k$\to$16k$\to$12k로 줄수록 유리한 계획 단위가 CMAS$\to$그룹 분할형(GROUP, $k{=}3$, 호출 47.3\% 절감)$\to$OWN 순으로 이동하였다. 개별 추론 경로는 유지된 채 중앙 조율 서버만 끊기는 3대 비동기 단절에서는 폴백이 없는 CMAS가 0/12로 멈춘 반면, 하트비트 임계값 뒤 OWN으로 전환하는 단절 폴백 혼합형(HYBRID)은 3개 모델 모두 12/12를 완주하였다.
 
-같은 규약을 3D MuJoCo와 소형 이동 로봇 테스트베드(MasterPi 3대)로 옮겨 학습$\leftrightarrow$실물$\leftrightarrow$시뮬레이션(Real2Sim2Real) 루프를 구현하였다. 3D에서는 단독 ACT 파지 정책의 측면 허용 오차($\pm 4$\,mm)를 찾아내어, 손목 RGB 사전 정렬과 이력 마스킹으로 파지율을 2/40에서 38/40으로 높인 뒤 실시간 LLM 협업 5/6 완주를 확인하였다. 실물에서는 초기 미보정 실패(0/11) 원인을 단펄스 벤치로 짚어내어 기체별 보정·반사광 필터·온보드 4모드 스킬로 시야 밖($-59.6^\circ$) 자율 들기, 손목 카메라 단독 2대 방 간 릴레이, 3대 개별 표지 배치, 비추론 통신 드라이런 12/12를 마쳤다. 이어 목표 전경 분리 기반 단일 3색 ACT 정책과 1:1 초록 3방 트윈 역검증으로 공통 버그와 실물 18회 실패 요인을 해소해, 3D 2대 무작위 10시드 1차 7/10(사후 패치 회귀 4/4, 접촉 0.0\,N), 3색 단일 상자 10/10(실시간 목표 변경 2/2, 동등 완주 평시 토큰 76.2\% 절감), 3블럭 순환 치환 18회 교차 검증(54/54 무접촉 0.0\,N; 지속 단절 CMAS 0/3 대 OWN·HYBRID 3/3)을 확인하였다. 실물에서는 재학습 없는 3색$\times$3기체 ACT 파지와 18번째 시도(도중 코드 패치 후 1회 재개)에서의 2대 파랑 ACT 릴레이를 완료하였으며, 실물 기체에서 실시간 LLM 계획과 ACT 파지를 동시에 구동한 무중단 종단간 실행은 아직 수행하지 않아 각 계층의 분리 검증 범위로 구분하였다.\par
+같은 자연어 상태--JSON 규약을 3D MuJoCo와 소형 이동 로봇 테스트베드(MasterPi 3대)로 옮겨 학습$\leftrightarrow$실물$\leftrightarrow$시뮬레이션(Real2Sim2Real) 폐루프를 구축하였다. 3D에서는 행동 청킹 모방학습(ACT) 파지 정책의 측면 허용 오차($\pm 4$\,mm)를 진단해 손목 RGB 사전 정렬과 이력 마스킹으로 파지 성공률을 2/40에서 38/40$^\dagger$로 높였고, 실시간 LLM 협업 예비 시험 5/6 완주를 확인하였다. 이어 목표 전경 분리 기반 단일 3색 ACT 정책과 실물 치수 1:1 녹색 3방 트윈 역검증으로 공통 버그와 실물 실패 요인을 해소하였다. 1:1 트윈에서는 2대 무작위 10시드 1차 7/10, 3색 단일 상자 10/10(실시간 목표 변경 2/2, 평시 동등 완주 시 입력 토큰 76.2\% 절감), 3상자 순환 치환 18회 검증(54/54 벽면 무접촉 0.0\,N; 평시 비추론 30B에서는 OWN 3/3이 CMAS·HYBRID 각 1/3을 상회, 지속 단절에서는 CMAS 0/3 대 OWN·HYBRID 각 3/3으로 단절 폴백 재현)을 확인하였다. 실물에서는 재학습 없는 3색$\times$3기체 ACT 파지, 비추론 통신 드라이런 12/12, 그리고 최종 25차 시험에서 중단·재시도·사람 개입 0회의 무중단 원테이크 2대 파랑 ACT 릴레이(282.9\,s)를 완주하였다. 다만 실물 기체에서 실시간 LLM 계획과 ACT 파지를 동시에 구동한 종단간 실행은 아직 수행하지 않아 각 계층의 분리 검증 범위로 구분하였다.\par
 \vspace{0.30em}\noindent{\sffamily\footnotesize\textbf{키워드:} 다중 로봇 협업, 대규모 언어 모델, 통신 구조, 출력 토큰 예산, 추론 상한, 협력 이송, MuJoCo, Real2Sim2Real}\par}
 
 % =====================================================================
@@ -314,11 +314,11 @@ TRACK & 연구 프로젝트 (Track 1) \\
 \section{연구 목적, 연구 질문 및 선행연구}\label{sec:intro}
 
 \subsection{연구 배경과 문제 정의}
-물류 창고나 제조 공정, 클린룸처럼 작업 조건과 목적지가 수시로 바뀌는 다중 로봇 현장에서는 고정 규칙 기반 스케줄러(MAPF·MRTA)~\cite{sharon2015cbs,stern2019mapf,gerkey2004mrta}를 상황마다 다시 설계하기 어렵다. 이 때문에 대규모 언어 모델(LLM)의 자연어 추론으로 로봇 간 역할을 동적으로 조율하려는 연구가 활발하다~\cite{chen2024scalable,mandi2024roco,kannan2024smart,liu2025coherent,zhang2024coela}. 이때 현장에서 가장 먼저 마주치는 설계 문제는 로봇들이 중앙 집중형, 그룹 분할형, 개별 분산형 가운데 어떤 통신 구조로 계획을 짜야 효율적이며, 운용 제약이 바뀔 때 유리한 구조가 어떻게 달라지는가이다.
+유연 물류 창고나 R\&D 자율실험실처럼 비정형 제약과 작업 우선순위가 수시로 바뀌는 다중 로봇 현장에서는 고정 규칙 기반 다중 에이전트 경로 탐색(MAPF) 및 작업 할당(MRTA)~\cite{sharon2015cbs,stern2019mapf,gerkey2004mrta}만으로 예외 상황과 자연어 지시를 유연하게 조율하기 어렵다. 이 때문에 대규모 언어 모델(LLM)을 활용해 로봇 간 역할을 동적으로 조율하려는 연구가 활발하다~\cite{chen2024scalable,mandi2024roco,kannan2024smart,liu2025coherent,zhang2024coela}. 이때 현장에서 가장 먼저 마주치는 설계 문제는 로봇들이 중앙 집중형, 그룹 분할형, 개별 분산형 가운데 어떤 통신 구조로 계획을 짜야 효율적이며, 운용 제약이 바뀔 때 유리한 구조가 어떻게 달라지는가이다.
 
-선행연구인 Chen 외~\cite{chen2024scalable}는 BoxNet 격자 환경에서 비추론형 클라우드 LLM(GPT-3.5/4)과 무장애 동기 조건을 두고 중앙 계획에 국소 피드백을 결합한 HMAS-2가 가장 높은 성공률과 확장성을, 중앙 집중형(CMAS)이 성공 실행 기준 최소 API 호출·토큰을 보이며 자유 대화형 분산 구조(DMAS)가 가장 취약하다고 보고하였다. 그러나 실제 다중 로봇 플릿에 LLM을 배치하려면 전혀 다른 현실 제약이 따른다. 로봇 대수가 늘어나고 매 라운드 반복 호출이 쌓이는 현장에서는 초고가·무제한 토큰 플래그십 모델을 무제한으로 쓰기 어려워, 호출 비용과 응답 지연, 출력 토큰 한도가 묶인 저가형·경량·오픈웨이트 LLM이나 고정 예산 추론형 API를 운용해야 한다. 이 조건에서는 팀 규모 $N$이 커지고 출력 한도 $L_{\max}$가 좁아질 때 긴 사고 체인(chain-of-thought)~\cite{wei2022cot,deepseek2025r1}이 출력 예산을 채워 버려 행동 JSON을 끝내지 못한 채 중단(\tw{finish=length})되는 문제가 발생한다(본 연구에서는 핵심 규모 확장과 예산 전이를 추론형 Super 120B 중심으로 정밀 측정하고, Bolt 4B·Ultra 550B·GLM-5.3·Ember 1.1 등으로 교차 검증하였다). 또한 무선 통신 기반의 비동기 현장에서는 API 지연 변동과 중앙 조율 서버 단절(단일 실패점)을 피할 수 없고, 상위 계획이 실제 이동 로봇으로 내려갈 때는 고가 산업용 암~\cite{mandi2024roco}이나 언어 접지·코드 생성 기반 추상화 스킬~\cite{ahn2022saycan,liang2023cap,kannan2024smart,liu2025coherent}과 달리 제한된 온보드 연산과 센서·구동 오차가 겹쳐 상위 계획의 이점이 하위 실패에 가려지기 쉽다.
+선행연구인 Chen 외~\cite{chen2024scalable}는 BoxNet 격자 환경에서 비추론형 클라우드 LLM(GPT-3.5/4)과 무장애 동기 조건을 두고 중앙 계획에 국소 피드백을 결합한 HMAS-2가 가장 높은 성공률과 확장성을, 중앙 집중형(CMAS)이 성공 실행 기준 최소 API 호출·토큰을 보이며 자유 대화형 분산 구조(DMAS)가 가장 취약하다고 보고하였다. 그러나 실제 다중 로봇 플릿에 LLM을 배치하려면 전혀 다른 현실 제약이 따른다. 로봇 대수가 늘어나고 매 라운드 반복 호출이 쌓이는 현장에서는 무제한 클라우드 플래그십 모델을 상시 호출하기 어려워, 호출 비용과 응답 지연, 출력 토큰 한도가 묶인 경량·오픈웨이트 LLM이나 고정 예산 추론형 API를 운용해야 한다. 이 조건에서는 팀 규모 $N$이 커지고 출력 한도 $L_{\max}$가 좁아질 때 긴 사고 체인(chain-of-thought)~\cite{wei2022cot,deepseek2025r1}이 출력 예산을 채워 버려 행동 JSON을 끝내지 못한 채 중단(\tw{finish=length})되는 문제가 발생한다. 또한 무선 통신 기반의 비동기 현장에서는 API 지연 변동과 중앙 조율 서버 단절(단일 실패점)을 피할 수 없고, 상위 계획이 실제 이동 로봇으로 내려갈 때는 고가 산업용 암~\cite{mandi2024roco}이나 언어 접지·코드 생성 기반 추상화 스킬~\cite{ahn2022saycan,liang2023cap,kannan2024smart,liu2025coherent}과 달리 제한된 온보드 연산과 센서·구동 오차가 겹쳐 상위 계획의 이점이 하위 실패에 가려지기 쉽다.
 
-본 연구는 이러한 현실 운용 제약 아래에서 통신 구조의 유불리를 통제 비교하기 위해, 각 구역(방)에 로봇 1대를 두고 경계(문)의 상자 보관 수를 1개(문 용량 1)로 제한한 순차 방--문 릴레이 과제를 채택하였다(그림~\ref{fig:task}). 한 로봇이 문에 내려놓은 상자를 옆방 로봇이 회수해야 다음 상자를 투입할 수 있으므로, 통신 구조에 따른 작업 인계 효율과 장애 복원력이 분명하게 드러난다. 실물 계층에서는 소형 이동 로봇(Hiwonder MasterPi 3대)을 테스트베드로 삼아 제한된 온보드 연산·손목 카메라·구동 오차 조건에서의 물리 이식을 검증하였다.
+본 연구는 자연어 해석 변동을 고정한 상태에서 통신 구조·출력 예산·단절 복원력 효과만 순수 분리하는 표준 통제 모델계로서, 각 구역(방)에 로봇 1대를 두고 경계(문)의 상자 보관 수를 1개(문 용량 1)로 제한한 순차 방--문 릴레이 과제를 채택하였다(그림~\ref{fig:task}). 한 로봇이 문에 내려놓은 상자를 옆방 로봇이 회수해야 다음 상자를 투입할 수 있으므로, 통신 구조에 따른 작업 인계 효율과 장애 복원력이 분명하게 드러난다. 실물 계층에서는 소형 이동 로봇(Hiwonder MasterPi 3대)을 테스트베드로 삼아 제한된 연산·손목 카메라·구동 오차 조건에서의 물리 이식을 검증하였다(반도체 클린룸의 파티클·진동·정전기 규격은 검증 범위 외로 구분한다).
 
 \begin{figure}[!htb]
 \centering
@@ -328,7 +328,7 @@ TRACK & 연구 프로젝트 (Track 1) \\
 \end{figure}
 
 \subsection{연구 질문 및 시스템 구성}
-본 연구는 2D 대규모 통신 구조 확장 검증($N{=}6\text{--}18$)과 $N{=}3$ 수직 통합 검증(2D 비동기 단절 $\to$ 3D MuJoCo 물리 트윈 $\to$ 실물 MasterPi 3대, 그리고 실물 오차·버그를 시뮬레이터에 역반영하는 Real2Sim2Real 폐루프)을 동일한 자연어--JSON 규약으로 묶는 2-트랙 구조를 설계하였다(그림~\ref{fig:sys_master}). 세부 연구 질문(RQ)은 다음과 같다.
+본 연구는 2D 대규모 통신 구조 확장 검증($N{=}6\text{--}18$)과 $N{=}3$ 수직 통합 검증(2D 비동기 단절 $\to$ 3D MuJoCo 물리 트윈 $\to$ 실물 MasterPi 3대, 그리고 실물 오차·버그를 시뮬레이터에 역반영하는 Real2Sim2Real 폐루프)을 동일한 자연어 상태 표현--구조화 JSON 규약으로 묶는 이원화 구조를 설계하였다(그림~\ref{fig:sys_master}). 세부 연구 질문(RQ)은 다음과 같다.
 \begin{itemize}
 \item \textbf{RQ1 (규모 확장):} 로봇 수 $N$이 증가할 때 중앙 집중 계획(CMAS)의 완주율은 어떤 원인으로 떨어지는가?
 \item \textbf{RQ2 (출력 예산):} 출력 한도 $L_{\max}$가 줄어들 때 완주율을 유지하며 호출을 최소화하는 계획 단위 $k$는 어떻게 이동하는가?
@@ -347,25 +347,25 @@ TRACK & 연구 프로젝트 (Track 1) \\
 \end{figure}
 
 \subsection{선행연구 비교 및 연구의 독창성}
-고전 MAPF(CBS~\cite{sharon2015cbs}, 표준 정식화~\cite{stern2019mapf})와 MRTA~\cite{gerkey2004mrta}는 고정된 규칙 아래에서 빠르고 충돌 없는 해를 찾지만, 비정형 자연어로 바뀌는 목표를 수용하려면 규칙을 다시 짜야 한다. 본 연구에서는 동일 2D 지도에서 중앙형뿐 아니라 분산형·국소 폴백 결정론 최단경로(BFS) 기준선까지 직접 돌려 LLM 협업의 시간·토큰 경계를 공정하게 확인하였다(제3.2절, 부록~A 표~\ref{tab:rule_bfs}). LLM 기반 다중 로봇 연구인 Chen 외~\cite{chen2024scalable}, RoCo~\cite{mandi2024roco}, SMART-LLM~\cite{kannan2024smart}, COHERENT~\cite{liu2025coherent}, CoELA~\cite{zhang2024coela}는 비추론형 모델과 동기·무장애 조건을 전제하거나 고가 로봇 암과 추상화 스킬~\cite{ahn2022saycan,liang2023cap}을 사용하였다. 특히 Chen 외~\cite{chen2024scalable}의 HMAS-2는 동기식 중앙 계획에 국소 피드백을 덧붙인 혼합 구조로 높은 성공률과 확장성을 보였으나 여전히 중앙 계획기에 의존하며, 결론에서 제안한 하위 그룹 분할도 본 연구가 $k$-블록 분할(\tw{GROUP})로 정식화하였다. 강화학습 기반 장문 추론 모델~\cite{deepseek2025r1}의 사고 체인~\cite{wei2022cot} 길이를 제어하는 Elastic Reasoning~\cite{xu2026elastic} 역시 단일 에이전트만 다룬다. 본 연구는 BoxNet1 격자에 문 용량 1 경합, $k$-블록 분할(\tw{GROUP}), 실측 비동기 장애 주입(\tw{poffm4}·\tw{link1m}·\tw{hw2m4}), 비동기 하트비트 기반 \tw{CMAS}$\to$\tw{OWN} 단절 폴백(\tw{HYBRID})을 도입하고, ACT~\cite{zhao2023act}·MuJoCo~\cite{todorov2012mujoco}·ArUco/AprilTag~\cite{garrido2014aruco,olson2011apriltag} 기반의 Real2Sim2Real 실물 검증 루프까지 한 틀로 묶었다(표~\ref{tab:prior_work}).
+고전 MAPF(충돌 기반 탐색 CBS~\cite{sharon2015cbs}, 표준 정식화~\cite{stern2019mapf})와 MRTA~\cite{gerkey2004mrta}는 정형화된 규칙과 목표 파라미터 아래에서 빠르고 충돌 없는 해를 찾지만, 비정형 자연어 제약이나 예외 협상을 직접 처리하기 어렵다. 본 연구에서는 동일 2D 지도에서 중앙형뿐 아니라 분산형·국소 폴백 결정론 최단경로(BFS) 기준선까지 직접 돌려 LLM 협업의 시간·토큰 경계를 공정하게 확인하였다(제3.2절, 부록~A 표~\ref{tab:rule_bfs}). LLM 기반 다중 로봇 연구인 Chen 외~\cite{chen2024scalable}, RoCo~\cite{mandi2024roco}, SMART-LLM~\cite{kannan2024smart}, COHERENT(제안-실행-피드백-조정 계층형 PEFA)~\cite{liu2025coherent}, CoELA~\cite{zhang2024coela}는 비추론형 모델과 동기·무장애 조건을 전제하거나 고정형 산업 암과 추상화 스킬~\cite{ahn2022saycan,liang2023cap}을 사용하였다. 특히 Chen 외~\cite{chen2024scalable}의 HMAS-2는 동기식 중앙 계획에 국소 피드백을 덧붙인 혼합 구조로 높은 성공률과 확장성을 보였으나 여전히 중앙 계획기에 의존하며, 결론에서 제안한 하위 그룹 분할도 본 연구가 $k$-블록 분할(GROUP)로 정식화하였다. 강화학습 기반 장문 추론 모델~\cite{deepseek2025r1}의 사고 체인~\cite{wei2022cot} 길이를 제어하는 Elastic Reasoning~\cite{xu2026elastic} 역시 단일 에이전트만 다룬다. 본 연구는 BoxNet1 격자에 문 용량 1 경합, $k$-블록 분할(GROUP), 실측 비동기 장애 주입(중앙 서버 단절·링크 지연·로봇 물리 고장), 비동기 하트비트 기반 CMAS$\to$OWN 단절 폴백(HYBRID)을 도입하고, 행동 청킹 모방학습 ACT~\cite{zhao2023act}·MuJoCo~\cite{todorov2012mujoco}·ArUco/AprilTag~\cite{garrido2014aruco,olson2011apriltag} 기반의 Real2Sim2Real 실물 검증 루프까지 한 틀로 묶었다(표~\ref{tab:prior_work}).
 
 \begin{table}[!htbp]
 \centering
-\caption{선행연구 대비 본 연구의 검증 범위 비교($\circ$: 다룸, $\triangle$: 제한적·부분, $\times$: 미다룸).}
+\caption{선행연구 대비 본 연구의 검증 범위 비교($\circ$: 직접 검증, $\triangle$: 제한적·부분 검증, $\times$: 미다룸).}
 \label{tab:prior_work}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{L{0.27\textwidth}C{0.23\textwidth}C{0.16\textwidth}C{0.17\textwidth}C{0.17\textwidth}}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth}C{0.21\textwidth}C{0.16\textwidth}C{0.16\textwidth}C{0.20\textwidth}}
 \toprule
-\rowcolor{tblgray}\textbf{연구} & \textbf{계획·통신 구조} & \textbf{추론·예산 제어} & \textbf{비동기 단절 폴백} & \textbf{실물 이동 로봇} \\
+\rowcolor{tblgray}\textbf{연구} & \textbf{계획·통신 구조} & \textbf{추론·예산 제어} & \textbf{비동기 단절 폴백} & \textbf{실물 로봇 검증} \\
 \midrule
 고전 MAPF·MRTA~\cite{sharon2015cbs,stern2019mapf,gerkey2004mrta} & 중앙/분산 규칙 & 해당 없음 & $\circ$ (국소 규칙) & $\triangle$ (정적 목표) \\
-Chen 외~\cite{chen2024scalable} (ICRA 2024) & CMAS·HMAS·DMAS & $\times$ (비추론) & $\times$ (동기) & $\times$ (2D·고정 암) \\
+Chen 외~\cite{chen2024scalable} (ICRA 2024) & CMAS·HMAS·DMAS & $\times$ (비추론) & $\times$ (동기) & $\triangle$ (고정 암) \\
 RoCo~\cite{mandi2024roco} (ICRA 2024) & 분산 대화형 & $\times$ (비추론) & $\times$ (동기) & $\triangle$ (산업용 암) \\
-SMART-LLM~\cite{kannan2024smart} (IROS 2024) & 중앙 코드 분해 & $\times$ (비추론) & $\times$ (동기) & $\times$ (시뮬·스킬) \\
+SMART-LLM~\cite{kannan2024smart} (IROS 2024) & 중앙 코드 분해 & $\times$ (비추론) & $\times$ (동기) & $\triangle$ (시뮬·소규모) \\
 COHERENT~\cite{liu2025coherent} (ICRA 2025) & 계층형 PEFA & $\times$ (비추론) & $\times$ (동기) & $\times$ (3D 시뮬) \\
 Elastic Reasoning~\cite{xu2026elastic} (ICLR 2026) & 단일 에이전트 & $\circ$ (사고/답변) & 해당 없음 & $\times$ (텍스트) \\
 \midrule
-\textbf{본 연구 (Ours)} & \textbf{$k$-분할·HYBRID} & \textbf{$\circ$ ($L_{\max}\cdot B_{\text{think}}$)} & \textbf{$\circ$ (하트비트)} & \textbf{$\circ$ (2D$\to$3D$\to$실물)} \\
+\textbf{본 연구 (Ours)} & \textbf{$k$-분할·HYBRID} & \textbf{$\circ$ ($L_{\max}\cdot B_{\text{think}}$)} & \textbf{$\circ$ (하트비트)} & \textbf{$\triangle$ (3D 통합·실물 분리)} \\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -374,7 +374,7 @@ Elastic Reasoning~\cite{xu2026elastic} (ICLR 2026) & 단일 에이전트 & $\cir
 \section{협업 구조, 통신 규약 및 해석 모형}\label{sec:arch}
 
 \subsection{계획 작성 단위와 통신 규약}
-전체 로봇 수를 $N$, LLM 호출 한 번에 계획을 만드는 로봇 수를 $k$로 둔다. 중앙 계획(CMAS)은 $k{=}N$, 그룹 계획(GROUP)은 $1{<}k{<}N$(기본 $k{=}3$), 개별 계획(OWN)은 $k{=}1$이다. 혼합 구조(HYBRID)는 Chen 외~\cite{chen2024scalable}의 동기식 중앙--국소 비평 구조(HMAS-2)와 달리, 평시에 CMAS로 동작하다가 중앙 조율 서버의 응답 지연이 하트비트 임계값 $\tau_{\text{hb}}$를 넘기면 남은 임무를 OWN으로 단방향 전환하는 비동기 장애 폴백 구조이다(그림~\ref{fig:arch_coord}, 표~\ref{tab:topo}). 본 연구의 중앙 단절 장애 모형(\tw{poffm4})은 중앙 조율 계획기만 중단되고 각 로봇의 개별 LLM 추론 경로(외부 API 또는 별도 엣지 노드)는 계속 도달 가능한 구성을 가정한다(대형 LLM을 소형 온보드 RPi 4B에서 직접 구동하는 가정이 아님). 동기 대조군으로는 HMAS-2, 자유 자연어 대화형 DMAS, 팀 방침을 정한 뒤 개별 계획을 쓰는 INTENT를 함께 평가하였다.
+전체 로봇 수를 $N$, LLM 호출 한 번에 계획을 만드는 로봇 수를 $k$로 둔다. 중앙 계획(CMAS)은 $k{=}N$, 그룹 계획(GROUP)은 $1{<}k{<}N$(기본 $k{=}3$), 개별 계획(OWN)은 $k{=}1$이다. 혼합 구조(HYBRID)는 Chen 외~\cite{chen2024scalable}의 동기식 중앙--국소 비평 구조(HMAS-2)와 달리, 평시에 CMAS로 동작하다가 중앙 조율 서버의 무응답 대기 시간이 하트비트 임계값 $\tau_{\text{hb}}$를 넘기면 남은 임무를 OWN으로 단방향 전환하는 비동기 장애 폴백 구조이다(그림~\ref{fig:arch_coord}, 표~\ref{tab:topo}). 본 연구의 중앙 단절 장애 모형(\tw{poffm4})은 중앙 조율 계획기만 중단되고 각 로봇의 개별 LLM 추론 경로(외부 클라우드 API 또는 별도 엣지 노드)는 계속 도달 가능한 구성을 가정한다(대형 LLM을 소형 온보드 Raspberry Pi 4B(이하 RPi 4B)에서 직접 구동하는 가정이 아님). 동기 대조군으로는 HMAS-2, 자유 자연어 대화형 DMAS, 팀 방침을 정한 뒤 개별 계획을 쓰는 INTENT를 함께 평가하였다.
 
 \begin{figure}[!htb]
 \centering
@@ -394,15 +394,15 @@ Elastic Reasoning~\cite{xu2026elastic} (ICLR 2026) & 단일 에이전트 & $\cir
 \midrule
 CMAS & 중앙 1 ($k{=}N$) & 공통 자연어 보드·실행 이력 $\to$ 전체 $N$대 공동 JSON 행동 목록 & 작성자당 최대 2회 오류 수정 재호출 후 실패 시 해당 라운드 대기 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-GROUP & 블록장 $N/k$ & 공통 보드·이력 + 선행 블록 계획 $\to$ 담당 $k$대 공동 JSON & \tw{--failed-writer} 정책(기본 \tw{drop}; 격리 대조 \tw{idle}) \\
+GROUP & 블록장 $N/k$ & 공통 보드·이력 + 선행 블록 계획 $\to$ 담당 $k$대 공동 JSON & 실패 작성자 처리(기본: 해당 라운드 제외; 대조: 대기) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-OWN & 로봇별 1 ($k{=}1$) & 공통 보드·이력 + 선행 로봇 계획 $\to$ 자기 행동 또는 \tw{null} & \tw{--failed-writer} 정책(기본 \tw{drop}; \tw{fail}·\tw{idle} 지원) \\
+OWN & 로봇별 1 ($k{=}1$) & 공통 보드·이력 + 선행 로봇 계획 $\to$ 자기 행동 또는 \tw{null} & 실패 작성자 처리(기본: 해당 라운드 제외; 대기·중단 지원) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 HYBRID & 평시 1 $\to$ 전환 후 $N$ & 평시 CMAS, $\tau_{\text{hb}}$ 초과 단절 후 OWN 규약으로 전환 & 응답 제한 초과 시 OWN으로 영구 전환하여 잔여 임무 수행 \\
 \bottomrule\end{tabularx}
 \end{table}
 
-\tw{matched\_protocol.py}는 모든 구조에 동일한 자연어 상태 설명과 실행 이력을 넣어 공정하게 비교하도록 설계하였다. JSON 파싱이나 실행 가능성 검증에 실패하면 작성자당 최대 2회(\tw{REPAIRS\_PER\_WRITER=2}) 오류 수정 재호출을 허용하며, 이 호출도 전체 호출 수와 토큰 사용량에 합산된다. 동기 실행에서는 보드 좌표 순으로 선행 작성자 계획을 후속 프롬프트에 공유하고, 비동기 실행(\tw{async\_launch.py})에서는 각 작성자가 실행 가능 행동을 감지할 때마다(\tw{wake=event}) 독립 호출되어 이미 도착한 타 작성자의 미실행 계획만 참조한다. 기본 계획 지평은 $H{=}5$단계이며 3라운드 연속 유효 상자 이동이 없으면 정체로 판정한다(세부 모델 목록, 파라미터, 실패 판정 우선순위 및 토큰 예산 공정성 분석은 부록~B 표~\ref{tab:exp_setup} 참조).
+본 연구의 공통 비교 프로토콜은 모든 구조에 동일한 자연어 상태 설명과 실행 이력을 넣어 공정하게 비교하도록 설계하였다. JSON 파싱이나 실행 가능성 검증에 실패하면 작성자당 최대 2회 오류 수정 재호출을 허용하며, 이 호출도 전체 호출 수와 토큰 사용량에 합산된다. 동기 실행에서는 보드 좌표 순으로 선행 작성자 계획을 후속 프롬프트에 공유하고, 비동기 실행에서는 각 작성자가 실행 가능 행동을 감지할 때마다 독립 호출되어 이미 도착한 타 작성자의 미실행 계획만 참조한다. 기본 계획 지평은 $H{=}5$단계이며 3라운드 연속 유효 상자 이동이 없으면 정체로 판정한다(스크립트·실행 파라미터·실패 판정 우선순위 및 토큰 예산 공정성 분석은 부록~B 표~\ref{tab:exp_setup} 참조).
 
 \subsection{실제 실행 로그 기반 통신 조율 및 출력 절단 메커니즘}
 그림~\ref{fig:comm_trace}에는 실제 2D 실행 로그에서 자연어 상태 공유가 JSON 역할 분담과 장애 복구로 이어지는 흐름과, 추론형 모델에서 출력 절단이 일어나는 양상이 그대로 담겨 있다. 그림~\ref{fig:comm_trace}(a)의 3대 비동기 \tw{HYBRID} 로그(Bolt 4B, \tw{env0})에서는 방·문 점유 상태(\tw{doors}, \tw{can\_do}) 공유만으로 중앙 계획이 교차 릴레이(\tw{S1--S3})를 편성한다. 이동 4회 뒤 중앙 서버가 끊겨 124.4\,s에 하트비트 임계값(120\,s)을 넘기면 개별 로봇이 \tw{OWN}으로 전환해 남은 3개 행동을 스스로 마쳐 6/6을 완주한다(319.5\,s).
@@ -417,27 +417,27 @@ HYBRID & 평시 1 $\to$ 전환 후 $N$ & 평시 CMAS, $\tau_{\text{hb}}$ 초과 
 그림~\ref{fig:comm_trace}(b)는 12대 16k 조건(Super 120B, $L_{\max}{=}16,384$토큰)의 실제 토큰 소비를 비교한 로그이다. \tw{CMAS}는 출력 한도의 99.0\%인 16,223토큰을 내부 추론에 다 써 버려 \tw{"Agent[3.5, 2}라는 키 이름을 쓰다 끊겼고 유효 행동 0건으로 처리되었다. 반면 \tw{GROUP($k{=}3$)}은 4개 블록이 호출당 추론 약 7,207토큰(44.0\%)과 행동 JSON 75토큰만 사용해 55.6\%의 여유를 남기고 완주하였다.
 
 \subsection{블록 크기 \texorpdfstring{$k$}{k} 해석 모형과 경계 문 구조}\label{sec:formal}
-$4{\times}3$(12대) 격자에서는 $4{\times}1$ 세로 띠 분할도 가능하지만, 블록의 공간 밀집도를 유지하려고 분할 모듈(\tw{block\_shapes})에서 $k{=}4$를 $2{\times}2$ 정방형만 허용하도록 제한하였다. 이에 따라 비교 대상은 $\mathcal{K}(G)=\{1,2,3,6,12\}$가 된다(그림~\ref{fig:block_part}). 상자 밀도 $\rho$와 계획 지평 $H$ 아래 작성자 한 명이 호출 한 번에 출력하는 토큰 수 $L_{\text{out}}(k,\rho,H)\approx\min(T_{\text{think}},B_{\text{think}})+L_{\text{act}}(k)$는 내부 추론 토큰과 행동 JSON 토큰의 합이다. 출력 절단 확률을 $\epsilon$ 이하로 묶으면서 호출 지연과 블록 간 조정 비용을 줄이는 계획 단위 선택 문제는 다음과 같이 나타낼 수 있다.
+방--문 격자 그래프 $G{=}(V,E)$에서 $4{\times}3$(12대) 격자는 $4{\times}1$ 세로 띠 분할도 가능하지만, 블록의 공간 밀집도를 유지하려고 $k{=}4$를 $2{\times}2$ 정방형만 허용하도록 제한하였다. 이에 따라 비교 대상은 $\mathcal{K}(G){=}\{1,2,3,6,12\}$가 된다(그림~\ref{fig:block_part}). 로봇당 상자 밀도 $\rho{=}N_{\text{box}}/N$와 계획 지평 $H$ 아래, 작성자 한 명이 호출 한 번에 필요로 하는 미절단 잠재 출력 토큰 수요 $L_{\text{req}}(k,\rho,H)\approx\min(T_{\text{think}}(k,\rho,H),B_{\text{think}})+L_{\text{act}}(k,H)$는 내부 추론 토큰(무제한 시 $T_{\text{think}}$, 상한 $B_{\text{think}}$)과 행동 JSON 출력 토큰($L_{\text{act}}$)의 합이며 실제 API 관측 출력은 $L_{\text{out}}{=}\min(L_{\text{req}},L_{\max})$로 절단된다. 단일 호출 초과 확률을 $\epsilon$ 이하로 묶으면서 동기 순차 라운드 지연과 블록 간 조정 비용을 줄이는 개념적 선택 모형은 다음과 같다.
 \begin{equation}
 \min_{k\in\mathcal{K}(G)}\;
 C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) + \lambda_{\text{bnd}}\, E_{\text{cut}}(k)
 \qquad \text{s.t.} \qquad
-\mathbb{P}\bigl(L_{\text{out}}(k,\rho,H) > L_{\max}\bigr) \le \epsilon
+\mathbb{P}\bigl(L_{\text{req}}(k,\rho,H) > L_{\max}\bigr) \le \epsilon
 \label{eq:regime}
 \end{equation}
-여기서 $\tau_{\text{lat}}(k)$는 호출당 평균 지연(초), $E_{\text{cut}}(k)$는 블록 간 경계 문 개수($4{\times}3$ 격자에서 $k{=}1,2,3,6,12$ 순으로 17, 11, 9, 3, 0개), $\lambda_{\text{bnd}}$는 경계 문당 조정 시간 가중치(초/경계문)이다. 단일 호출 제약은 출력 분포의 $(1-\epsilon)$ 분위수 조건 $Q_{1-\epsilon}(k)\le L_{\max}$와 같다. 다만 식~\eqref{eq:regime}은 $\tau_{\text{lat}}(k)$와 $\lambda_{\text{bnd}}$를 별도 계수 추정하지 않고 재시도를 제외한 개념적 해석 모형이므로, 실제 에피소드 완주율은 오류 수정 재호출과 후속 라운드의 상자 감소 효과 덕분에 단일 호출 생존율보다 높게 나온다.
+여기서 $\tau_{\text{lat}}(k)$는 호출당 평균 지연(s), $E_{\text{cut}}(k)$는 해당 블록 분할에서 발생하는 블록 간 경계 문 개수($4{\times}3$ 격자에서 $k{=}1,2,3,6,12$ 순으로 17, 11, 9, 3, 0개), $\lambda_{\text{bnd}}$는 경계 문당 조정 시간 가중치(s/경계문)이다. 단일 호출 제약은 잠재 출력 분포의 일반화 역분포함수(분위수) 조건 $Q_{1-\epsilon}(k)\le L_{\max}$와 같다. 다만 식~\eqref{eq:regime}은 $\tau_{\text{lat}}(k)$와 $\lambda_{\text{bnd}}$를 별도 계수 추정하지 않고 재시도를 제외한 보수적 충분조건으로 제시한 해석 모형이므로, 실제 에피소드에서는 작성자당 $R{=}2$회 오류 수정 재호출과 잔여 상자 감소 효과 덕분에 단일 호출 초과 확률이 높은 구간(예: 12대 16k GROUP $\hat{S}_3{=}0.480$)에서도 에피소드 완주가 유지된다.
 
-아울러 팀 규모 $N$에서의 평균 출력 부하비 $\eta(N)$과 비동기 HYBRID의 단방향 하트비트 전환 규칙은 식~\eqref{eq:hybrid_rule}와 같이 정식화한다.
+아울러 비동기 HYBRID의 단방향 하트비트 전환 규칙은 중앙 조율 서버의 마지막 유효 응답(또는 요청 발신) 이후 경과한 무응답 대기 시간 $W_{\text{cent}}(u)$에 대해 식~\eqref{eq:hybrid_rule}와 같이 정식화한다.
 \begin{equation}
-\eta(N) = \frac{\mathbb{E}[L_{\text{out}}(N)]}{L_{\max}},
+\tau_{\text{sw}} = \inf\bigl\{u \ge 0 : W_{\text{cent}}(u) > \tau_{\text{hb}}\bigr\},
 \qquad
 \text{mode}(t) = \begin{cases}
-\text{CMAS}, & \max_{s \le t} T_{\text{resp}}(s) \le \tau_{\text{hb}} \\
-\text{OWN}, & \text{그 외 (단방향 전환)}
+\text{CMAS}, & t < \tau_{\text{sw}} \\
+\text{OWN}, & t \ge \tau_{\text{sw}} \;\;(\text{단방향 영구 전환})
 \end{cases}
 \label{eq:hybrid_rule}
 \end{equation}
-식~\eqref{eq:hybrid_rule}는 평균 부하비 $\eta(N)<1$만으로는 긴 추론 꼬리의 출력 절단을 막지 못하며, 중앙 응답 지연 $T_{\text{resp}}(s)$가 한 번이라도 $\tau_{\text{hb}}$를 넘으면 개별 계획(OWN)으로 영구 전환해 단절 이후 임무를 마무리하도록 설계된 구조를 요약한다.
+식~\eqref{eq:hybrid_rule}는 중앙 서버 영구 단절로 응답 자체가 도착하지 않는 상황에서도 무응답 대기 시간 $W_{\text{cent}}(u)$가 $\tau_{\text{hb}}$를 넘는 정지시각 $\tau_{\text{sw}}$에 개별 계획(OWN)으로 영구 전환하도록 정의된다. 반면 현재 규칙은 통신 생존(liveness) 타임아웃만 감시하므로, 평시 중앙 서버가 살아 있으면서 기능적으로 정체하는 장애는 별도 기능 감시 계층으로 보완해야 한다(제5.1절).
 
 \begin{figure}[!htb]
 \centering
@@ -450,10 +450,10 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 \FloatBarrier\label{sec:arch_end}
 \section{2D 환경에서의 규모·출력 한도·장애 실험 결과}\label{sec:res2d}
 
-총 156개 실행 매니페스트(조건별 기본 $n{=}12$, 에피소드 1,800회 이상; 핵심 규모·출력 한도 전이는 Super 120B 중심으로 측정하고 Bolt 4B·Ultra 550B·GLM-5.3·Ember 1.1 등으로 교차 검증)에서 사전 지정한 79개 비교에 전체 Holm 보정~\cite{holm1979}을 적용하였다(18개 $p{<}0.05$). 핵심 5건의 대응 지도 McNemar 민감도 검정~\cite{mcnemar1947}과 원본 수치표, 토큰 분해표, 중앙·분산·국소 폴백 규칙/BFS 기준선 상세표는 부록~A에 모았고, 본문에서는 핵심 피겨를 중심으로 결과를 제시한다.
+총 156개 실행 매니페스트(조건별 기본 $n{=}12$, 에피소드 1,800회 이상; 핵심 규모·출력 한도 전이는 Super 120B 중심으로 측정하고 Bolt 4B·Ultra 550B·GLM-5.3·Ember 1.1 등으로 교차 검증)에서 사전 지정한 79개 비교에 독립 표본 기준 양측 Fisher 정확검정과 전체 Holm 보정~\cite{holm1979}을 적용하였다(18개 $p{<}0.05$). 동일 12개 지도 대응 구조의 보수적 확인을 위해 정확 대응 McNemar 검정~\cite{mcnemar1947}을 병행하였으며($n{=}12$ 이론 하한 $2^{-11}{\approx}4.9{\times}10^{-4}$로 9--11쌍 불일치가 $m{=}79$ 순위 1 임계를 단독 통과하기 어려워, 핵심 16k 대 32k 전이는 고유 42시드 확장으로 확증하였다), 원본 수치표·토큰 분해표·규칙/BFS 기준선 상세표는 부록~A에 모았다.
 
 \subsection{팀 규모 확장과 추론 토큰 상한에 의한 회복 (RQ1, RQ3)}
-출력 한도를 16k로 고정한 채 Super 120B(\tw{scaled:1})의 팀 규모를 3대에서 18대로 늘리면, 중앙 계획(CMAS) 완주율은 3대 12/12에서 12대 3/12, 15--18대 2/12로 크게 떨어졌다. 이와 달리 GROUP($k{=}3$)은 6--18대 전 구간에서 12/12를 유지하였다(그림~\ref{fig:scaling}, 원본 수치표는 부록~A 표~\ref{tab:scaling}). CMAS 실패는 예외 없이 출력 절단(\tw{finish=length})이었다. OWN은 12대까지 12/12를 완주했지만 호출 수가 빠르게 불어나 15대에서 예산 소진(5/11*\footnote{별표(*)는 미완료·API 할당량 초과 실행을 제외한 유효 실행만 집계한 표본 수 미달 결과이다(부록~D 참조).})으로 멈췄다.
+출력 한도를 16k로 고정한 채 Super 120B(\tw{scaled:1})의 팀 규모를 3대에서 18대로 늘리면, 중앙 계획(CMAS) 완주율은 3대 12/12에서 12대 3/12, 15--18대 2/12로 크게 떨어졌다. 이와 달리 GROUP($k{=}3$)은 6--18대 전 구간에서 12/12를 유지하였다(그림~\ref{fig:scaling}, 원본 수치표는 부록~A 표~\ref{tab:scaling}). CMAS 실패는 예외 없이 출력 절단(\tw{finish=length})이었다. OWN은 12대까지 12/12를 완주했지만 호출 수가 빠르게 불어나 15대에서는 호출 예산 소진으로 5/11*\footnote{별표(*)는 미완료·외부 API 할당량 초과 실행을 제외한 유효 실행만 집계한 표본 수 미달 결과이다(부록~D 참조).}(할당량 초과 1건 제외)에 머물렀다.
 
 \begin{figure}[!htb]
 \centering
@@ -462,10 +462,10 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 \label{fig:scaling}
 \end{figure}
 
-원인을 분리해 보려고 CMAS의 총 출력 한도(16k)와 수정 횟수(2회)는 그대로 두고 추론 토큰 상한만 8,192로 묶자(\tw{think8k}), CMAS는 3--18대 6개 구간 모두에서 12/12로 회복되었다(12대 3/12 대비 전체 Holm $p{=}0.022$). 라운드당 총 토큰 비대칭이 아니라 장문 사고 체인~\cite{wei2022cot,deepseek2025r1}의 내부 추론 토큰 잠식이 CMAS 붕괴의 직접 원인임을 확인한 결과이다. 계획 지평을 $H{=}1$로 줄였을 때도 CMAS와 GROUP은 12/12를 달성했으며, 긴 추론 체인을 쓰지 않는 Gemma-4(31B, 26B-A4B)는 출력 절단이 0건이라 32k로 늘려도 차이가 없었다(부록~A 참조).
+실패 원인을 분리 검증하기 위해 CMAS의 총 출력 한도(16k)와 수정 횟수(2회)는 그대로 두고 추론 토큰 상한만 8,192로 묶자(\tw{think8k}), CMAS는 3--18대 6개 구간 모두에서 12/12로 회복되었다(12대 3/12 대비 Fisher 전체 Holm $p{=}0.022$, 대응 McNemar 원 $p{=}0.0039$). 호출당 한도($L_{\max}$) 고정 비교에서는 라운드당 팀 총예산과 수정 기회가 구조별로 $N/k$배 비대칭이지만, 동일한 $1{\times}16\text{k}$·2회 수정 조건을 유지한 \tw{think8k}의 완전 회복은 장문 사고 체인~\cite{wei2022cot,deepseek2025r1}의 내부 추론 토큰 잠식이 CMAS 붕괴의 직접 원인임을 입증한다. 계획 지평을 $H{=}1$로 줄였을 때도 CMAS와 GROUP은 12/12를 달성했으며, 긴 추론 체인을 쓰지 않는 Gemma-4(31B, 26B-A4B)는 출력 절단이 0건이라 32k로 늘려도 차이가 없었다(부록~A 참조).
 
 \subsection{출력 한도 전이, 블록 크기 \texorpdfstring{$k$}{k}, 토큰 분해 및 규칙 기준선 비교 (RQ2)}
-추론 상한 없이 출력 한도 $L_{\max}$를 32k에서 8k로 낮추면 유리한 계획 단위가 계단식으로 바뀐다(그림~\ref{fig:phase}). NIM 일치 12개 지도에서 CMAS는 32k·24k 12/12(고유 42시드 32k 42/42 대 16k 11/42, 전체 Holm $p{=}7.2{\times}10^{-12}$)에서 20k 10/12, 16k 3/12, 8k 0/12로 하락하였다. 16k에서 GROUP($k{=}3$)은 라운드 1 단일 호출 초과 확률(Kaplan--Meier 추정~\cite{kaplan1958})이 $\hat{S}_3(16\text{k}){=}0.480$이었지만, 작성자당 최대 2회 오류 수정 재호출과 다른 블록 진행에 따른 후속 상자 감소 덕분에 12/12(42시드 41/42)를 완주하였다. 한도를 12k로 더 줄이면 GROUP도 출력 절단으로 1/12까지 떨어졌고 OWN만 12/12를 지켰다(전체 Holm $p{=}7.1{\times}10^{-4}$).
+추론 상한 없이 출력 한도 $L_{\max}$를 32k에서 8k로 낮추면 유리한 계획 단위가 계단식으로 바뀐다(그림~\ref{fig:phase}). NVIDIA NIM(NVIDIA Inference Microservices) 일치 12개 지도에서 CMAS는 32k·24k 12/12(고유 42시드 32k 42/42 대 16k 11/42, 전체 Holm $p{=}7.2{\times}10^{-12}$)에서 20k 10/12, 16k 3/12, 8k 0/12로 하락하였다. 16k에서 GROUP($k{=}3$)은 라운드 1 단일 호출 초과 확률(Kaplan--Meier 추정~\cite{kaplan1958}; 864호출, 조건당 독립 지도 $n{=}12$, 동일 에피소드 내 작성자 군집 의존성이 있어 기술적 요약 지표로 해석)이 $\hat{S}_3(16\text{k}){=}0.480$이었지만, 작성자당 최대 2회 오류 수정 재호출과 다른 블록 진행에 따른 후속 상자 감소 덕분에 12/12(42시드 41/42)를 완주하였다. 한도를 12k로 더 줄이면 GROUP도 출력 절단으로 1/12까지 떨어졌고 OWN만 12/12를 지켰다(Fisher 전체 Holm $p{=}7.1{\times}10^{-4}$, 대응 McNemar 원 $p{=}9.8{\times}10^{-4}$). 다만 $B_{\text{think}}$ 제어가 불가능할 때의 $\text{CMAS}\to\text{GROUP}\to\text{OWN}$ 분할 전이는 팀 총비용 최적이 아니라 단일 호출 상한($L_{\max}$) 제약을 우회하기 위한 고비용 차선책이다.
 
 \begin{figure}[!htb]
 \centering
@@ -483,28 +483,28 @@ C_{\text{coord}}(N,k)=\Bigl\lceil \frac{N}{k} \Bigr\rceil \tau_{\text{lat}}(k) +
 
 그림~\ref{fig:ksweep}(a)에서 100\% 완주(12/12)를 지킨 구조 가운데서는 $k{=}3$이 호출 중앙값 62.5회로 OWN(118.5회)보다 호출을 47.3\% 줄였다($k{=}6,12$도 파레토 비지배 점이나 완주율이 9/12, 3/12로 감소). 12대 24상자 고밀도 \tw{h12}(그림~\ref{fig:ksweep}(b))에서도 Bolt 4B CMAS는 0/12(배송률 51.4\%)로 실패한 반면 GROUP 8/12(93.8\%), OWN 11/12(99.3\%, 전체 Holm $p{=}7.1{\times}10^{-4}$)로 회복되었다.
 
-토큰 비용과 역할 조율 지표를 분해하면 구조별 총예산 효율이 더 분명해진다(부록~A 표~\ref{tab:token_role}). 본 연구에서는 에피소드 내 모든 호출 $c$와 출력 절단 호출 집합 $\mathcal{C}_{\text{cut}}$에 대해 성공 배달 상자당 총 토큰(\tw{Tok/Box})과 절단 낭비율($r_{\text{waste}}$)을 식~\eqref{eq:tok_cost}로 정의한다.
+토큰 비용과 역할 조율 지표를 분해하면 구조별 총예산 효율이 더 분명해진다(부록~A 표~\ref{tab:token_role}). 본 연구에서는 조건 내 $n$개 에피소드의 모든 호출 $\mathcal{C}_e$와 출력 절단 호출 집합 $\mathcal{C}_{\text{cut}}$에 대해 조건별 합산비(pooled ratio) 기준의 성공 배송 상자당 총 토큰(\tw{Tok/Box})과 절단 낭비율($r_{\text{waste}}$)을 식~\eqref{eq:tok_cost}로 정의한다(개별 실패 에피소드의 $N_{\text{delivered}}^{(e)}{=}0$ 분모 발산 방지).
 \begin{equation}
-\text{Tok/Box} = \frac{\sum_{c}\bigl(L_{\text{in}}^{(c)} + L_{\text{out}}^{(c)}\bigr)}{N_{\text{delivered}}},
+\text{Tok/Box} = \frac{\sum_{e=1}^{n}\sum_{c\in\mathcal{C}_e}\bigl(L_{\text{in}}^{(e,c)} + L_{\text{out}}^{(e,c)}\bigr)}{\sum_{e=1}^{n} N_{\text{delivered}}^{(e)}},
 \qquad
-r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(c)}}{\sum_{c} L_{\text{out}}^{(c)}}
+r_{\text{waste}} = \frac{\sum_{e=1}^{n}\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(e,c)}}{\sum_{e=1}^{n}\sum_{c\in\mathcal{C}_e} L_{\text{out}}^{(e,c)}}
 \label{eq:tok_cost}
 \end{equation}
-식~\eqref{eq:tok_cost}에 따라 산출한 결과, 12대 16k 기본 CMAS는 생성 토큰의 99.6\%가 추론이고 $r_{\text{waste}}{=}76.1\%$가 절단으로 버려졌으나, \tw{think8k} 적용 시 행동 JSON 비중이 0.4\%$\to$5.9\%로 늘고 낭비율이 5.3\%로 줄어 성공 배달 상자당 총 토큰이 23,424토큰까지 내려갔다. 이는 동일 16k 한도의 OWN(151,211토큰/상자) 대비 84.5\%, GROUP 16k(104,847토큰/상자) 대비 77.7\% 절감한 수치이다(GROUP 16k도 OWN 대비 상자당 토큰을 30.7\% 절감하였으며, 여유 한도 CMAS 24k의 19,610토큰/상자는 \tw{think8k}보다 더 낮았다). OWN은 선행 계획이 매 호출 입력에 누적되어 입력 토큰이 에피소드당 864,742토큰(CMAS 24k의 15.7배)으로 불어났고, 3대 평시(Bolt 4B)에서는 빈 스텝 스킵(59.0 대 5.0회)과 문 충돌(2.33 대 0.67건)도 함께 늘었다. 동일 2D 72개 지도(3--18대)에서 결정론적 규칙/BFS 기준선을 직접 비교한 결과, 중앙 BFS는 0.45--13.53\,ms·0토큰·문 충돌 0건으로 정적 무장애 전 규모 12/12를 완주하였고(12대 중앙 13.0걸음 대 LLM 20.0--30.5걸음, 로봇 참여율 97.9\%), 중앙 서버 없이 동작하는 분산 BFS 역시 전 규모 12/12(0.42--7.14\,ms, 문 충돌 0.25--2.08건/판)를 완주하였다(부록~A 표~\ref{tab:rule_bfs}). 중앙 단절(\tw{poffm4})에서도 폴백이 없는 중앙 BFS는 0/12(배송률 36.1\%)로 멈추지만, 국소 폴백 BFS와 분산 BFS는 모두 12/12(중앙 9.0걸음, 0.75--0.82\,ms, 0토큰, 문 충돌 0.25--0.42건/판)로 완주하였다. 따라서 규칙이 고정된 격자에서는 단절 조건에서도 결정론 국소 폴백 규칙이 지연·비용 면에서 우세하며, LLM의 고유 효용은 비정형 자연어 목표 변경과 예외 조율 구간으로 한정된다. 한편 2D 본 실험 156개 매니페스트는 정적 목표(\tw{static})에서 통신 구조 효과를 통제 비교한 것이며, 자연어 동적 목표 변경(\tw{order\_change})은 1:1 초록 3방 MuJoCo 물리 트윈의 실시간 NIM+ACT 실행($n{=}2$)에서 2/2(CMAS·OWN 각 1/1) 완주를 확인하였다(제4.4절). 다만 실물 모터 구동 기반 반복 \tw{order\_change} 대조는 검증 범위 외로 구분한다.
+식~\eqref{eq:tok_cost}에 따라 산출한 결과, 12대 16k 기본 CMAS는 생성 토큰의 99.6\%가 추론이고 $r_{\text{waste}}{=}76.1\%$가 절단으로 버려졌으나, \tw{think8k} 적용 시 행동 JSON 비중이 0.4\%$\to$5.9\%로 늘고 절단 낭비율이 5.3\%로 줄어 성공 배송 상자당 총 토큰이 23,424토큰까지 내려갔다. 이는 동일 16k 한도의 OWN(151,211토큰/상자) 대비 84.5\%, GROUP 16k(104,847토큰/상자) 대비 77.7\% 절감한 수치이다(GROUP 16k도 OWN 대비 30.7\% 절감). 단순 총토큰 기준에서는 여유 한도 CMAS 24k(19,610토큰/상자)가 \tw{think8k}(23,424토큰/상자)보다 낮지만, 표~\ref{tab:token_role}의 입·출력 비중을 반영하면 출력/입력 API 단가비 $w{=}p_{\text{out}}/p_{\text{in}}>2.46$ 구간(일반 상용 추론 API $w{\approx}3\text{--}5$)에서는 출력이 적은 \tw{think8k}가 실제 달러 비용 면에서 오히려 역전 우위를 보인다. OWN은 선행 계획이 매 호출 입력에 누적되어 입력 토큰이 에피소드당 864,742토큰(CMAS 24k의 15.7배)으로 불어났고, 3대 평시(Bolt 4B)에서는 빈 스텝 건너뜀(59.0 대 5.0회)과 문 충돌(2.33 대 0.67건)도 함께 늘었다. 동일 2D 72개 지도(3--18대)에서 결정론적 규칙/BFS 기준선을 직접 비교한 결과, 중앙 BFS는 중앙값 0.45--6.71\,ms·0토큰·문 충돌 0건으로 정적 무장애 전 규모 12/12를 완주하였고(12대 중앙 13.0걸음 대 LLM 20.0--30.5걸음, 로봇 참여율 97.9\%), 중앙 서버 없이 동작하는 분산 BFS 역시 전 규모 12/12(중앙값 0.44--7.09\,ms, 문 충돌 0.25--2.08건/판)를 완주하였다(부록~A 표~\ref{tab:rule_bfs}). 중앙 단절(\tw{poffm4})에서도 폴백이 없는 중앙 BFS는 0/12(배송률 36.1\%)로 멈추지만, 국소 폴백 BFS(0.75\,ms)와 분산 BFS(0.77\,ms)는 모두 12/12(중앙 9.0걸음, 0토큰, 문 충돌 0.25--0.42건/판)로 완주하였다. 따라서 규칙이 고정된 격자에서는 단절 조건에서도 결정론 국소 폴백 규칙이 지연·처리량·비용 면에서 월등하며, LLM의 고유 효용은 비정형 자연어 목표 변경이나 예외 협상 구간(또는 목표 변경 시 1회 자연어$\to$JSON 의도 파서와 결정론 BFS를 결합하는 2계층 구조)으로 한정된다. 한편 2D 본 실험 156개 매니페스트는 정적 목표에서 통신 구조 효과를 통제 비교한 것이며, 자연어 동적 목표 변경(\tw{order\_change})은 1:1 녹색 3방 MuJoCo 트윈의 실시간 NIM+ACT 실행(구조당 $n{=}1$, 총 $n{=}2$)에서 2/2 예비 개념 증명을 확인하였다(제4.4절). 다만 실물 모터 구동 기반 반복 \tw{order\_change} 대조는 검증 범위 외로 구분한다.
 
 \subsection{3대 비동기 효율, 장애 복구 및 모델 규모별 실패 원인 (RQ4)}
-3대 평시 비동기 실험(\tw{roi3}, $n{=}6$, 그림~\ref{fig:roi3}(a))에서 호출 지연이 큰 대형 추론 모델 Ultra 550B의 CMAS(525.4초, 2.5호출)는 OWN(1,725.7초, 11.0호출)보다 소요 시간을 약 69.6\% 줄였다(묶음 내 Holm $p{=}0.0065$, GLM-5.3-Flash도 525.3초 대 4,055.3초). 반면 단일 호출이 빠른 Bolt 4B에서는 평시 소요 시간 차이가 작아(\tw{roi3} $n{=}6$ 비유의 $p{=}0.937$, \tw{roi3v2} $n{=}12$ HYBRID 234\,s$<$CMAS 258\,s$<$OWN 277\,s), CMAS의 시간 절감은 호출 지연이 큰 모델에서 뚜렷하였다.
+3대 평시 비동기 실험(\tw{roi3}, $n{=}6$, 그림~\ref{fig:roi3}(a))에서 호출 지연이 큰 대형 추론 모델 Ultra 550B의 CMAS(525.4\,s, 2.5호출)는 OWN(1,725.7\,s, 11.0호출)보다 소요 시간을 약 69.6\% 줄였다(양측 Mann--Whitney U 묶음 내 Holm $p{=}0.0065$, 대응 Wilcoxon 부호순위 원 $p{=}0.031$, $n{=}6$ 소표본으로 전체 79건 보정 시 비유의; GLM-5.3-Flash도 525.3\,s 대 4,055.3\,s). 반면 단일 호출이 빠른 Bolt 4B에서는 평시 소요 시간 차이가 작아(\tw{roi3} $n{=}6$ 비유의 $p{=}0.937$, \tw{roi3v2} $n{=}12$ HYBRID 234\,s$<$CMAS 258\,s$<$OWN 277\,s), CMAS의 시간 절감은 호출 지연이 큰 모델에서 뚜렷하였다.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig4_3robot_hybrid_v5.pdf}
-\caption{(a) 3대 비동기 평시 임무 소요 시간(\tw{roi3}, $n{=}6$)과 (b) 이동 4회 후 중앙 서버 차단(\tw{poffm4}, \tw{roi3v2}, Bolt 4B, $n{=}12$)의 600초 구간 평균 누적 배송률.}
+\caption{(a) 3대 비동기 평시 임무 소요 시간(\tw{roi3}, $n{=}6$)과 (b) 이동 4회 후 중앙 서버 단절(\tw{poffm4}, \tw{roi3v2}, Bolt 4B, $n{=}12$)의 600\,s 구간 평균 누적 배송률.}
 \label{fig:roi3}
 \end{figure}
 
 \begin{table}[!htbp]
 \centering
-\caption{3대 비동기 중도 장애 실험 \tw{roi3v2}(2D, \tw{scaled:2}, $n{=}12$). 호출은 전체 중앙값, 완주 시간은 성공 중앙값, 충돌은 동일 문 동시 요청 충돌의 판당 평균이다.}
+\caption{3대 비동기 중도 장애 실험 \tw{roi3v2}(2D, \tw{scaled:2}, $n{=}12$). 호출은 전체 중앙값, 완주 시간은 성공 중앙값, 충돌은 동일 문 동시 요청 충돌의 판당 평균이다. GLM 11/11 복구는 4이동 이전 조기 완주 1판 제외이며, 179.7\,s는 에피소드 시작 기준 전환 시각 중앙값이다.}
 \label{tab:roi3v2}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{L{0.21\textwidth}C{0.10\textwidth}C{0.08\textwidth}R{0.11\textwidth}R{0.08\textwidth}R{0.10\textwidth}R{0.09\textwidth}Y}
@@ -513,9 +513,9 @@ r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(
 \midrule
 평시 (Bolt 4B) & CMAS & 11/12 & 98.6 & 7.0 & 258 & 0.67 & -- \\
  & OWN & 12/12 & 100.0 & 17.5 & 277 & 2.33 & -- \\
- & HYBRID & 10/12 & 97.2 & 6.5 & 234 & 0.50 & 비의도 전환~0 \\
+ & HYBRID & 10/12 & 97.2 & 6.5 & 234 & 0.50 & 비의도 전환 0건 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-20초 지연 (\tw{link1m}) & CMAS & 10/12 & 94.4 & 11.0 & 370 & 2.67 & 구조 간 유의차 없음 \\
+20\,s 지연 (\tw{link1m}) & CMAS & 10/12 & 94.4 & 11.0 & 370 & 2.67 & 구조 간 유의차 없음 \\
 (Bolt 4B) & OWN & 12/12 & 100.0 & 19.5 & 315 & 2.42 & -- \\
  & HYBRID & 12/12 & 100.0 & 10.5 & 394 & 1.92 & -- \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
@@ -537,16 +537,16 @@ r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(
 \bottomrule\end{tabularx}
 \end{table}
 
-이동 4회 뒤 중앙 조율 서버만 차단한 \tw{poffm4}(표~\ref{tab:roi3v2}, 그림~\ref{fig:roi3}(b))에서 폴백 경로가 없는 CMAS가 세 모델 모두 0/12로 멈추는 것은 장애 모형 정의상 필연적인 기준선이다. 핵심 분석 대상은 개별 추론 경로가 살아 있는 조건에서 식~\eqref{eq:hybrid_rule}의 하트비트 임계값 $\tau_{\text{hb}}$가 만드는 오탐 전환율과 복구 지연 비용의 절충이다. 평시 상위 분위수 지연보다 길게 $\tau_{\text{hb}}$를 잡은(Bolt 120\,s, Ultra·GLM 600\,s; 비의도 전환 0건) HYBRID는 단절 후 OWN으로 전환해 3개 모델 모두 12/12를 완주하였다(실제 단절 후 복구 Bolt·Ultra 각 12/12, GLM 11/11; CMAS 대비 전체 Holm $p{=}5.8{\times}10^{-5}$). 호출 수는 세 모델 모두 OWN보다 적었고, 응답 지연이 큰 Ultra 550B와 GLM-5.3에서는 완주 시간까지 단축되었으나, 단일 호출이 빠른 Bolt 4B에서는 $\tau_{\text{hb}}{=}120$\,s 대기 비용 때문에 HYBRID(367\,s)가 OWN(269\,s)보다 느려지는 절충이 나타났다. 20초 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 로봇 2가 영구 고장 나는 \tw{hw2m4}에서는 세 구조 모두 0/12로 끝나 통신 전환만으로 해결할 수 없는 물리 한계를 확인하였다. 모델 규모별로는 대형 추론 모델 실패(33건)의 100\%, 중형 30B-A3B MoE 실패(73건)의 79.5\%가 출력 절단이었고, Bolt 외 4B 이하 비추론 모델(32건 모두 실패)은 75.0\%가 JSON 구문 오류였다(동기 대조군 HMAS-2/DMAS/INTENT와 후속 일반화 결과는 부록~A 참조).\label{sec:res2d_end}
+이동 4회 뒤 중앙 조율 서버만 단절한 \tw{poffm4}(표~\ref{tab:roi3v2}, 그림~\ref{fig:roi3}(b))에서 폴백 경로가 없는 CMAS가 세 모델 모두 0/12로 멈추는 것은 장애 모형 정의상 필연적인 기준선이다. 핵심 분석 대상은 개별 추론 경로가 살아 있는 조건에서 식~\eqref{eq:hybrid_rule}의 하트비트 임계값 $\tau_{\text{hb}}$가 만드는 오탐 전환율과 복구 지연 비용의 절충이다. 평시 상위 분위수 지연보다 길게 $\tau_{\text{hb}}$를 잡은(Bolt 120\,s, Ultra·GLM 600\,s; 비의도 전환 0건) HYBRID는 단절 후 OWN으로 전환해 3개 모델 모두 12/12를 완주하였다(실제 단절 후 복구 Bolt·Ultra 각 12/12, GLM 11/11; CMAS 대비 Fisher 전체 Holm $p{=}5.8{\times}10^{-5}$, 대응 McNemar 원 $p{=}4.9{\times}10^{-4}$). 호출 수는 세 모델 모두 OWN보다 적었고, 응답 지연이 큰 Ultra 550B와 GLM-5.3에서는 완주 시간까지 단축되었으나, 단일 호출이 빠른 Bolt 4B에서는 $\tau_{\text{hb}}{=}120$\,s 대기 비용 때문에 HYBRID(367\,s)가 OWN(269\,s)보다 느려지는 절충이 나타났다. 20\,s 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 로봇 2가 영구 고장 나는 \tw{hw2m4}에서는 세 구조 모두 0/12로 끝나 통신 전환만으로 해결할 수 없는 물리 한계를 확인하였다. 모델 규모별로는 대형 추론 모델 실패(33건)의 100\%, 중형 전문가 혼합(MoE) 30B-A3B 실패(73건)의 79.5\%가 출력 절단이었고, Bolt 외 4B 이하 비추론 모델(32건 모두 실패)은 75.0\%가 JSON 구문 오류였다(동기 대조군 HMAS-2/DMAS/INTENT와 후속 일반화 결과는 부록~A 참조).\label{sec:res2d_end}
 
 % =====================================================================
 \FloatBarrier
 \section{3D 물리 시뮬레이션과 실물 MasterPi 공학 구현 및 검증}\label{sec:res3d}
 
-2D에서 검증한 상위 통신 규약을 실제 이동 로봇의 물리 동작으로 옮기는 과정은 일직선으로 끝나지 않았다. 본 장에서는 \emph{단독 ACT 학습과 사전 정렬 진단 $\to$ 실물 초기 실패(0/11) 분석 및 보정·온보드 릴레이 구현 $\to$ Real2Sim 1:1 트윈 역검증 및 Zero-Shot 3색 ACT 통합}으로 이어진 실제 공학 수행 과정을 단계별로 서술한다.
+2D에서 검증한 상위 통신 규약을 실제 이동 로봇의 물리 동작으로 옮기는 과정은 일직선으로 끝나지 않았다. 본 장에서는 (1) 단독 ACT 학습과 사전 정렬 진단, (2) 실물 초기 실패(0/11) 분석 및 보정·손목 카메라 릴레이 구현, (3) Real2Sim 1:1 트윈 역검증 및 Zero-Shot 3색 ACT 통합으로 이어진 실제 공학 수행 과정을 단계별로 서술한다.
 
 \subsection{3D 물리 정합 환경과 실물 제어 스택 설계}\label{sec:hw}
-2D $1{\times}3$ 지도(시드 0, 3, 6)의 방·상자·목표 배치를 JSON 직렬화 기준으로 MuJoCo 3.16.0에 그대로 옮겨 3방 물리 공간($7.95{\times}2.70$\,m, 문 폭 1.10\,m, 30\,g 상자 $34{\times}40{\times}32$\,mm)을 구축하였다(그림~\ref{fig:arch_hw}). 로봇당 물리 액추에이터 10개(바퀴 4, 팔 4, 연동 손가락 2)는 3D 시뮬레이터와 실물 MasterPi(RPi 4B + STM32 I2C \tw{0x7A}, 5\,ms 주기, 펄스 $\le 0.15$\,s)가 공통으로 사용하는 13차원 명령 규약(바퀴 속도 4 + 펄스 4 + 서보 PWM 5)에 일대일 대응되도록 설계하였다. 3D 평가에서는 천장 ArUco 카메라 2대(36지점 최대 위치 오차 6.6\,mm)를 활용하였지만, 실물 녹색 실험장에서는 외부 카메라 인프라 의존성을 없애고 온보드 손목 카메라(640$\times$480$\to$320$\times$240 리맵)만 단독 사용하였다.
+1단계 광역 3D 환경에서는 2D $1{\times}3$ 지도(시드 0, 3, 6)의 방·상자·목표 배치를 JSON 직렬화 기준으로 MuJoCo 3.16.0에 옮겨 3방 물리 공간($7.95{\times}2.70$\,m, 문 폭 1.10\,m, 30\,g 상자 $34{\times}40{\times}32$\,mm)을 구축하였다(그림~\ref{fig:arch_hw}). 로봇당 4륜 메카넘 휠(바퀴 속도 4 + 펄스 폭 4 = 8차원)과 4자유도 팔 및 연동 그리퍼 서보 1개(서보 PWM 5차원)를 3D 시뮬레이터와 실물 MasterPi(호스트 노트북 제어·ACT 데몬 -- TCP -- RPi 4B -- STM32 I2C \tw{0x7A}, 5\,ms 주기, 펄스 $\le 0.15$\,s)가 공통으로 사용하는 13차원 명령 규약으로 통합 제어하였다. 광역 3D 평가에서는 천장 ArUco 카메라 2대(36지점 최대 위치 오차 6.6\,mm)를 활용하였지만, 실물 녹색 실험장과 2단계 1:1 트윈(제4.4절)에서는 외부 카메라 인프라 의존성을 없애고 기체 장착 손목 카메라(640$\times$480$\to$320$\times$240 리맵)만 단독 사용하였다.
 
 \begin{figure}[!htb]
 \centering
@@ -556,9 +556,9 @@ r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(
 \end{figure}
 
 \subsection{ACT 모방학습 설계, 파지 병목 진단 및 3D 실시간 LLM 협업 (RQ5)}
-본 연구는 상위 역할 조율(LLM)과 하위 단독 파지(확산 정책~\cite{chi2023diffusion}과 함께 대표적인 행동 청킹 모방학습 계열인 ACT~\cite{zhao2023act}, 5,183만 파라미터)를 분리하고, 각 구역의 로봇이 방 경계 문에서 상자를 순차 인계하는 계층 구조로 설계하였다. 그림~\ref{fig:act_arch}는 본 연구에서 설계한 손목 RGB 사전 정렬(\tw{SurveyApproach})과 ACT 정책의 입·출력 텐서 구조를 정리한 도식이다. 정책은 과거 4시점(\tw{-5.2, -1.5, -0.5, 0.0\,s}) 손목 세그멘테이션 타일 \tw{[3, 480, 640]}과 252차원 상태 벡터 $\mathbf{s}_t$(16스텝 명령 이력 224 + 작업 정보 28)를 받아 \tw{CHUNK=8$\times$14}(공통 13차원 명령 + 완료 플래그 1)의 행동 시퀀스 $\hat{\mathbf{a}}_{t+1:t+8}$를 출력하며, 식~\eqref{eq:act_loss}의 L1 행동 재구성 손실과 KL 발산($\beta_{\text{KL}}{=}10.0$)으로 학습하였다(세부 하이퍼파라미터와 298시연 데이터 분할은 부록~C 참조).
+본 연구는 상위 역할 조율(LLM)과 하위 단독 파지(확산 정책~\cite{chi2023diffusion}과 함께 대표적인 행동 청킹 모방학습 계열인 ACT(Action Chunking with Transformers)~\cite{zhao2023act}, 5,183만 파라미터)를 분리하고, 각 구역의 로봇이 방 경계 문에서 상자를 순차 인계하는 계층 구조로 설계하였다. 그림~\ref{fig:act_arch}는 본 연구에서 설계한 손목 RGB 사전 정렬(\tw{SurveyApproach})과 ACT 정책의 입·출력 텐서 구조를 정리한 도식이다. 정책은 과거 4시점(\tw{-5.2, -1.5, -0.5, 0.0\,s})의 320$\times$240 손목 세그멘테이션 영상을 $2{\times}2$ 타일로 합성한 관측 $\mathbf{o}_t\in\mathbb{R}^{3\times 480\times 640}$과 252차원 상태 벡터 $\mathbf{s}_t$(16스텝 명령 이력 224 + 작업 정보 28)를 받아 \tw{CHUNK=8$\times$14}(공통 13차원 명령 + 완료 플래그 1, 학습 데이터 평균·표준편차로 무차원 정규화된 행동 벡터 $\tilde{\mathbf{a}}$)의 시퀀스 $\hat{\mathbf{a}}_{t+1:t+8}(\mathbf{o}_t,\mathbf{s}_t,\mathbf{z})$를 출력하며, CVAE 잠재변수 $\mathbf{z}\sim q_\phi(\mathbf{z}\mid \tilde{\mathbf{a}}_{t+1:t+8},\mathbf{s}_t)$에 대해 식~\eqref{eq:act_loss}의 L1 재구성 손실과 KL 발산($\beta_{\text{KL}}{=}10.0$)으로 학습하였다(세부 하이퍼파라미터와 298시연 데이터 분할은 부록~C 참조).
 \begin{equation}
-\mathcal{L}_{\text{ACT}} = \frac{1}{8}\sum_{j=1}^{8} \left\|\hat{\mathbf{a}}_{t+j} - \mathbf{a}_{t+j}\right\|_{1} + \beta_{\text{KL}}\, D_{\text{KL}}\!\left(q_\phi(\mathbf{z}\mid \mathbf{a}_{t+1:t+8}, \mathbf{s}_t)\,\|\,\mathcal{N}(\mathbf{0}, \mathbf{I})\right)
+\mathcal{L}_{\text{ACT}} = \mathbb{E}_{\mathbf{z}\sim q_\phi}\!\left[\frac{1}{8}\sum_{j=1}^{8} \left\|\hat{\mathbf{a}}_{t+j}(\mathbf{o}_t,\mathbf{s}_t,\mathbf{z}) - \tilde{\mathbf{a}}_{t+j}\right\|_{1}\right] + \beta_{\text{KL}}\, D_{\text{KL}}\!\left(q_\phi(\mathbf{z}\mid \tilde{\mathbf{a}}_{t+1:t+8}, \mathbf{s}_t)\,\|\,\mathcal{N}(\mathbf{0}, \mathbf{I})\right)
 \label{eq:act_loss}
 \end{equation}
 
@@ -569,7 +569,7 @@ r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(
 \label{fig:act_arch}
 \end{figure}
 
-3D 넓은 시작점($\pm 4$\,cm, $\pm 20^\circ$) 40회 반복 평가에서 기본 ACT(\tw{gseg-4k})는 2/40(5.0\%)에 그쳤다. 실패 궤적을 뜯어보니 직전 정지 명령 이력을 그대로 복사하는 현상이 잦아 바퀴·펄스 이력 128열을 학습 평균값으로 가린 \tw{histmask-8k}(7/40)와 미세 바퀴 데드존 보정 \tw{P0}(8/40)를 순차 적용하였으나 여전히 부족하였다(그림~\ref{fig:pilot3d}(b), 단계별 원표는 부록~C 표~\ref{tab:act_ablation}). 오차 기록 39건을 전수 분석한 결과 그리퍼 측면 허용 오차 $\pm 4$\,mm 안쪽은 7/8 성공, 4\,mm 바깥은 31/31 모든 실험에서 실패하였다$^\dagger$\footnote{단검표($\dagger$)는 원시 로그 아카이브 이전에 정리된 선행 요약 기록에서 인용한 수치이다(부록~D 참조).}. 이에 ACT 실행 앞에 손목 RGB 정면 정렬(\tw{SurveyApproach}, \tw{P5})을 선행 단계로 붙이자 인계 시점의 평균 측면 오차가 36.8\,mm에서 3.1\,mm로 줄어들며 파지 성공률이 38/40(95.0\%, Wilson 95\% CI 83.5--98.6\%)$^\dagger$으로 올라갔다. 다만 실물 수준의 회전 이득 오차(2.0배 32/40, 2.5배 18/40)와 복합 격차(\tw{D+E$_1$} 11/40, \tw{D+E$_2$} 9/40)에서는 성공률이 다시 떨어져 실물 기체 보정이 필수임을 확인하였다.
+3D 넓은 시작점($\pm 4$\,cm, $\pm 20^\circ$) 40회 반복 평가에서 기본 ACT(\tw{gseg-4k})는 2/40(5.0\%)에 그쳤다. 실패 궤적을 분석한 결과 직전 정지 명령 이력을 그대로 복사하는 현상이 잦아 바퀴·펄스 이력 128열을 학습 평균값으로 가린 \tw{histmask-8k}(7/40)와 미세 바퀴 데드존 보정 \tw{P0}(8/40)를 순차 적용하였으나 여전히 부족하였다(그림~\ref{fig:pilot3d}(b), 단계별 원표는 부록~C 표~\ref{tab:act_ablation}). 오차 기록 39건을 전수 분석한 결과 그리퍼 기하 여유에 따른 측면 허용 오차 $\pm 4$\,mm 안쪽은 7/8 성공, 4\,mm 바깥은 31/31 모든 실험에서 실패하였다$^\dagger$\footnote{단검표($\dagger$)는 원시 로그 아카이브 이전에 정리된 선행 요약 기록에서 인용한 수치로, 원시 궤적 재현 검증은 불가하다(부록~D 참조).}. 이에 ACT 실행 앞에 손목 RGB 정면 정렬(\tw{SurveyApproach}, \tw{P5})을 선행 단계로 붙이자 인계 시점의 평균 측면 오차가 36.8\,mm에서 3.1\,mm로 줄어들며 파지 성공률이 95.0\%(38/40$^\dagger$, Wilson 95\% CI 83.5--98.6\%)로 향상되었다. 다만 실물 수준의 회전 이득 오차(2.0배 32/40, 2.5배 18/40)와 회전·측면 누수 실물급 복합 오차 1·2단계(각 11/40, 9/40)에서는 성공률이 다시 떨어져 실물 기체 보정이 필수임을 확인하였다.
 
 \begin{figure}[!htb]
 \centering
@@ -581,78 +581,78 @@ r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig7_3d_pilot_and_gap_v4.pdf}
-\caption{(a) 3D MuJoCo 실시간 LLM 협업(\tw{f96x8}) 구조별 총 토큰·호출 수(CMAS 1/2 대 OWN 2/2; 완주 CMAS $n{=}1$ 단일 실행 \tw{p00-a}는 2회 대 OWN 9회 관찰)와 (b) 넓은 시작점 40회 ACT 파지 개선(2/40$\to$38/40$^\dagger$) 및 실물급 회전·복합 오차 민감도.}
+\caption{(a) 3D MuJoCo 광역 3방 실시간 LLM 협업 예비 실험 구조별 총 토큰·호출 수(CMAS 1/2 대 OWN 2/2; 완주 CMAS $n{=}1$ 단일 실행 \tw{p00-a}는 2회 대 OWN 9회 관찰)와 (b) 넓은 시작점 40회 ACT 파지 개선(2/40$\to$38/40$^\dagger$) 및 실물급 회전·복합 오차 민감도.}
 \label{fig:pilot3d}
 \end{figure}
 
-이 하위 제어기에 실시간 NIM Super 120B 계획기를 연결한 3-방 협업 예비 실험(\tw{seed=3}, 상자 3개, 구조당 $n{=}2$, 그림~\ref{fig:pipeline3d}, \ref{fig:pilot3d}(a))에서는 관측 기반 미매칭 상자 필터와 파지 재시도를 더해 5/6 완주, 파지 32/41(78.0\%), JSON 거절 0건을 기록하였다. 완주한 CMAS 1회(\tw{p00-a})는 2회 호출(4,992토큰)로 OWN(각 9회, 14,967--17,186토큰)보다 호출이 약 77.8\% 적었으나, CMAS 완주율이 1/2(OWN·INTENT 각 2/2)이므로 제1.2절 기준에 따라 단일 완주 사례($n{=}1$) 관찰로만 제한 해석한다(전 실행 원표는 부록~C 표~\ref{tab:pilot3d} 참조).
+이 하위 제어기에 고정 계획 기준선(2방 21/24$^\dagger$, 3방 2/3시드$^\dagger$, 부록~C)을 확인한 뒤 실시간 NIM Super 120B 계획기를 연결한 광역 3방 협업 예비 실험(\tw{seed=3}, 상자 3개, 구조당 $n{=}2$, 그림~\ref{fig:pipeline3d}, \ref{fig:pilot3d}(a))에서는 관측 기반 미매칭 상자 필터와 파지 재시도를 더해 5/6 완주, 파지 성공률 32/41(78.0\%), JSON 거절 0건을 기록하였다. 완주한 CMAS 1회(\tw{p00-a})는 2회 호출(4,992토큰)로 OWN(각 9회, 14,967--17,186토큰)보다 호출이 약 77.8\% 적었으나, CMAS 완주율이 1/2(OWN·INTENT 각 2/2)이므로 제1.2절 기준에 따라 단일 완주 사례($n{=}1$) 관찰로만 제한 해석한다(전 실행 원표는 부록~C 표~\ref{tab:pilot3d} 참조).
 
-\subsection{실물 MasterPi 초기 실패 진단, 보정 및 온보드 손목 카메라 릴레이}
-3D에서 95\% 파지율에 도달한 정책을 미보정 실물 기체 \tw{ugrp1}에 그대로 올리자 초기 종단간 시험 11회에서 파지 성공 0건에 머물렀다. 30\,mm 빨간 큐브로 84회 단펄스 벤치(유효 77회)를 실측해 원인을 해부한 결과, 종방향 최소 전진 거리 차이(15.3\,mm 대 시뮬 10.95\,mm) 자체보다 세 가지 물리 격차가 결정적이었다. 전진 시 옆으로 흐르는 측면 누수가 $-2.2\sim-5.5$\,mm(전진 거리의 14.4--35.9\%)였고, 제자리 회전 오차는 2--4.5배에 달했으며, 초기 온보드 직렬 추론 지연과 미세 바퀴 데드존 드롭(49--81\%)까지 겹쳤다.
+\subsection{실물 MasterPi 초기 실패 진단, 보정 및 손목 카메라 릴레이}
+3D에서 95\% 파지 성공률에 도달한 정책을 미보정 실물 테스트베드 MasterPi 3대(기체 식별자 \tw{ugrp1}, \tw{ras1}, \tw{ras2}) 중 \tw{ugrp1}에 그대로 올리자 초기 종단간 시험 11회에서 파지 성공 0건에 머물렀다. 30\,mm 빨강 큐브로 84회 단펄스 벤치(유효 77회)를 실측해 원인을 해부한 결과, 종방향 최소 전진 거리 차이(15.3\,mm 대 시뮬 10.95\,mm) 자체보다 메카넘 휠 전방 팔 하중에 따른 무게중심 편향·45$^\circ$ 롤러 이방성 마찰·배터리 전압 강하(7.85$\to$6.85\,V)에서 비롯된 세 가지 물리 격차가 결정적이었다. 전진 시 옆으로 흐르는 측면 누수가 $-2.2$에서 $-5.5$\,mm(전진 거리의 14.4--35.9\%)였고, 제자리 회전 오차는 2--4.5배에 달했으며, 초기 직렬 추론 지연과 미세 바퀴 데드존 드롭(49--81\%)까지 겹쳤다.
 
-이를 풀기 위해 기체별(\tw{ugrp1}·\tw{ras1}·\tw{ras2}) 단펄스·서보 PWM 오프셋 보정, 어안 리맵(320$\times$240), HSV 반사광 필터와 2단계 화이트밸런스 전환을 구축하였다(5대 Sim2Real 문제·원인·해결 현황은 부록~C 표~\ref{tab:sim2real_gap}). 아울러 제한된 온보드 연산 환경에서도 안정적인 방 간 인계를 확보하기 위해 그림~\ref{fig:real_skill}와 같이 안전 가드 P1--P4(배터리 6,850\,mV 정지, 펄스 $\le 0.15$\,s 등)를 갖춘 온보드 4모드 릴레이 상태 머신(\tw{green\_room\_skill})과 동적 목표 변경(\tw{order\_change})을 지원하는 실물용 NIM 통신 키트(\tw{run\_real\_comm\_exp})를 설계하였다.
+이를 풀기 위해 기체별(\tw{ugrp1}·\tw{ras1}·\tw{ras2}) 단펄스·서보 PWM 오프셋 보정, 어안 리맵(320$\times$240), HSV 반사광 필터와 2단계 화이트밸런스(WB) 전환을 구축하였다(5대 Sim2Real 문제·원인·해결 현황은 부록~C 표~\ref{tab:sim2real_gap}). 아울러 제한된 연산 환경에서도 안정적인 방 간 인계를 확보하기 위해 그림~\ref{fig:real_skill}와 같이 안전 가드 P1--P4(배터리 6,850\,mV 정지, 펄스 $\le 0.15$\,s 등)를 갖춘 4모드 릴레이 상태 머신(\tw{green\_room\_skill}, 호스트 제어 및 RPi 4B 단독 폴백 지원)과 동적 목표 변경(\tw{order\_change})을 지원하는 실물용 NIM 통신 키트(\tw{run\_real\_comm\_exp})를 설계하였다.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig_real_skill_arch.pdf}
-\caption{(a) 실물 MasterPi 온보드 4모드 릴레이 제어 상태 머신(\tw{green\_room\_skill}) 및 안전 가드(P1--P4) 설계와 (b) 실물용 NIM 통신 키트(\tw{run\_real\_comm\_exp}) 동적 목표 변경(\tw{order\_change}) 재계획 시퀀스(드라이런·모터 미구동, 점검 0.255\,s).}
+\caption{(a) 실물 MasterPi 4모드 릴레이 제어 상태 머신(\tw{green\_room\_skill}) 및 안전 가드(P1--P4) 설계와 (b) 실물용 NIM 통신 키트(\tw{run\_real\_comm\_exp}) 동적 목표 변경(\tw{order\_change}) 재계획 시퀀스(드라이런·모터 미구동, 점검 0.255\,s).}
 \label{fig:real_skill}
 \end{figure}
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.94\textwidth]{figs/fig_real_external_strip.pdf}
-\caption{녹색 격벽 3-방 실물 실험장 외부 촬영 4연속 실사: (a) 인접 두 방의 녹색 격벽·문 경계·AprilTag 벽면 표지 전경, (b) 문 경계 인접 로봇과 표지 시야, (c) 문 앞 빨간 큐브 인계 직후 2대(\tw{ras1}·\tw{ras2}) 대치, (d) 방 1(\tw{ugrp1}) 녹색 큐브 및 \tw{AprilTag ID 0}.}
+\caption{녹색 격벽 3방 실물 실험장 외부 촬영 4연속 현장 사진: (a) 인접 두 방의 녹색 격벽·문 경계·AprilTag 벽면 표지 전경, (b) 문 경계 인접 로봇과 표지 시야, (c) 문 앞 빨강 큐브 인계 직후 2대(\tw{ras1}·\tw{ras2}) 대치, (d) 방 1(\tw{ugrp1}) 초록 큐브 및 \tw{AprilTag ID 0}.}
 \label{fig:real_external}
 \end{figure}
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.94\textwidth]{figs/fig_real_green_relay.pdf}
-\caption{천장 카메라 없이 온보드 손목 카메라 단독으로 수행한 \tw{ras1}·\tw{ras2} 2대 방 간 릴레이(12월 30일): (a) 문 앞 대치, (b) 빨간 큐브 문 선분 배치, (c) 문 너머 파란 큐브 수거, (d) \tw{AprilTag ID 1} 배치 완료(우상단: 벽면 표지 확대).}
+\caption{천장 카메라 없이 손목 카메라 단독으로 수행한 \tw{ras1}·\tw{ras2} 2대 방 간 릴레이: (a) 문 앞 대치, (b) 빨강 큐브 문 선분 배치, (c) 문 너머 파랑 큐브 수거, (d) \tw{AprilTag ID 1} 배치 완료(우상단: 벽면 표지 확대).}
 \label{fig:ras1_strip}
 \end{figure}
 
-보정 뒤 \tw{ras1}은 전방 광축 기준 시야 밖($-59.6^\circ$, 거리 44.7\,cm) 큐브를 173.8\,s 만에 자율 탐색·파지하였다(폐루프 들기 3/4). 녹색 격벽 3방 실험장에서는 천장 카메라 없이 손목 카메라만으로 \tw{ras2}·\tw{ras1} 2대 문 앞 양방향 릴레이(\tw{ras1} 파랑 수거 94.7\,s, \tw{ID 1} 배치 89.1\,s, 정렬 오차 0.71--1.58\,px)를 마쳤다(그림~\ref{fig:real_external}, \ref{fig:ras1_strip}). 세 기체의 개별 AprilTag 표지 배치(\tw{ugrp1}$\to$\tw{ID 0} 41.4\,s, \tw{ras2}$\to$\tw{ID 2} 39.3\,s), \tw{ras2} 별도 카펫 라이브 ACT 파지(233.4\,s), 실물 NIM 키트 단위 테스트 44/44·드라이런 12/12(\tw{--check-nim} 비추론 점검 0.255\,s)까지 확인하였다(기체별 전수 시험 로그는 부록~C 표~\ref{tab:real_summary} 참조).
+보정 뒤 \tw{ras1}은 전방 광축 기준 시야 밖($-59.6^\circ$, 거리 44.7\,cm) 큐브를 173.8\,s 만에 자율 탐색·파지하였다(폐루프 들기 3/4). 녹색 격벽 3방 실험장에서는 천장 카메라 없이 손목 카메라만으로 \tw{ras2}·\tw{ras1} 2대 문 앞 양방향 릴레이(\tw{ras1} 파랑 수거 94.7\,s, \tw{ID 1} 배치 89.1\,s, 정렬 오차 0.71--1.58\,px)를 마쳤다(그림~\ref{fig:real_external}, \ref{fig:ras1_strip}). 세 기체의 개별 AprilTag 표지 배치(\tw{ugrp1}$\to$\tw{ID 0} 41.4\,s, \tw{ras2}$\to$\tw{ID 2} 39.3\,s), 바닥 마찰·반사광 조건이 다른 별도 카펫 환경에서의 \tw{ras2} 실시간 ACT 파지(233.4\,s), 실물 NIM 키트 단위 테스트 44/44·드라이런 12/12(비추론 단문 연결 점검 0.255\,s)까지 확인하였다(기체별 전수 시험 로그는 부록~C 표~\ref{tab:real_summary} 참조).
 
 \subsection{학습\texorpdfstring{$\leftrightarrow$}{--}실물\texorpdfstring{$\leftrightarrow$}{--}시뮬레이션(Real2Sim2Real) 폐루프 확장 및 최종 통합 검증}\label{sec:r2s2r}
-규칙 스킬 릴레이 단계에서 한 걸음 더 나아가, 실물 3대 로봇이 재학습 없이 빨강·파랑·초록 3색 큐브를 단일 신경망 정책(Zero-Shot 3색 ACT)으로 직접 집어 실시간 LLM 지시에 따라 인계하도록 그림~\ref{fig:r2s2r_loop}과 같은 Real2Sim2Real 폐루프를 완성하였다. 먼저 60\,cm 녹색 벽을 세그멘테이션에 그대로 넣으면 ACT가 68--106\,PWM 뒤로 물러나는 문제를 찾아내어, 목표 큐브만 전경으로 분리 주입하는 규칙으로 재학습 없는 3색 파지를 열었다. 기체별(\tw{ugrp1}·\tw{ras1}·\tw{ras2}) 양방향 서보·광학 보정값은 역변환해 정책 명령 이력에 일관되게 되돌려 주고, 유닉스 소켓 상주 데몬으로 모델 로딩 지연을 약 0.01\,s까지 줄였다(수치 오차 $<10^{-5}$). 여기에 실물 제어 TCP·3색 ACT·온보드 릴레이 스킬·실시간 NIM(30B-A3B) 코드를 수정 없이 물리 보정된 1:1 초록 3방 MuJoCo 트윈에 연결해 초기 공통 버그 4건을 재현·수정하였다: (i) 문 탐색 시 구프레임 잔존 스킵, (ii) 15--30\,cm 사각 링 구간 큐브 미검출, (iii) 60\,cm 가운데 방$\times 44^\circ$ 화각의 문틀 소실(한쪽 문틀 감지 및 후진 재조준으로 정중앙 오차 $+5$\,px 확보), (iv) 가운데 방(\tw{ras1}) 픽업 직후 160--180$^\circ$ 사전 회전 누락으로 들어온 문(\tw{0|1})에 큐브를 되돌려 놓던 방향 버그.
+제4.1--4.2절의 1단계 광역 3D 환경은 2D 격자를 등축 확장한 대형 공간(방 폭 약 2.65\,m, 문 폭 1.10\,m, 천장 ArUco + Super 120B)이었으나, 실제 60\,cm 녹색 격벽 실험장(문 폭 30\,cm, 30\,mm 큐브, 손목 카메라 단독)의 협소 화각과 벽면 간섭을 그대로 역검증하기 위해 실측 치수 기반의 기하·광학 정합 1:1 녹색 3방 MuJoCo 트윈을 별도 구축하였다. 이를 바탕으로 실물 3대 로봇이 재학습 없이 빨강·파랑·초록 3색 큐브를 단일 신경망 정책(Zero-Shot 3색 ACT)으로 집고 실시간 LLM 지시에 따라 인계하는 Real2Sim2Real 폐루프 아키텍처를 설계하고(그림~\ref{fig:r2s2r_loop}), 1:1 트윈에서 실시간 LLM+ACT 통합을, 실물 MasterPi에서 Zero-Shot 3색 ACT 파지와 무중단 2대 릴레이를 계층별로 검증하였다. 먼저 60\,cm 녹색 벽을 세그멘테이션에 그대로 넣으면 ACT가 68--106\,PWM 뒤로 물러나는 문제를 찾아내어, 목표 큐브만 전경으로 분리 주입하는 규칙으로 재학습 없는 3색 파지를 열었다. 기체별(\tw{ugrp1}·\tw{ras1}·\tw{ras2}) 양방향 서보·광학 보정값은 역변환해 정책 명령 이력에 일관되게 되돌려 주고, 호스트 노트북의 유닉스 소켓 상주 데몬(\tw{act\_daemon.py})으로 모델 로딩 지연을 0.0005--0.002\,s까지 줄였다(수치 오차 $<10^{-5}$; 실측 호스트 2스레드 CPU 추론 지연 0.653--1.063\,s/청크, 8스텝·10\,Hz 틱 실행). 여기에 실물 제어 TCP·3색 ACT·릴레이 스킬·실시간 NIM(저지연 3D 구동을 위해 비추론 \tw{thinking=False}로 설정한 \tw{Nano 30B-A3B}, 동기 시뮬레이션 시계) 코드를 수정 없이 1:1 트윈에 연결해 초기 공통 버그 4건을 재현·수정하였다: (i) 문 탐색 시 이전 프레임 잔존으로 인한 탐색 건너뜀, (ii) 15--30\,cm 사각 링 구간 큐브 미검출, (iii) 60\,cm 가운데 방$\times 44^\circ$ 화각의 문틀 소실(한쪽 문틀 감지 및 후진 재조준으로 정중앙 오차 $+5$\,px 확보), (iv) 가운데 방(\tw{ras1}) 픽업 직후 160--180$^\circ$ 사전 회전 누락으로 들어온 문(\tw{0|1})에 큐브를 되돌려 놓던 방향 버그.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig_r2s2r_loop_arch.pdf}
-\caption{목표 전경 분리 Zero-Shot 3색 ACT, 1:1 초록 3방 MuJoCo 트윈 역검증, 실물 18회 감사 기반 3대 물리 제어 개선 및 실물·트윈 통합 검증으로 이어지는 학습$\leftrightarrow$실물$\leftrightarrow$시뮬레이션(Real2Sim2Real) 폐루프 구조.}
+\caption{목표 전경 분리 Zero-Shot 3색 ACT, 1:1 녹색 3방 MuJoCo 트윈 역검증, 실물 18회 실패 감사 기반 3대 물리 제어 개선 및 실물·트윈 통합 검증으로 이어지는 학습$\leftrightarrow$실물$\leftrightarrow$시뮬레이션(Real2Sim2Real) 폐루프 구조.}
 \label{fig:r2s2r_loop}
 \end{figure}
 
-이어 실물 파랑 릴레이 18회 연속 시도의 전수 실패 감사를 수행한 결과, 문틀 비스듬 접근으로 인한 벽면 긁힘과 고정 전진 펄스(18회)에 따른 문 앞 과주행·미달, 그리고 \tw{ugrp1}의 얕은 끝트머리 파지가 핵심 병목으로 드러났다. 이를 해소하기 위해 세 가지 물리 제어 개선과 힐클라임 탐색 복구를 적용하고 통합 저장소 기준 단위 테스트 130/130(핵심 스킬·통신·장애·트윈 97건 + 3색 ACT 33건)을 모두 통과시켰다(세부 파라미터·식별자·커밋 정보는 부록~C·D 참조). 첫째, 좌·우 문틀 상단·높이 비대칭($\ge 28$\,px 또는 $\ge 48$\,px)을 감지해 감쇠 횡이동과 역회전으로 문틀 수직 정렬을 수행하였다. 둘째, 기체별 핀홀 초점거리 $f_{\text{real}}$(\tw{ugrp1} 420.0, \tw{ras1}/\tw{ras2} 620.8)과 실제 문 폭 $W_{\text{door}}{=}30$\,cm, 영상 문 폭 $w_{\text{px}}$로부터 식~\eqref{eq:pinhole_door}와 같이 문까지 거리 $Z$와 필요 전진 펄스 수 $n_{\text{advance}}$를 산출해 4펄스 단위 벽면 감시 전진을 적용하였다.
+이어 실물 파랑 릴레이 누적 18회 시도(\tw{t1}--\tw{t18})의 실패 요인을 전수 감사한 결과, 문틀 비스듬 접근으로 인한 벽면 긁힘과 고정 전진 펄스(18회)에 따른 문 앞 과주행·미달, 그리고 \tw{ugrp1}의 큐브 가장자리만 얕게 잡히는 불안정 파지가 핵심 병목으로 드러났다. 이를 해소하기 위해 세 가지 물리 제어 개선(Upgrade A--C)과 영상 검출 면적을 최대화하는 국소 탐색 복구(hill-climbing)를 적용하고 통합 저장소 기준 단위 테스트 130/130(핵심 스킬·통신·장애·트윈 97건 + 3색 ACT 33건)을 모두 통과시켰다(세부 파라미터·커밋 정보는 부록~C·D 참조). 첫째(Upgrade A: 문틀 수직 정렬), 좌·우 문틀 상단·높이 비대칭($\ge 28$\,px 또는 $\ge 48$\,px)을 감지해 감쇠 횡이동과 역회전으로 문틀 수직 정렬($\theta{\approx}0$)을 선행하였다. 둘째(Upgrade B: 핀홀 거리 감시 전진), 기체별 핀홀 유효 초점거리 $f_{\text{real}}$\,[px](렌즈·어안 리맵 개체차 반영: \tw{ugrp1} 420.0\,px, \tw{ras1}/\tw{ras2} 620.8\,px)과 실제 문 폭 $W_{\text{door}}{=}30$\,cm, 영상 문 폭 $w_{\text{px}}$\,[px]($>0$)로부터 수직 정렬 전제($\cos\theta{\approx}1$) 하에 식~\eqref{eq:pinhole_door}와 같이 문까지 거리 $Z$\,[cm]와 필요 전진 펄스 수 $n_{\text{advance}}$를 산출해 4펄스 단위 벽면 감시 전진을 적용하였다(목표 이격 $Z_{\text{stop}}{=}25$\,cm, 7.5--7.8\,V 구간 공칭 보폭 $d_{\text{step}}^{(i)}{\approx}1.15$\,cm/pulse; 거리 불확도는 $\sigma_Z{\propto}Z^2\sigma_{w_{\text{px}}}$로 증가하며 배터리 방전에 따른 보폭 표류는 잔여 오차 요인).
 \begin{equation}
 Z = \frac{f_{\text{real}}\cdot W_{\text{door}}}{w_{\text{px}}},
 \qquad
-n_{\text{advance}} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\frac{Z - 25}{1.15}\right),\, 2,\, 24\right)
+n_{\text{advance}} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\frac{Z - Z_{\text{stop}}}{d_{\text{step}}^{(i)}}\right),\, 2,\, 24\right)
 \label{eq:pinhole_door}
 \end{equation}
-셋째, \tw{ugrp1}의 파지 목표 중심을 교정해 파지 면적을 기존 2,542\,px 대비 5.8배인 14,735\,px로 깊게 확보하고, \tw{ras2} 역시 파지 중심 교정과 배치 후 10펄스 후진 확인으로 보강하였다.
+셋째(Upgrade C: 파지 중심 교정), \tw{ugrp1}의 파지 목표 중심을 교정해 손목 영상 내 큐브 전경 마스크 면적(파지 삽입 깊이 대리 지표)을 기존 2,542\,$\text{px}^2$ 대비 5.8배인 14,735\,$\text{px}^2$로 깊게 확보하고, \tw{ras2} 역시 파지 중심 교정과 배치 후 10펄스 후진 확인으로 보강하였다.
 
-강화된 스택을 1:1 초록 3방 MuJoCo 물리 트윈에서 100\% Zero-Shot 3색 ACT와 실시간 NIM으로 세 단계 정량 검증하였다(세부 수치 원표는 부록~C 표~\ref{tab:r2s2r_slot}). 첫째, 2대 파랑 릴레이 10시드 무작위 스트레스 시험의 1차 주 결과는 종단간 완주 7/10(70.0\%), 1차 파지 17/20, 벽면 무접촉 9/10, 문 \tw{0|1} 중앙 배치 오차 중앙값 6.28\,cm였다. 실패 3건의 원인인 사각 링 미검출과 방 모서리 오탐을 회전 탐색·오탐 기각 패치로 수정한 뒤 실패 시드 5·6·7과 대조 시드 1을 대상으로 수행한 사후 회귀 확인에서는 4/4 완주(1차 파지 8/8, 벽면 무접촉 4/4 0.0\,N, 방 이탈 0건, 중앙 오차 중앙값 5.46\,cm)를 확인하였다(사후 패치 재실행은 1차 10시드 주 결과와 합산하지 않고 분리 보고한다). 둘째, 3색 단일 상자 3대 릴레이(CMAS 대 OWN, 10회)에서는 초록·파랑·빨강 $\times$ 정상·일시 단절·동적 목표 변경 전 조건 10/10(100\%) 완주를 확인하였다. 동등 100\% 완주 조건인 평시($n{=}3$)에서 CMAS(평균 7/3$\approx$2.33호출, 입력 904.7토큰, 232.8\,s)는 OWN(9.0호출, 입력 3,794.0토큰, 223.6\,s)보다 호출을 74.1\%, 입력 토큰을 76.2\% 절감하였고, 실시간 3D 물리 동적 목표 변경($n{=}2$)에서도 2/2 완주와 함께 CMAS(762.0토큰, 2.0호출, 145.1\,s)가 OWN(2,437.0토큰, 6.0호출, 148.4\,s) 대비 입력 토큰을 68.7\% 줄였다(그림~\ref{fig:r2s2r_v5}(b)).
+강화된 스택을 1:1 녹색 3방 MuJoCo 트윈에서 100\% Zero-Shot 3색 ACT와 실시간 NIM(\tw{Nano 30B-A3B})으로 세 단계 정량 검증하였다(세부 수치 원표는 부록~C 표~\ref{tab:r2s2r_slot}; 트윈의 0.0\,N은 비선형 메카넘 슬립·전압 변동을 배제한 이상 접촉 모델 하에서 전 스텝 최대 벽면 법선 구속력 $F_{\max}{=}0\,\text{N}$을 뜻한다). 첫째, 2대 파랑 릴레이 10시드 무작위 스트레스 시험의 1차 주 결과는 종단간 완주 7/10(70.0\%, Wilson 95\% CI 39.7--89.2\%), 1차 파지 17/20, 벽면 무접촉 9/10, 문 \tw{0|1} 중앙 배치 오차 중앙값 6.28\,cm였다. 실패 3건의 원인인 사각 링 미검출과 방 모서리 오탐을 패치한 뒤 실패 시드 5·6·7과 대조 시드 1에서 수행한 사후 부분 회귀 확인에서는 4/4 완주(파지 8/8, 무접촉 4/4 0.0\,N, 중앙 오차 중앙값 5.46\,cm)를 얻었으나, 나머지 6시드 전체 재검증 및 신규 시드 일반화는 미수행이므로 1차 주 결과(7/10)와 엄격히 분리 보고한다. 둘째, 3색 단일 상자 3대 릴레이(CMAS 대 OWN, 총 10회: 3색 평시 각 2회 6/6, 일시 단절 2/2, 동적 목표 변경 2/2)에서 시험한 10회 모두 완주(10/10)를 확인하였다. 동등 100\% 완주 조건인 평시($n{=}3$)에서 CMAS(평균 2.33호출[3회 총 7호출], 입력 904.7토큰, 232.8\,s)는 OWN(9.0호출, 입력 3,794.0토큰, 223.6\,s)보다 호출을 74.1\%, 입력 토큰을 76.2\% 절감하였고, 실시간 3D 물리 동적 목표 변경(구조당 $n{=}1$, 총 $n{=}2$ 예비 개념 증명)에서도 2/2 완주와 함께 CMAS(762토큰, 2호출, 145.1\,s)가 OWN(2,437토큰, 6호출, 148.4\,s) 대비 입력 토큰을 68.7\% 줄였다(그림~\ref{fig:r2s2r_v5}(b)).
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig_r2s2r_v5_crossover.pdf}
-\caption{3D 1:1 물리 트윈 최종 통합 검증 결과: (a) 3블럭 순환 치환(\tw{v5\_fair}, $N{=}3$, 54/54 로봇 실행 벽면 접촉 0.0\,N) 평시 대 중앙 영구 단절에서의 상자 배송률(\tw{Box\%})과 완주율(\tw{R0}) 교차, (b) 동등 100\% 완주 조건(단일 블럭 정상, 실시간 목표 변경, 3블럭 중앙 단절)의 평균 프롬프트 토큰 비교.}
+\caption{3D 1:1 트윈 최종 통합 검증 결과: (a) 3상자 순환 치환($N{=}3$, 54/54 로봇 실행 벽면 접촉 0.0\,N) 평시 대 중앙 영구 단절에서의 상자 배송률(\tw{Box\%})과 에피소드 완주율 교차, (b) 동등 100\% 완주 조건(단일 상자 정상, 실시간 목표 변경, 3상자 중앙 단절)의 평균 입력 토큰 비교.}
 \label{fig:r2s2r_v5}
 \end{figure}
 
-셋째, 세 상자를 동시에 순환 치환하는 3블럭 18회 교차 검증((G,B,R)$\to$(R,G,B), 대칭 비겹침 초기 배치·동일 장애물 회피)에서는 54/54 로봇 실행 모두 벽면 무접촉(0.0\,N)과 방 이탈 0건을 유지하였다(그림~\ref{fig:r2s2r_v5}(a)). 평시에는 OWN이 3/3(100.0\%, 15.0호출, 입력 14,623.7토큰, 663.7\,s) 완주한 반면, CMAS(1/3, 상자 배송률 \tw{Box\%} 77.8\%, 5.0호출, 4,365.0토큰)와 HYBRID(1/3, \tw{Box\%} 55.6\%, 5.7호출, 5,329.3토큰)는 완주율이 낮았다. 제1.2절 원칙에 따라 완주율이 다른 평시 3블럭 구간에서는 토큰 절감 우위를 주장하지 않는다. 원인 분석 결과, 비추론 설정(\tw{thinking=False})의 30B 모델이 세 로봇의 문 점유 교차를 한 번에 공동 계획할 때 CMAS 평시에서 무효 공동 행동 47건과 정체 중단 1건이 누적된 반면, OWN은 로봇별 국소 의사결정으로 문제를 분해해 문 경합을 안정적으로 해소하였다. 한편 지속 무선 단절(\tw{drop\_r2\_persistent})에서는 CMAS가 0/3(0.0\%, 7.2\,s)으로 정지한 데 반해, OWN(3/3 100.0\%, 704.6\,s, 13,357토큰)과 1라운드 자동 폴백(3/3)이 작동한 HYBRID(3/3 100.0\%, 637.1\,s, 14,096토큰)가 동등 100\% 완주와 유사한 토큰 비용으로 3블럭 순환 치환을 마쳐 2D의 단절 복원력 교차 현상을 3D 물리 환경에서도 재현하였다(그림~\ref{fig:r2s2r_v5}).
+셋째, 세 상자를 동시에 순환 치환하는 3상자 18회 교차 검증((G,B,R)$\to$(R,G,B), 대칭 비겹침 초기 배치·동일 장애물 회피)에서는 54/54 로봇 실행 모두 시뮬레이션 벽면 무접촉(0.0\,N)과 방 이탈 0건을 유지하였다(그림~\ref{fig:r2s2r_v5}(a)). 평시에는 OWN이 3/3(100.0\%, 15.0호출, 입력 14,624토큰, 663.7\,s) 완주한 반면, CMAS(1/3, 상자 배송률 77.8\%, 5.0호출, 4,365토큰)와 HYBRID(1/3, 55.6\%, 5.7호출, 5,329토큰)는 완주율이 낮았다. 제1.2절 원칙에 따라 완주율이 다른 평시 3상자 구간에서는 토큰 절감 우위를 주장하지 않는다. 원인 분석 결과, 비추론 설정(\tw{thinking=False})의 \tw{Nano 30B-A3B}가 세 로봇의 문 점유 교차를 한 번에 공동 계획할 때 CMAS 평시에서 무효 공동 행동 47건과 정체 중단 1건이 누적되었고, 통신 타임아웃만 감시하는 HYBRID 역시 평시 CMAS 실패를 그대로 상속하였다. 반면 가운데 방 Wi-Fi 음영 구역 설정으로 1라운드부터 중앙 연결이 끊기는 지속 무선 단절(\tw{drop\_r2\_persistent})에서는 CMAS가 0/3(0.0\%, 7.2\,s)으로 정지한 데 반해, OWN(3/3 100.0\%, 704.6\,s, 13,357토큰)과 1라운드 자동 폴백(3/3)이 작동한 HYBRID(3/3 100.0\%, 637.1\,s, 14,096토큰)가 동등 100\% 완주하였다. 즉, 단절 시 CMAS 정지를 1라운드 OWN 자동 전환으로 복구하는 단절 폴백 메커니즘 자체는 3D 물리 환경에서도 재현되었으나, 비추론 30B 모델의 3상자 동시 공동 계획 한계로 인해 평시 구간에서는 CMAS·HYBRID 우위가 성립하지 않았고 OWN(3/3)이 평시와 단절 모두 가장 안정적이었다(그림~\ref{fig:r2s2r_v5}).
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.96\textwidth]{figs/fig_real_zeroshot_act_strip.pdf}
-\caption{실물 MasterPi Zero-Shot 3색$\times$3기체 ACT 파지, 2대 릴레이 및 1:1 트윈 상단 검증: (a) \tw{ras2} 빨강(1.58\,px), (b) \tw{ugrp1} 초록(1.50\,px), (c) \tw{ras1} 파랑(1.41\,px), (d) 실물 18번째 시도 \tw{ugrp1} 문 \tw{0|1} 배치, (e) \tw{ras2} 1차 ACT 수거 후 \tw{AprilTag ID 1} 배치, (f) 1:1 트윈 HYBRID 중앙 단절 3블럭 완주 상단 화면(0.0\,N).}
+\caption{실물 MasterPi Zero-Shot 3색$\times$3기체 ACT 파지, 2대 릴레이 및 1:1 트윈 상단 검증: (a) \tw{ras2} 빨강(1.58\,px), (b) \tw{ugrp1} 초록(1.50\,px), (c) \tw{ras1} 파랑(1.41\,px), (d) 실물 2대 파랑 릴레이 \tw{ugrp1} 문 \tw{0|1} 배치, (e) \tw{ras2} 1차 ACT 수거 후 \tw{AprilTag ID 1} 배치, (f) 1:1 트윈 HYBRID 중앙 단절 3상자 완주 상단 화면(0.0\,N).}
 \label{fig:r2s2r_strip}
 \end{figure}
 
-실물 MasterPi 3대에서는 그림~\ref{fig:r2s2r_strip}(a)--(c)와 같이 재학습 없는 Zero-Shot 3색$\times$3기체 ACT 파지(그리퍼 과전류 보호 한도 이내, 화이트밸런스 복원)를 확인하였다: \tw{ras2} 빨강(팬-홀드 변위 1.58\,px; 스윕 0.50\,px 및 별도 \tw{AprilTag ID 2} 배치), \tw{ugrp1} 초록(1.50\,px 및 별도 \tw{AprilTag ID 0} 배치), \tw{ras1} 파랑(1.41\,px). 이어 실물 2대 파랑 ACT 릴레이의 18번째 시도(Take 18, 그림~\ref{fig:r2s2r_strip}(d)--(e))에서 \tw{ugrp1}이 ACT로 파랑 큐브를 들어(정렬 변위 1.41\,px) 문 \tw{0|1} 정중앙에 내려놓았고(문틀 탐색 진동 3줄 패치 후 1회 중간 재개), 이어 \tw{ras2}가 1차 시도 ACT 파지(면적 11,434\,px, 정렬 변위 1.80\,px)로 수거해 \tw{AprilTag ID 1} 앞에 배치 완료하였다. 다만 실물 MasterPi 기체에서 실시간 LLM 계획기와 ACT 파지를 동시에 구동하는 무중단 2--3대 원테이크 실행은 아직 수행하지 않았으므로, 각 계층의 분리 검증 범위로 명확히 구분하여 부록~D 표~\ref{tab:scope}의 과업 10을 부분 완료(50\%, 전체 달성도 95\%)로 유지하였다.\label{sec:res3d_end}
+실물 MasterPi 3대에서는 그림~\ref{fig:r2s2r_strip}(a)--(c)와 같이 재학습 없는 Zero-Shot 3색$\times$3기체 ACT 파지(서보 스톨 억제용 PWM 스트로크 상한 \tw{raw s4} $\le 2,400$ 준수·전류 센서 미탑재, 화이트밸런스 복원)를 확인하였다: \tw{ras2} 빨강(팬-홀드 정렬 변위 1.58\,px; 별도 \tw{AprilTag ID 2} 배치), \tw{ugrp1} 초록(1.50\,px 및 별도 \tw{ID 0} 배치), \tw{ras1} 파랑(1.41\,px). 이어 2대 릴레이 검증을 위해 \tw{ras2}를 가운데 방에 배치한 실물 파랑 ACT 릴레이에서, 18차 시험(도중 진동 억제 보정 후 1회 재개, 그림~\ref{fig:r2s2r_strip}(d)--(e))을 거쳐 STM32 연속 팔 보간과 문틀 수직 정렬을 반영한 최종 25차 시험(\tw{Take 25})에서 중단·재시도·사람 개입 0회의 무중단 원테이크 완주(총 282.9\,s)를 달성하였다: 1구간 \tw{ugrp1}(170.5\,s, 배터리 7,714\,mV)이 1차 시도 ACT 파지(전경 면적 26,865\,$\text{px}^2$, 변위 0.5\,px) 후 문틀 수직 비대칭 0.0\,px로 문 \tw{0|1} 정중앙에 배치·복귀하였고, 2구간 \tw{ras2}(112.4\,s, 7,886\,mV)가 1차 시도 ACT 파지(14,467\,$\text{px}^2$, 변위 1.5\,px)로 수거해 \tw{AprilTag ID 1} 정중앙($dx{=}+4.2$\,px)에 안착시켰다. 다만 무개입 다회 연속 반복($n{\ge}5$)과 실물 MasterPi 기체에서 실시간 LLM 계획기와 ACT 파지를 동시에 구동하는 종단간 실행은 아직 수행하지 않았으므로, 각 계층의 분리 검증 범위로 명확히 구분하여 부록~D 표~\ref{tab:scope}의 과업 10을 부분 완료(50\%, 동일 가중치 95\% / 핵심 통합 가중 시 87.5\%)로 유지하였다.\label{sec:res3d_end}
 
 % =====================================================================
 \FloatBarrier
@@ -662,38 +662,44 @@ n_{\text{advance}} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\fra
 2D 대규모 실험과 3D·실물 Real2Sim2Real 수직 검증을 통해, 호출 비용·출력 한도·통신 단절이 존재하는 현실 다중 로봇 LLM 협업에는 모든 조건에서 앞서는 단일 통신 구조가 없다는 점을 확인하였다. 유리한 계획 단위 $k$는 팀 규모 $N$, 출력 토큰 한도 $L_{\max}$, 추론 상한 제어($B_{\text{think}}$) 지원 여부, 모델 응답 지연, 중앙 서버 가용성에 따라 구조적으로 이동한다. 실증 결과에서 도출한 다중 로봇 LLM 시스템 설계 제언은 세 가지로 요약된다(표~\ref{tab:decision}).
 
 \begin{itemize}
-\item \textbf{제언 1 (상위 분위수 기준 출력 예산 설계와 $B_{\text{think}}$ 우선 제어):} 평균 출력 부하비 $\eta(N){=}\mathbb{E}[L_{\text{out}}(N)]/L_{\max}<1$만으로는 긴 추론 꼬리 구간에서 발생하는 \tw{finish=length} 절단을 막지 못한다. 단일 호출 안전 조건은 상위 분위수 제약 $Q_{1-\epsilon}(k)\le L_{\max}$로 판단해야 한다. 추론 토큰 상한($B_{\text{think}}$)을 지원하는 모델은 \tw{think8k}처럼 사고 길이만 묶어 중앙 계획(CMAS)의 전역 조율 이점을 보존하는 편이 가장 효율적이며, $B_{\text{think}}$ 제어가 불가능한 API 모델에서는 블록 크기 $k$ 축소(GROUP)나 계획 지평 $H$ 단축으로 구조적 분할을 적용해야 한다.
-\item \textbf{제언 2 (평시 효율과 단절 복원력의 절충 — HYBRID 하트비트 설계):} 개별 추론 경로가 유지된 채 중앙 조율 서버만 끊길 위험이 있는 현장에서는 평시 CMAS 효율을 유지하되 중앙 응답 지연이 식~\eqref{eq:hybrid_rule}의 하트비트 임계값 $\tau_{\text{hb}}$를 넘으면 개별 계획(OWN)으로 단방향 전환하는 HYBRID가 실용적이다. 폴백이 없는 CMAS가 0/12로 멈추는 것은 구조상 자명하므로, 설계의 핵심은 오탐 전환율과 복구 지연 비용 사이의 $\tau_{\text{hb}}$ 조정이다. 응답이 빠른 Bolt 4B \tw{poffm4}에서는 120\,s 대기 때문에 HYBRID(367\,s)가 OWN(269\,s)보다 느렸고, 응답 지연이 큰 Ultra 550B(1,326\,s 대 2,297\,s)와 GLM-5.3(1,501\,s 대 2,295\,s)에서 시간·호출 모두 우위를 보였다. 이 교차 양상은 1:1 3D MuJoCo 트윈의 3블럭 순환 치환(\tw{v5\_fair}, 18회)에서도 그대로 확인되어, 지속 단절(\tw{drop\_r2\_persistent})에서 CMAS는 0/3으로 멈춘 반면 OWN(3/3, 704.6\,s)과 1라운드 자동 전환이 작동한 HYBRID(3/3, 637.1\,s)가 모두 100\% 완주하였다. 일시적 링크 지연(\tw{link1m})의 오탐 전환을 막으려면 $\tau_{\text{hb}}$를 평시 응답 지연의 꼬리 분포보다 넉넉히 두어야 하며, 로봇 물리 고장(\tw{hw2m4})은 통신 전환만으로 복구할 수 없으므로 인접 로봇의 동적 구역 인수 계층과 분리해 다루어야 한다.
-\item \textbf{제언 3 (고전 스케줄러와 LLM의 역할 경계 및 배달당 비용 기준):} 방 구조와 목표가 고정된 정적 격자에서는 중앙 BFS(0.45--13.53\,ms, 문 충돌 0건)뿐 아니라 중앙 단절 시에도 동작하는 분산·국소 폴백 BFS(12/12, 9.0걸음, 0.75--0.82\,ms, 0토큰, 부록~A 표~\ref{tab:rule_bfs})가 시간과 비용 모두에서 월등하다. 따라서 LLM은 상시 경로 최적화기가 아니라 비정형 자연어 목표 변경이나 예외 상황 조율이 필요한 구간에 선택 투입할 때 고유 효용이 생기며(본 연구의 실시간 3D 물리 \tw{order\_change} 근거는 $n{=}2$, 2/2 완주), 구조 비교도 단순 호출 횟수를 넘어 식~\eqref{eq:tok_cost}의 성공 배달 상자당 총 토큰(12대 Super 16k 기준 CMAS \tw{think8k} 23,424 대 GROUP 104,847 대 OWN 151,211토큰/상자) 기준으로 평가해야 한다.
+\item \textbf{제언 1 (상위 분위수 기준 출력 예산 설계와 $B_{\text{think}}$ 우선 제어):} 평균 출력 길이만으로는 긴 추론 꼬리 구간에서 발생하는 \tw{finish=length} 절단을 막지 못하므로, 잠재 수요 분포의 상위 분위수 제약 $Q_{1-\epsilon}(k)\le L_{\max}$를 기준으로 삼아야 한다. 추론 토큰 상한($B_{\text{think}}$)을 지원하는 모델은 \tw{think8k}처럼 사고 길이만 묶어 중앙 계획(CMAS)의 전역 조율 이점을 보존하는 편이 가장 효율적이며, $B_{\text{think}}$ 제어가 불가능한 API 모델에서는 블록 크기 $k$ 축소(GROUP)나 계획 지평 $H$ 단축으로 구조적 분할을 적용해야 한다.
+\item \textbf{제언 2 (평시 효율과 단절 복원력의 절충: HYBRID 하트비트와 기능 감시 분리):} 개별 추론 경로가 유지된 채 중앙 조율 서버만 끊길 위험이 있는 현장에서는 평시 CMAS 효율을 유지하되 식~\eqref{eq:hybrid_rule}의 무응답 대기 시간이 $\tau_{\text{hb}}$를 넘으면 OWN으로 단방향 전환하는 HYBRID가 실용적이다. 다만 실전 배치에서는 비스트리밍 추론 지연과 제어평면 경량 킵얼라이브(1--3\,s)를 분리해야 Bolt 4B의 120\,s 대기 손실을 줄일 수 있으며, 3D 3상자 평시(\tw{Nano 30B-A3B} 비추론)에서 CMAS 무효 행동 누적을 HYBRID가 감지하지 못한 사례처럼 통신 생존(liveness) 외에 연속 정체($n_{\text{stall}}\ge 2$)를 감지하는 기능 폴백 트리거가 필요하다. 로봇 물리 고장(\tw{hw2m4})은 통신 전환만으로 복구할 수 없으므로 인접 로봇의 동적 구역 인수 계층과 분리해 다루어야 한다.
+\item \textbf{제언 3 (고전 스케줄러와 LLM의 역할 경계 및 비용 기준):} 방 구조와 목표가 고정된 정적 격자에서는 중앙 BFS(0.45--6.71\,ms, 문 충돌 0건)뿐 아니라 중앙 단절 시에도 동작하는 분산·국소 폴백 BFS(12/12, 9.0걸음, 0.75--0.77\,ms, 0토큰, 부록~A 표~\ref{tab:rule_bfs})가 시간·처리량·비용 모두에서 월등하다. 따라서 LLM은 상시 경로 최적화기가 아니라 비정형 자연어 목표 변경이나 예외 협상 구간(또는 목표 변경 시 1회 자연어$\to$JSON 의도 파서 + 상시 분산/폴백 BFS의 2계층 구조)에 선택 투입해야 하며(3D 물리 \tw{order\_change} 근거는 $n{=}2$ 예비 개념 증명), 구조 비교도 식~\eqref{eq:tok_cost}의 성공 배송 상자당 토큰 및 입·출력 단가비 기준으로 평가해야 한다.
 \end{itemize}
 
 \begin{table}[!htbp]
 \centering
-\caption{실험 결과에 근거한 환경 조건별 통신 구조 선택 제언(실물 적용은 2D·3D 시뮬레이션 기반 제안; $T_{\text{resp}}$는 중앙 서버 응답 지연).}
+\caption{실험 결과에 근거한 환경 조건별 통신 구조 선택 제언(실물 적용은 2D·3D 시뮬레이션 기반 제안; $p_{\text{out}}$은 중앙 단절 확률).}
 \label{tab:decision}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{L{0.27\textwidth}C{0.18\textwidth}Y}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth}C{0.19\textwidth}Y}
 \toprule
 \rowcolor{tblgray}\textbf{관측 조건 및 제약} & \textbf{제언 방식} & \textbf{실증 근거 및 적용 범위} \\
 \midrule
-출력 여유 충분\newline ($Q_{1-\epsilon}(N)\le L_{\max}$ 또는 $B_{\text{think}}$ 제어) & CMAS ($k{=}N$) & 12대 Super 24k 12/12, 16k+\tw{think8k} 3--18대 각 12/12. 평시 Ultra 소요 시간 약 69.6\% 감소(빠른 Bolt 4B는 평시 차이 작음). 3D 1:1 트윈 단일 상자 동등 100\% 완주 시 평시 호출 74.1\%·토큰 76.2\% 절감, \tw{order\_change} 토큰 68.7\% 절감(단, 3블럭 동시 평시는 OWN 3/3 우위). \\
+0단계: 정형 규칙·고정 목표\newline (비정형 자연어 예외 없음) & 분산·국소 폴백 BFS\newline (또는 1회 NL파서+BFS) & 2D 전 규모 12/12(0.44--7.09\,ms, 0토큰), 중앙 단절 \tw{poffm4}도 국소 폴백·분산 BFS 각 12/12(0.75--0.77\,ms). 정적 격자 최우선 대안. \\
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
+출력 여유 충분·공동계획 안정\newline ($Q_{1-\epsilon}(N)\le L_{\max}$ 또는 $B_{\text{think}}$ 제어) & CMAS ($k{=}N$) & 12대 Super 24k 12/12, 16k+\tw{think8k} 3--18대 각 12/12. 평시 Ultra 시간 69.6\% 감소. 3D 1:1 트윈 단일 상자 평시 호출 74.1\%·토큰 76.2\% 절감, \tw{order\_change} 토큰 68.7\% 절감. \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 중대형 팀·임계 출력\newline ($Q_{1-\epsilon}(N) > L_{\max}$) & GROUP ($k{=}3$) & 12대 16k: CMAS 3/12 대 GROUP 12/12(OWN 대비 호출 47.3\% 절감). 단일 절단(0.480)이 있으나 재호출·분할로 에피소드 완주. \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-극한 출력 제약·고밀도\newline (시험한 $k{>}1$ 붕괴) & OWN ($k{=}1$) & 12대 NIM 12k: GROUP 1/12 대 OWN 12/12($k{=}2$ 미측정). 고밀도 Bolt \tw{h12}: CMAS 0/12, GROUP 8/12, OWN 11/12. 호출 비용 증가 수반. \\
+극한 출력 제약·고밀도·다중 경합\newline ($k{>}1$ 절단 또는 공동계획 붕괴) & OWN ($k{=}1$) & 12대 NIM 12k: GROUP 1/12 대 OWN 12/12. 고밀도 Bolt \tw{h12}: OWN 11/12. 3D 비추론 30B 3상자 평시: OWN 3/3 대 CMAS·HYBRID 각 1/3. \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-비동기·중앙 단절 위험\newline ($\mathbb{P}(T_{\text{resp}}>\tau_{\text{hb}})>0$) & HYBRID 또는 OWN & 2D 3대 \tw{poffm4}: CMAS 0/12 대 HYBRID 3모델 모두 12/12 완주(복구 12/12·12/12·11/11). 3D 3블럭 \tw{v5\_fair} 지속 단절: CMAS 0/3 대 OWN·HYBRID 각 3/3(100\%, R1 자동 전환 3/3, 637.1\,s). \\
+비동기·중앙 단절 위험\newline ($p_{\text{out}}\tau_{\text{hb}}$ 대 평시 이득 절충) & HYBRID (고지연) 또는\newline OWN (저지연·고빈도) & 2D \tw{poffm4}: CMAS 0/12 대 HYBRID 3모델 12/12(Ultra·GLM 시간 단축, 저지연 Bolt는 OWN 269\,s $<$ HYBRID 367\,s). 3D 3상자 지속 단절: CMAS 0/3 대 OWN·HYBRID 각 3/3(1라운드 자동 전환 3/3). \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 담당 로봇 물리 고장 & 동적 구역 재할당\newline (통신 외 계층) & 3대 \tw{hw2m4}: CMAS·OWN·HYBRID 모두 0/12. 통신 구조 전환만으로 해결 불가하며 인접 로봇의 구역 인수 메커니즘 필요. \\
 \bottomrule\end{tabularx}
 \end{table}
 
 \subsection{다중 로봇 LLM--물리 통합에 관한 고찰 및 연구 한계}
-본 연구에서 2D 계획 계층과 3D·실물 물리 계층을 같은 규약으로 끝까지 연결해 보며 확인한 핵심 시사점은 \textbf{상위 통신 구조의 효율 이득이 하위 물리 제어의 신뢰도 하한에 강하게 종속된다}는 사실이다. 2D에서 CMAS가 평시 소요 시간을 69.6\% 줄이고 3D 1:1 트윈 단일 상자 동등 완주 조건에서도 평시 입력 토큰을 76.2\% 절감했지만, 하위 ACT 파지가 5.0\%(2/40)에 머물렀을 때는 상위 계획 차이가 임무 성패로 이어지지 않았다. 손목 RGB 사전 정렬(\tw{SurveyApproach})로 측면 오차를 36.8\,mm에서 3.1\,mm로 줄여 38/40 파지를 확보하고, 실물 기체별 역변환 보정과 1:1 트윈 역검증·3대 물리 제어 개선으로 3블럭 교차 검증 54/54 벽면 무접촉(0.0\,N)과 10시드 사후 회귀 4/4(0.0\,N)를 확보한 뒤에야 비로소 상위 협업 비교와 실물 2대 ACT 릴레이(Take 18)가 안정적으로 의미를 가졌다.
+본 연구에서 2D 계획 계층과 3D·실물 물리 계층을 같은 규약으로 연결해 보며 확인한 핵심 시사점은 상위 통신 구조의 효율 이득이 하위 물리 제어의 신뢰도 하한에 강하게 종속된다는 사실이다. 2D에서 CMAS가 평시 소요 시간을 69.6\% 줄이고 3D 1:1 트윈 단일 상자 동등 완주 조건에서도 평시 입력 토큰을 76.2\% 절감했지만, 하위 ACT 파지 성공률이 5.0\%(2/40)에 머물렀을 때는 상위 계획 차이가 임무 성패로 이어지지 않았다. 직렬 인계 $M$단계에서는 단일 파지 신뢰도 $p_{\text{grasp}}$가 $p_{\text{grasp}}^M$으로 누적되므로(실제로 10시드 1차 파지 17/20=85\%에서 $0.85^2{\approx}72.3\%$가 1차 완주 7/10=70\%를 설명한다), 손목 RGB 사전 정렬(\tw{SurveyApproach})로 측면 오차를 36.8\,mm에서 3.1\,mm로 줄여 38/40$^\dagger$ 파지를 확보하고 1:1 트윈 역검증·3대 물리 제어 개선(Upgrade A--C)으로 10시드 1차 7/10과 3상자 54/54 시뮬레이션 무접촉(0.0\,N)을 확보한 뒤에야 상위 협업 비교와 실물 무중단 2대 ACT 릴레이(\tw{Take 25}, 282.9\,s)가 안정적으로 의미를 가졌다.
 
-추론 실행 위치와 장애 내성 사이의 구조적 상충 관계도 분명히 드러났다. 현장 이동 로봇의 제한된 온보드 연산을 우회해 호스트 상주 데몬이나 원격 GPU 서버에서 정책·LLM을 추론하면 지연은 크게 줄지만, 중앙 호스트가 다시 단일 실패점이 되어 HYBRID가 확보한 분산 복원력과 충돌한다. 따라서 실제 다중 로봇 배치에서는 원격 고속 추론과 별개로, 통신이 끊겨도 기체 단독으로 현재 인계 단계를 안전하게 마무리할 수 있는 경량 온보드 정책이나 결정론 안전 스킬(\tw{green\_room\_skill}, 가드 P1--P4)을 폴백 계층으로 유지하는 이중화 구조가 필요하다.
+추론 실행 위치와 장애 내성 사이의 구조적 상충 관계도 분명히 드러났다. 현장 이동 로봇의 제한된 온보드 연산을 우회해 호스트 상주 데몬(\tw{act\_daemon})이나 원격 GPU 서버에서 정책·LLM을 추론하면 지연은 크게 줄지만, 중앙 호스트가 다시 단일 실패점이 되어 HYBRID가 확보한 분산 복원력과 충돌한다. 따라서 실제 다중 로봇 배치에서는 장애 도메인을 구분해, 중앙 조율기 크래시는 HYBRID/OWN이 담당하고 Wi-Fi·호스트 노트북 단절 시에는 기체 온보드(RPi 4B)의 경량 결정론 안전 스킬(\tw{green\_room\_skill}, 가드 P1--P4)이나 로컬 BFS로 현재 인계 단계를 안전하게 마무리하는 계층형 이중화가 필요하다.
 
-마지막으로 본 연구 결과의 해석 시 고려해야 할 반례와 적용 한계는 다음과 같다. 첫째, 대규모 확장과 출력 한도 전이($N{=}3\text{--}18$, 12k--32k, \tw{think8k})는 주로 추론형 Super 120B에서 정밀 측정되었고, 타 모델(Bolt 4B·Ultra 550B·GLM-5.3·Ember 1.1)은 핵심 조건 중심의 부분 교차 검증에 그쳤다. 20초 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 단일 호출이 빠른 Bolt 4B 평시에서는 CMAS의 시간 단축 효과가 일정하지 않았으며, Bolt 외 4B 이하 비추론 모델의 JSON 구문 오류와 Gemma-4 오류는 출력 한도를 늘려도 해소되지 않았다. 둘째, 본 연구의 정량 기준은 방 경계가 고정되고 문 용량이 1인 실내 릴레이 과제에서 얻어진 결과이며, 물리 고장 로봇의 담당 구역을 인접 로봇이 동적으로 인수하는 재할당은 검증 범위 밖에 있다. 또한 고정 규칙 격자에서는 분산·국소 폴백 BFS가 단절 시에도 12/12(1\,ms 미만, 0토큰)로 완주하므로, LLM의 고유 이점은 비정형 자연어 목표 변경 구간으로 한정된다(3D 물리 \tw{order\_change} 실증은 $n{=}2$). 셋째, 3D 실시간 LLM 검증은 초기 \tw{f96x8}($n{=}2$)에서 1:1 물리 트윈 3색 10/10과 3블럭 \tw{v5\_fair} 18회 교차 검증까지 확장하였으나, 도메인 무작위화~\cite{tobin2017domain}를 거치지 않은 단일 시뮬 학습 정책의 물리 일반화에는 기체별 보정이 필수였고, 실물에서는 Zero-Shot 3색$\times$3기체 ACT 파지와 18번째 시도(도중 코드 패치 후 1회 재개)의 2대 파랑 ACT 릴레이까지 확인되어 무중단 2--3대 동시 실시간 LLM+ACT 원테이크 및 실물 모터 반복 \tw{order\_change} 대조는 미완료 범위로 구분한다. 또한 3D 38/40$^\dagger$와 미보정 실물 0/11$^\dagger$는 원시 로그 아카이브 이전 선행 요약 기록에 의존한다(세부 한계와 표본 구분은 부록~C·D 참조).\FloatBarrier\label{sec:disc_end}
+마지막으로 본 연구 결과의 해석 시 고려해야 할 반례와 적용 한계는 세 가지로 정리된다. 첫째(모델·통계 범위), 대규모 확장과 출력 한도 전이($N{=}3\text{--}18$, 12k--32k, \tw{think8k})는 주로 추론형 Super 120B에서 정밀 측정되었고 타 모델은 핵심 조건 중심의 부분 교차 검증에 그쳤다. 20\,s 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 단일 호출이 빠른 Bolt 4B 평시에서는 CMAS의 시간 단축 효과가 일정하지 않았으며, 4B 이하 비추론 모델의 JSON 구문 오류와 Gemma-4 오류는 출력 한도를 늘려도 해소되지 않았다.
+
+둘째(과제·기준선 범위), 본 연구의 정량 기준은 방 경계가 고정되고 문 용량이 1인 실내 릴레이와 30\,g 경량 강체 큐브에서 얻어진 결과이며, 가반 하중 증가에 따른 서보 토크·무게중심 이동, 비정형 물체 파지, 물리 고장 로봇의 동적 구역 재할당은 검증 범위 밖에 있다. 또한 고정 규칙 격자에서는 분산·국소 폴백 BFS가 단절 시에도 12/12(1\,ms 미만, 0토큰)로 완주하므로, LLM의 고유 이점은 비정형 자연어 목표 변경 구간으로 한정된다(3D 물리 \tw{order\_change} 실증은 구조당 $n{=}1$, 총 $n{=}2$).
+
+셋째(실물 이식 및 재현성 범위), 도메인 무작위화~\cite{tobin2017domain}를 거치지 않은 단일 시뮬 학습 정책의 물리 일반화에는 기체별 보정이 필수였고, 1:1 트윈의 0.0\,N 무접촉은 비선형 메카넘 슬립·배터리 방전 표류를 배제한 기하·광학 트윈 결과이다. 실물에서는 Zero-Shot 3색$\times$3기체 ACT 파지와 무중단 원테이크 2대 파랑 ACT 릴레이(\tw{Take 25}, 282.9\,s)까지 확인되었으나, 무개입 다회 연속 반복($n{\ge}5$)과 실물 기체에서 실시간 LLM 계획과 ACT 파지를 동시에 구동하는 종단간 실행은 미완료 범위로 구분한다. 또한 3D 파지 결과(38/40$^\dagger$)와 미보정 실물 결과(0/11$^\dagger$)는 원시 로그 아카이브 이전의 선행 요약 기록에 의존한다(세부 한계와 표본 구분은 부록~C·D 참조).\FloatBarrier\label{sec:disc_end}
 
 % =====================================================================
 %  참고문헌 (본문 직후 배치)
@@ -739,7 +745,7 @@ n_{\text{advance}} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\fra
 % ---------------------------------------------------------------------
 \section{통계 민감도 분석, 토큰·역할 분해 및 규칙 기준선 원표}\label{sec:app_a}
 
-사전 지정한 79개 비교 중 전체 Holm 보정~\cite{holm1979} $p{<}0.05$를 통과한 항목은 18개이다. 표~\ref{tab:stats_app}에 핵심 대조 5건의 양측 Fisher 정확검정, 전체 Holm 보정, 동일 지도 대응 정확 McNemar 민감도 검정~\cite{mcnemar1947} 결과를 모았다. $n{=}12$ 대응 표본에서 McNemar 이론적 최소 $p$값은 $2^{-11}\approx 0.000488$(12쌍 불일치)이므로 9--11쌍 비교는 단독으로 $m{=}79$ Holm 임계($0.000633$)를 넘지 못하지만, 모든 핵심 비교에서 방향은 일관되게 나타났다. 표~\ref{tab:scaling}는 그림~\ref{fig:scaling}의 Super 120B 3--18대 완주 횟수 원본이며, 표~\ref{tab:token_role}은 구조별 토큰 비용 분해 및 역할 조율 지표, 표~\ref{tab:rule_bfs}는 동일 2D 지도에서의 중앙·분산·국소 폴백 결정론적 규칙/BFS 기준선 직접 비교 결과이다.
+사전 지정한 79개 비교 중 전체 Holm 보정~\cite{holm1979} $p{<}0.05$를 통과한 항목은 18개이다. 표~\ref{tab:stats_app}에 핵심 대조 5건의 양측 Fisher 정확검정, 전체 Holm 보정, 동일 지도 대응 정확 McNemar 민감도 검정~\cite{mcnemar1947} 결과를 모았다. $n{=}12$ 대응 표본에서 McNemar 이론적 최소 $p$값은 $2^{-11}\approx 0.000488$(12쌍 불일치)이므로 9--11쌍 비교는 단독으로 $m{=}79$ 순위 1 Holm(Bonferroni) 임계($\alpha/79{\approx}0.000633$)를 넘지 못하지만, 핵심 5건 확증군 기준($m{=}5$) 및 방향 일치성은 모두 확인되었다. 표~\ref{tab:scaling}는 그림~\ref{fig:scaling}의 Super 120B 3--18대 완주 횟수 원본이며, 표~\ref{tab:token_role}은 구조별 토큰 비용 분해 및 역할 조율 지표, 표~\ref{tab:rule_bfs}는 동일 2D 지도에서의 중앙·분산·국소 폴백 결정론적 규칙/BFS 기준선 직접 비교 결과이다.
 
 \begin{table}[!htbp]
 \centering
@@ -783,12 +789,12 @@ CMAS (추론 8k 상한, \tw{think8k}) & 12/12 & 12/12 & 12/12 & 12/12 & 12/12 & 
 
 \begin{table}[!htbp]
 \centering
-\caption{2D 핵심 조건별 토큰 비용 분해(입력·추론·행동 JSON·차단 낭비율·상자당 토큰) 및 역할 조율 지표(에피소드당 평균·중앙값).}
+\caption{2D 핵심 조건별 토큰 비용 분해(입력·추론·행동 JSON·절단 낭비율·상자당 토큰) 및 역할 조율 지표(에피소드당 평균·중앙값).}
 \label{tab:token_role}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{L{0.215\textwidth}C{0.070\textwidth}R{0.090\textwidth}R{0.115\textwidth}R{0.095\textwidth}C{0.080\textwidth}R{0.090\textwidth}Y}
 \toprule
-\rowcolor{tblgray}\textbf{조건 (규모·모델)} & \textbf{완주} & \textbf{입력 평균} & \textbf{추론 (비중)} & \textbf{JSON (비중)} & \textbf{차단낭비} & \textbf{토큰/상자} & \textbf{걸음·스킵·문충돌} \\
+\rowcolor{tblgray}\textbf{조건 (규모·모델)} & \textbf{완주} & \textbf{입력 평균} & \textbf{추론 (비중)} & \textbf{JSON (비중)} & \textbf{절단낭비} & \textbf{토큰/상자} & \textbf{걸음·스킵·문충돌} \\
 \midrule
 CMAS 16k (12대 Super) & 3/12 & 47,289 & 203,759 (99.6\%) & 764 (0.4\%) & 76.1\% & 60,435 & 17.0 · 9.0 · 0.00 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
@@ -812,34 +818,36 @@ OWN 단절 (3대 Ultra) & 12/12 & 19,751 & 83,866 (99.4\%) & 477 (0.6\%) & 0.0\%
 
 \begin{table}[!htbp]
 \centering
-\caption{동일 2D \tw{rooms-doors} 지도(\tw{cap=1}, 각 $n{=}12$)에서의 중앙·분산·국소 폴백 결정론적 규칙/BFS 기준선 대 LLM 직접 비교.}
+\caption{동일 2D \tw{rooms-doors} 지도(\tw{cap=1}, 각 $n{=}12$)에서의 중앙·분산·국소 폴백 결정론적 규칙/BFS 기준선 대 LLM 직접 비교(BFS 시간은 중앙값, CV는 로봇 작업량 변동계수, DR은 상자 배송률).}
 \label{tab:rule_bfs}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{L{0.22\textwidth}C{0.11\textwidth}C{0.105\textwidth}C{0.115\textwidth}C{0.100\textwidth}C{0.105\textwidth}Y}
 \toprule
 \rowcolor{tblgray}\textbf{지도 조건 · BFS 모드} & \textbf{BFS 완주} & \textbf{걸음 (중앙)} & \textbf{BFS 시간} & \textbf{문 충돌/판} & \textbf{참여율 (CV)} & \textbf{동일 지도 LLM 대조 요약} \\
 \midrule
-$1{\times}3$ (3대, 중앙/분산) & 12/12·12/12 & 5.5 · 5.5 & 0.45 · 0.47\,ms & 0 · 0.25 & 94.4\% (0.40) & Super CMAS 6.5걸음(2호출, 5,279토큰/상자) \\
+$1{\times}3$ (3대, 중앙/분산) & 12/12·12/12 & 5.5 · 5.5 & 0.45 · 0.44\,ms & 0 · 0.25 & 94.4\% (0.40) & Super CMAS 6.5걸음(2호출, 5,279토큰/상자) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$2{\times}3$ (6대, 중앙/분산) & 12/12·12/12 & 8.0 · 8.5 & 1.32 · 1.40\,ms & 0 · 0.67 & 94.4\% (0.52) & Super CMAS 8.5걸음(6.5호출) \\
+$2{\times}3$ (6대, 중앙/분산) & 12/12·12/12 & 8.0 · 8.5 & 1.32 · 1.32\,ms & 0 · 0.67 & 94.4\% (0.53) & Super CMAS 8.5걸음(6.5호출) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$3{\times}3$ (9대, 중앙/분산) & 12/12·12/12 & 9.5 · 9.5 & 2.34 · 2.51\,ms & 0 · 0.83 & 98.1\% (0.47) & Super CMAS 11.0걸음(절단 증가 시작) \\
+$3{\times}3$ (9대, 중앙/분산) & 12/12·12/12 & 9.5 · 9.5 & 2.37 · 2.39\,ms & 0 · 0.83 & 98.1\% (0.48) & Super CMAS 11.0걸음(절단 증가 시작) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$4{\times}3$ (12대, 중앙/분산) & 12/12·12/12 & 13.0 · 13.0 & 4.50 · 4.60\,ms & 0 · 1.25 & 97.9\% (0.54) & CMAS 24k 20.0 · \tw{think8k} 26.5 · GROUP 30.5걸음 \\
+$4{\times}3$ (12대, 중앙/분산) & 12/12·12/12 & 13.0 · 13.0 & 4.59 · 4.59\,ms & 0 · 1.25 & 97.9\% (0.54) & CMAS 24k 20.0 · \tw{think8k} 26.5 · GROUP 30.5걸음 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$5{\times}3$--$6{\times}3$ (15--18대) & 12/12·12/12 & 14.0--15.0 & 5.7--7.1\,ms & 0 · 0.67--2.08 & 96.1--97.7\% & GROUP 29.5 / 40.0걸음(12/12 완주) \\
+$5{\times}3$ (15대, 중앙/분산) & 12/12·12/12 & 15.0 · 15.0 & 5.93 · 5.85\,ms & 0 · 0.67 & 96.1\% (0.57) & GROUP 29.5걸음(12/12 완주) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$1{\times}3$ \tw{poffm4} 중앙(폴백 무) & 0/12 & -- (DR 36.1\%) & -- & 0 & -- & 중앙 단일 실패점으로 무폴백 CMAS(0/12)와 동일 정지 \\
+$6{\times}3$ (18대, 중앙/분산) & 12/12·12/12 & 14.0 · 14.5 & 6.71 · 7.09\,ms & 0 · 2.08 & 97.2\% (0.52) & GROUP 40.0걸음(12/12 완주) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$1{\times}3$ \tw{poffm4} 분산 BFS & \textbf{12/12} & 9.0 & 0.75\,ms & 0.42 & 100.0\% (0.33) & 중앙 서버 무의존 0토큰 완주(정적 규칙 격자 우위) \\
+$1{\times}3$ \tw{poffm4} 중앙(폴백 무) & 0/12 & -- (DR 36.1\%) & 0.21\,ms & 0 & 97.2\% (0.35) & 중앙 단일 실패점으로 무폴백 CMAS(0/12)와 동일 정지 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-$1{\times}3$ \tw{poffm4} 국소 폴백 BFS & \textbf{12/12} & 9.0 & 0.78\,ms & 0.25 & 100.0\% (0.33) & 4이동 후 중앙$\to$국소 12/12 전환(HYBRID 공정 대조군) \\
+$1{\times}3$ \tw{poffm4} 분산 BFS & \textbf{12/12} & 9.0 & 0.77\,ms & 0.42 & 100.0\% (0.33) & 중앙 서버 무의존 0토큰 완주(정적 규칙 격자 우위) \\
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
+$1{\times}3$ \tw{poffm4} 국소 폴백 BFS & \textbf{12/12} & 9.0 & 0.75\,ms & 0.25 & 100.0\% (0.33) & 4이동 후 중앙$\to$국소 12/12 전환(HYBRID 공정 대조군) \\
 \bottomrule\end{tabularx}
 \end{table}
 
 \paragraph{보조 대조 및 후속 일반화 결과.}
-(1) \textbf{KM 생존 곡선 가정:} 그림~\ref{fig:phase}의 864호출(CMAS 120, GROUP 264, OWN 480)은 출력 한도 도달 응답을 우측 중도절단으로 처리하여 Kaplan--Meier 추정량~\cite{kaplan1958}으로 산출하였으며, 동일 에피소드 내 작성자 간 의존성으로 기술적 요약 지표로 해석한다.
-(2) \textbf{지평·비추론·소형 모델:} $H{=}1$ 대조에서 CMAS·GROUP은 12/12, OWN은 호출 상한 초과로 4/12였다. Gemma-4 31B(10/12$\to$9/12)와 26B-A4B(8/12$\to$6/12)는 16k 절단 0건으로 32k 개선이 없었고, Bolt 4B·Gemma-4 실패 42회는 구문 오류 61.9\%, 예산·컨텍스트 초과 28.6\%였다. Laguna-XS-2.1은 3대 CMAS·OWN 각 12/12(4.5·27.5호출), 12대 탐색($n{=}6$) CMAS 5/6·GROUP 6/6·OWN 6/6을 보였고, 초소형 추론 LFM-3 1.7B(16k)는 24건 모두 출력 절단으로 실패하였다.
+(1) \textbf{KM 생존 곡선 가정:} 그림~\ref{fig:phase}의 864호출(CMAS 120, GROUP 264, OWN 480; 조건당 독립 지도 $n{=}12$)은 출력 한도 도달 응답을 우측 중도절단으로 처리하여 Kaplan--Meier 추정량~\cite{kaplan1958}으로 산출하였으며, 동일 에피소드 내 작성자 간 군집 의존성과 순차 프롬프트 누적(비동일 분포) 때문에 기술적 요약 지표로만 해석한다.
+(2) \textbf{지평·비추론·소형 모델:} $H{=}1$ 대조에서 CMAS·GROUP은 12/12, OWN은 호출 상한 초과로 4/12였다. Gemma-4 31B(16k 10/12$\to$32k 9/12)와 26B-A4B(16k 8/12$\to$32k 6/12)는 16k 절단 0건으로 32k 개선이 없었고, Bolt 4B·Gemma-4 실패 42회는 구문 오류 61.9\%, 예산·컨텍스트 초과 28.6\%였다. Laguna-XS-2.1은 3대 CMAS·OWN 각 12/12(4.5·27.5호출), 12대 탐색($n{=}6$) CMAS 5/6·GROUP 6/6·OWN 6/6을 보였고, 초소형 추론 LFM-3 1.7B(16k)는 24건 모두 출력 절단으로 실패하였다.
 (3) \textbf{동기 대조군 및 \tw{-dp}:} 12대 16k에서 HMAS-2(Super 1/11)와 DMAS(Bolt 0/6)는 크게 떨어졌지만 INTENT는 Super 12/12·Bolt 10/12를 유지하였다. 고밀도 \tw{h12}의 \tw{-dp}에서는 \tw{OWN-dp} 11/12, \tw{GROUP-dp} 5/12(GROUP 8/12 대비 Fisher 원 $p{=}0.414$)였다.
 (4) \textbf{하트비트 임계값 및 후속 일반화(79건 미합산):} Bolt 4B 평시(\tw{roi3}, $n{=}6$)에서 $\tau_{\text{hb}}$를 30\,s$\to$120\,s로 늘리자 비의도 전환이 5/6$\to$0/6으로 줄었다(묶음 내 Holm $p{=}0.045$, 전체 Holm $p{=}0.712$). 후속 일반화로 Meta Muse Ember 1.1(12대 16k: CMAS 3/12, GROUP 11/12, OWN 3/3*), Super 120B 15대(16k 2/12$\to$20k 11/12), Ultra 550B 12대 12k GROUP(4/9*)을 확인하였다.
 
@@ -860,13 +868,13 @@ $1{\times}3$ \tw{poffm4} 국소 폴백 BFS & \textbf{12/12} & 9.0 & 0.78\,ms & 0
 \midrule
 RQ1, RQ3 & BoxNet1 기반 / \tw{rooms-doors}·\tw{matched\_protocol} 자체 구현 & 16k Super CMAS 12대 3/12로 감소; 추론 8k 제한 시 3--18대 전 구간 12/12 회복 & [정량 실증] 그림~\ref{fig:scaling}, Holm $p{=}0.022$ \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-RQ2 & 자체 구현 \tw{GROUP($k$)}·\tw{output\_demand}·BFS 기준선 & 12대 한도 축소 시 24k CMAS$\to$16k GROUP($k{=}3$, 호출 47.3\%$\downarrow$) $\to$12k OWN; BFS 0.5--13.5\,ms 대조 & [정량 실증] 그림~\ref{fig:phase}, \ref{fig:ksweep}, 표~\ref{tab:rule_bfs} \\
+RQ2 & 자체 구현 \tw{GROUP($k$)}·\tw{output\_demand}·BFS 기준선 & 12대 한도 축소 시 24k CMAS$\to$16k GROUP($k{=}3$, 호출 47.3\%$\downarrow$) $\to$12k OWN; BFS 0.44--7.09\,ms 대조 & [정량 실증] 그림~\ref{fig:phase}, \ref{fig:ksweep}, 표~\ref{tab:rule_bfs} \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 RQ4 & 자체 구현 비동기 실행기·장애 주입기·\tw{HYBRID} & 3대 평시 Ultra CMAS 시간 약 69.6\% 감소; 단절 시 CMAS 0/12 대 HYBRID 3모델 12/12 완주(복구 12/12·12/12·11/11) & [정량 실증] 그림~\ref{fig:roi3}, 표~\ref{tab:roi3v2}, Holm $p{=}5.8{\times}10^{-5}$ \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-RQ5 (3D) & MuJoCo·LeRobot ACT / 시드 정합·\tw{SurveyApproach}·1:1 트윈·Upgrades A/B/C & ACT 파지 2/40$\to$38/40$^\dagger$; 3색 10/10(\tw{order\_change} 2/2), 10시드 1차 7/10(사후 회귀 4/4, 0.0\,N), \tw{v5\_fair} 18회 교차 검증(54/54 0.0\,N, 단절 OWN·HYBRID 3/3 대 CMAS 0/3) & [정량 실증(파지·1:1 트윈 38회)] 그림~\ref{fig:act_arch}, \ref{fig:pilot3d}, \ref{fig:r2s2r_loop}, \ref{fig:r2s2r_v5}, 표~\ref{tab:pilot3d}, \ref{tab:r2s2r_slot} \\
+RQ5 (3D) & MuJoCo·LeRobot ACT / 시드 정합·\tw{SurveyApproach}·1:1 트윈·Upgrades A/B/C & ACT 파지 2/40$\to$38/40$^\dagger$; 3색 10/10(\tw{order\_change} 2/2), 10시드 1차 7/10(사후 부분 회귀 4/4, 0.0\,N), 3상자 18회 검증(54/54 0.0\,N, 단절 OWN·HYBRID 3/3 대 CMAS 0/3) & [정량 실증(파지·1:1 트윈 38회)] 그림~\ref{fig:act_arch}, \ref{fig:pilot3d}, \ref{fig:r2s2r_loop}, \ref{fig:r2s2r_v5}, 표~\ref{tab:pilot3d}, \ref{tab:r2s2r_slot} \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real·NIM 키트 & \tw{ras1} 시야 밖 들기, 규칙 2대 릴레이, Zero-Shot 3색$\times$3기체 ACT, Take 18 2대 파랑 ACT 릴레이(1회 재개), 단위 테스트 130/130 & [구현·단위·2대 ACT 릴레이 / 무중단 3대 원테이크 미완] 그림~\ref{fig:r2s2r_strip}, 표~\ref{tab:real_summary}, \ref{tab:r2s2r_slot} \\
+RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real·NIM 키트 & \tw{ras1} 시야 밖 들기, 규칙 2대 릴레이, Zero-Shot 3색$\times$3기체 ACT, Take 25 무중단 2대 파랑 ACT 릴레이(282.9\,s), 단위 테스트 130/130 & [구현·단위·무중단 2대 ACT 릴레이 / 실물 LLM+ACT 동시 실행 미완] 그림~\ref{fig:r2s2r_strip}, 표~\ref{tab:real_summary}, \ref{tab:r2s2r_slot} \\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -879,11 +887,11 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \toprule
 \rowcolor{tblgray}\textbf{구분} & \textbf{실험 설정 및 정의} \\
 \midrule
-규모·밀도·지평 & $1{\times}3$(3대)--$6{\times}3$(18대), 라운드 상한 30--120($1{\times}3$: 30--40, $4{\times}3$: 60--80, $5{\times}3$--$6{\times}3$: 90--120), 밀도 \tw{scaled:1}--\tw{scaled:3}·\tw{far2}·\tw{h12}(24상자). 3대는 GROUP($k{=}3$)=CMAS이므로 6대 이상 분리 비교. 지평 $H{=}5$(대조 $H{=}1$). \\
+규모·밀도·지평 & $1{\times}3$(3대)--$6{\times}3$(18대), 라운드 상한 30--120($1{\times}3$: 30--40, $4{\times}3$: 60--80, $5{\times}3$--$6{\times}3$: 90--120), 밀도 \tw{scaled:$m$}(로봇당 $m$상자, $m{=}1\text{--}3$)·\tw{far2}(원거리 2상자)·\tw{h12}(12대 24상자). 3대는 GROUP($k{=}3$)=CMAS이므로 6대 이상 분리 비교. 지평 $H{=}5$(대조 $H{=}1$). \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-모델 및 생성 설정 & \textbf{NIM 7종:} Ultra 550B [\tw{nim/nvidia/nemotron-3-ultra-550b-a55b}], Super 120B-A12B [\tw{nim/nvidia/nemotron-3.5-super-vl-120b-a12b}, 무료 경로 \tw{or/nvidia/nemotron-3.5-super-vl:free}], Nano 30B-A3B [\tw{nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning}], Lightning 30B-A3B [\tw{nim/nvidia/nemotron-3.5-lightning-30b-a3b}], Bolt 4B [\tw{nim/nvidia/nemotron-3.5-bolt-e4b}], GLM-5.3-Flash [\tw{nim/z-ai/glm-5.3-flash}], Laguna-XS-2.1 [\tw{nim/poolside/laguna-xs-2.1}]\newline \textbf{AI Studio 2종:} Gemma-4 31B [\tw{gai/gemma-4-31b-it}], 26B-A4B [\tw{gai/gemma-4-26b-a4b-it}]\newline \textbf{OpenRouter 4종:} Gemma-3 4B [\tw{google/gemma-3-4b-it}], Ministral 3B [\tw{mistralai/ministral-3b-2512}], Llama-3.2 3B [\tw{meta-llama/llama-3.2-3b-instruct}], LFM-3 1.7B [\tw{or/liquid/lfm-3-1.7b:free}]\newline \textbf{후속 1종·생성 설정:} Meta Muse Ember 1.1; 온도 0--0.6, 출력 8k--32k(기본 16k), NIM·OpenRouter 무료 경로 분리 집계. \\
+모델 및 생성 설정 & \textbf{NIM 7종:} Ultra 550B [\tw{nim/nvidia/nemotron-3-ultra-550b-a55b}], Super 120B-A12B [\tw{nim/nvidia/nemotron-3.5-super-vl-120b-a12b}, 무료 경로 \tw{or/nvidia/nemotron-3.5-super-vl:free}], Nano 30B-A3B [\tw{nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning}], Lightning 30B-A3B [\tw{nim/nvidia/nemotron-3.5-lightning-30b-a3b}], Bolt 4B [\tw{nim/nvidia/nemotron-3.5-bolt-e4b}], GLM-5.3-Flash [\tw{nim/z-ai/glm-5.3-flash}], Laguna-XS-2.1 [\tw{nim/poolside/laguna-xs-2.1}]\newline \textbf{AI Studio 2종:} Gemma-4 31B [\tw{gai/gemma-4-31b-it}], 26B-A4B [\tw{gai/gemma-4-26b-a4b-it}]\newline \textbf{OpenRouter 4종:} Gemma-3 4B [\tw{google/gemma-3-4b-it}], Ministral 3B [\tw{mistralai/ministral-3b-2512}], Llama-3.2 3B [\tw{meta-llama/llama-3.2-3b-instruct}], LFM-3 1.7B [\tw{or/liquid/lfm-3-1.7b:free}]\newline \textbf{후속 1종·생성 설정:} Meta Muse Ember 1.1(비공개 경로 후속 확인); 온도 0--0.6, 출력 8k--32k(기본 16k), NIM·OpenRouter 무료 경로 분리 집계. \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-비동기·충돌·장애 & \tw{async\_launch.py}: 요청 시각+실측 API 지연, 이동 3.0\,s/걸음, \tw{wake=event}. 문 충돌은 계획 순서 우선(\tw{h12} 2조건만 \tw{--door-priority hash}); 동시 도착 타이브레이크 sha256. 장애(\tw{roi3v2}): 누적 유효 이동 4회 직후 \tw{poffm4}(중앙 차단), \tw{hw2m4}(로봇 2 고장), 0--10회 \tw{link1m}(20\,s 지연). 4회 이전 종료 판은 미주입 구분. \\
+비동기·충돌·장애 & \tw{async\_launch.py}: 요청 시각+실측 API 지연, 이동 3.0\,s/걸음, \tw{wake=event}. 문 충돌은 계획 순서 우선(\tw{h12} 2조건만 \tw{--door-priority hash}); 동시 도착 타이브레이크 sha256. 장애(\tw{roi3v2}): 누적 유효 이동 4회 직후 \tw{poffm4}(중앙 단절), \tw{hw2m4}(로봇 2 고장), 0--10회 \tw{link1m}(20\,s 지연). 4회 이전 종료 판은 미주입 구분. \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 실패 분류 우선순위 & (1) 출력 한도 초과(\tw{finish=length}) $\to$ (2) 입력 컨텍스트·호출 상한 초과 $\to$ (3) JSON 구문·실행 불가 오류로 수정 2회 소진 $\to$ (4) 3라운드 연속 무진전 정체 $\to$ (5) 라운드 상한 도달. \\
 \bottomrule\end{tabularx}
@@ -893,11 +901,11 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \FloatBarrier
 \section{3D 파일럿, ACT 사양 및 실물 MasterPi 전수 시험 원표}\label{sec:app_c}
 
-3D 고정 계획 검증에서 2-방 인계는 21/24$^\dagger$(원래 역할 11/12, 교체 역할 10/12), 3-방 고정 계획(상자 10개)은 3시드 중 2시드 완주$^\dagger$(1건 7/10 후 1,500\,s 도달)를 확인하였다. ACT 학습은 교사 시연 298개(82,958윈도, 평가 40개와 시연 단위 분리)에서 학습률 $10^{-5}$, 감쇠 $10^{-4}$, 드롭아웃 0.1, \tw{kl\_weight}=10.0, L1+KL 손실, \tw{n\_action\_steps}=8 조건으로 수행하였다. 실물 NIM 키트의 0.255\,s는 \tw{--check-nim} 비추론 단문 연결 점검(\tw{enable\_thinking=False}, \tw{max\_tokens=32}) 지연이며, 표~\ref{tab:pilot3d}의 추론 활성 3D 계획 지연(10.8--23.2\,s)과 구분된다. 표~\ref{tab:real_summary}의 배치 완료(\tw{finished=true}) 시점 수평 중심은 \tw{ugrp1} \tw{cx}=288.0/640, \tw{ras2} \tw{cx}=361.8/640(배터리 7,563--7,845\,mV)였다.
+3D 고정 계획 검증에서 2방 인계는 21/24$^\dagger$(원래 역할 11/12, 교체 역할 10/12), 3방 고정 계획(상자 10개)은 3시드 중 2시드 완주$^\dagger$(1건 7/10 후 1,500\,s 도달)를 확인하였다. ACT 학습은 교사 시연 298개(82,958윈도, 평가 40개와 시연 단위 분리)에서 학습률 $10^{-5}$, 감쇠 $10^{-4}$, 드롭아웃 0.1, \tw{kl\_weight}=10.0, L1+KL 손실, \tw{n\_action\_steps}=8 조건으로 수행하였다. 실물 NIM 키트의 0.255\,s는 \tw{--check-nim} 비추론 단문 연결 점검(\tw{enable\_thinking=False}, \tw{max\_tokens=32}) 지연이며, 표~\ref{tab:pilot3d}의 추론 활성 3D 계획 지연(10.8--23.2\,s)과 구분된다. 표~\ref{tab:real_summary}의 배치 완료(\tw{finished=true}) 시점 수평 중심은 \tw{ugrp1} \tw{cx}=288.0/640, \tw{ras2} \tw{cx}=361.8/640(배터리 7,563--7,845\,mV)였다.
 
 \begin{table}[!htbp]
 \centering
-\caption{3D MuJoCo 3-방 실시간 LLM 협업 예비 실험(\tw{f96x8}, Super 120B, \tw{seed=3}, 상자 3개, 구조당 $n{=}2$). 지연은 호출당 평균 API 지연이며 시뮬레이션 시계는 동기 추론 중 정지한다.}
+\caption{3D MuJoCo 광역 3방 실시간 LLM 협업 예비 실험(Super 120B, \tw{seed=3}, 상자 3개, 구조당 $n{=}2$). 지연은 호출당 평균 API 지연이며 시뮬레이션 시계는 동기 추론 중 정지한다.}
 \label{tab:pilot3d}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{L{0.18\textwidth}C{0.09\textwidth}C{0.12\textwidth}C{0.07\textwidth}C{0.13\textwidth}C{0.10\textwidth}C{0.12\textwidth}Y}
@@ -947,11 +955,11 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 팔 도달·그리퍼 정렬 & 팔꿈치 도달 오차, 그리퍼 측면 허용 $\pm 4$\,mm & 기체별 서보 PWM 오프셋 보정(\tw{ras1} \tw{offset\_pwm=-100}, \tw{ras2} \tw{s3/s4/s5}) + 손목 RGB 근접 정렬(0.71--1.58\,px) & 해결 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-조명 반사광·시야 이탈 & 바닥 반사광 오검출, 어안 왜곡, 60\,cm 녹색 벽 후진 & 320$\times$240 어안 리맵, HSV 반사광 필터, 2단계 WB 전환, \tw{paint\_walls=False} 3색 전경 주입 & 해결 \\
+조명 반사광·시야 이탈 & 바닥 반사광 오검출, 어안 왜곡, 60\,cm 녹색 벽 후진 & 320$\times$240 어안 리맵, HSV 반사광 필터, 2단계 WB 전환, \tw{paint\_walls=False} 3색 전경 주입 & 부분 해결\newline (단일 조명) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-ACT 추론·로딩 지연 & 초기 직렬 온보드 추론 지연 및 프로세스 재기동 오버헤드 & 결정론 4모드 스킬(\tw{green\_room\_skill}) 폴백 + \tw{act\_daemon.py} 유닉스 소켓 상주 서버(모델 로딩 $\sim 0.01$\,s, 수치 오차 $<10^{-5}$) & 부분 해결 \\
+ACT 추론·로딩 지연 & 초기 직렬 온보드 추론 지연 및 프로세스 재기동 오버헤드 & 결정론 4모드 스킬(\tw{green\_room\_skill}) 폴백 + \tw{act\_daemon.py} 상주 서버(로딩 0.0005--0.002\,s, CPU 2스레드 청크 추론 0.653--1.063\,s, 10\,Hz 틱) & 부분 해결 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-3대 동시 LLM 연동 & NIM 점검 0.255\,s·드라이런 12/12, 실물 18회 감사(\tw{t1}--\tw{t18}) 문틀 긁힘·끝트머리 파지 & Upgrades A/B/C + 단위 테스트 130/130; 1:1 트윈 3색 10/10·\tw{v5\_fair} 18회(54/54 0.0\,N)·10시드 1차 7/10(사후 회귀 4/4); 실물 Take 18 2대 ACT 릴레이(실물 실시간 LLM+ACT 동시 실행 미완, 표~\ref{tab:r2s2r_slot}) & 부분 해결 \\
+3대 동시 LLM 연동 & NIM 점검 0.255\,s·드라이런 12/12, 실물 18회 감사 문틀 긁힘·불안정 파지 & Upgrades A/B/C + 단위 테스트 130/130; 1:1 트윈 3색 10/10·3상자 18회(54/54 0.0\,N)·10시드 1차 7/10; 실물 Take 25 무중단 2대 ACT 릴레이(실물 실시간 LLM+ACT 동시 실행 미완, 표~\ref{tab:r2s2r_slot}) & 부분 해결 \\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -985,13 +993,13 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \toprule
 \rowcolor{tblgray}\textbf{통합 검증 항목} & \textbf{비교 구조} & \textbf{완주 · 핵심 지표} & \textbf{정량 측정치 및 주요 관측} \\
 \midrule
-3D 1:1 트윈 3색 단일 상자\newline (초록·파랑·빨강, ACT+NIM) & CMAS 대 OWN & 전체 10/10 (100\%)\newline 평시 2.33 대 9.0호출 & \textbf{평시(\tw{none}, $n{=}3$):} CMAS 232.8\,s·7/3호출·904.7토큰 vs OWN 223.6\,s·9.0호출·3,794.0토큰 (호출 74.1\%·토큰 76.2\% 절감)\newline \textbf{일시 단절(\tw{drop\_r2}):} 각 1/1 (214.6·234.5\,s)\newline \textbf{실시간 \tw{order\_change} (2/2):} CMAS 145.1\,s·2호출·762토큰 vs OWN 148.4\,s·6호출·2,437토큰 (토큰 68.7\% 절감) \\
+3D 1:1 트윈 3색 단일 상자\newline (초록·파랑·빨강, ACT+NIM) & CMAS 대 OWN & 전체 10/10 (100\%)\newline 평시 2.33 대 9.0호출 & \textbf{평시(\tw{none}, $n{=}3$):} CMAS 232.8\,s·7/3호출·904.7토큰 대 OWN 223.6\,s·9.0호출·3,794.0토큰 (호출 74.1\%·토큰 76.2\% 절감)\newline \textbf{일시 단절(\tw{drop\_r2}):} 각 1/1 (214.6·234.5\,s)\newline \textbf{실시간 \tw{order\_change} (2/2):} CMAS 145.1\,s·2호출·762토큰 대 OWN 148.4\,s·6호출·2,437토큰 (토큰 68.7\% 절감) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-3D 2대 무작위 스트레스\newline (Upgrades A/B/C + Hill-Climb) & 2대 파랑 릴레이\newline (REAL ACT) & 1차 7/10 (70.0\%)\newline 사후 회귀 4/4 (0.0\,N) & \textbf{1차 주 결과(시드 1--10):} 완주 7/10, 1차 파지 17/20, 무접촉 9/10, 문 \tw{0|1} 중앙 오차 중앙값 6.28\,cm\newline \textbf{사후 회귀(시드 5·6·7 + 대조 1):} 패치 후 4/4 완주, 파지 8/8, 무접촉 4/4(0.0\,N), 방 이탈 0건, 중앙값 5.46\,cm (주 결과와 분리) \\
+3D 2대 무작위 스트레스\newline (Upgrades A/B/C + 탐색 복구) & 2대 파랑 릴레이\newline (REAL ACT) & 1차 7/10 (70.0\%)\newline 사후 부분 회귀 4/4 & \textbf{1차 주 결과(시드 1--10):} 완주 7/10, 1차 파지 17/20, 무접촉 9/10, 문 \tw{0|1} 중앙 오차 중앙값 6.28\,cm\newline \textbf{사후 부분 회귀(시드 5·6·7 + 대조 1):} 패치 후 4/4 완주, 파지 8/8, 무접촉 4/4(0.0\,N), 중앙값 5.46\,cm (나머지 6시드 미재실행, 주 결과와 분리) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-3D 3블럭 순환 치환 \tw{v5\_fair}\newline ((G,B,R)$\to$(R,G,B), 18회) & CMAS / OWN /\newline HYBRID & 평시 1/3·3/3·1/3\newline 단절 0/3·3/3·3/3 & \textbf{물리 안전:} 54/54 로봇 실행 벽면 접촉 0.0\,N·방 이탈 0건\newline \textbf{평시(\tw{none}):} CMAS 1/3(\tw{Box\%} 77.8\%, 무효 47건·정체 1건, 4,365토큰), HYBRID 1/3(55.6\%, 5,329토큰), OWN 3/3(100\%, 14,624토큰; 완주율 비동등으로 평시 토큰 미비교)\newline \textbf{지속 단절:} CMAS 0/3(7.2\,s) vs OWN 3/3(704.6\,s, 13,357토큰)·HYBRID 3/3(637.1\,s, 14,096토큰, R1 폴백 3/3) \\
+3D 3상자 순환 치환\newline ((G,B,R)$\to$(R,G,B), 18회) & CMAS / OWN /\newline HYBRID & 평시 1/3·3/3·1/3\newline 단절 0/3·3/3·3/3 & \textbf{물리 안전:} 54/54 로봇 실행 벽면 접촉 0.0\,N·방 이탈 0건(\tw{Nano 30B-A3B}, \tw{thinking=False})\newline \textbf{평시(\tw{none}):} CMAS 1/3(배송률 77.8\%, 무효 47건·정체 1건, 4,365토큰), HYBRID 1/3(55.6\%, 5,329토큰), OWN 3/3(100\%, 14,624토큰; 완주율 비동등으로 평시 토큰 미비교)\newline \textbf{지속 단절:} CMAS 0/3(7.2\,s) 대 OWN 3/3(704.6\,s, 13,357토큰)·HYBRID 3/3(637.1\,s, 14,096토큰, 1라운드 자동 폴백 3/3) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-실물 MasterPi Zero-Shot\newline 3색 ACT 및 Take 18 릴레이 & 3기체 REAL ACT\newline (\tw{step8000}) & 3색$\times$3기체 파지\newline Take 18 2대 완주 & \textbf{Zero-Shot 3색(재학습 0회):} \tw{ras2} 빨강 1.58/0.50\,px(별도 \tw{ID 2}), \tw{ugrp1} 초록 1.50\,px(별도 \tw{ID 0}), \tw{ras1} 파랑 1.41\,px (\tw{max\_raw\_s4} $\le$ 2,313)\newline \textbf{Take 18(18번째 시도):} \tw{ugrp1} 파지$\to$문 \tw{0|1} 중앙(진동 3줄 패치 후 1회 재개)$\to$\tw{ras2} 1차 파지(1.80\,px)$\to$\tw{ID 1} 배치; 실물 실시간 LLM+ACT 동시 실행 미완 \\
+실물 MasterPi Zero-Shot\newline 3색 ACT 및 Take 25 릴레이 & 3기체 REAL ACT\newline (\tw{step8000}) & 3색$\times$3기체 파지\newline Take 25 무중단 완주 & \textbf{Zero-Shot 3색(재학습 0회):} \tw{ras2} 빨강 1.58/0.50\,px(별도 \tw{ID 2}), \tw{ugrp1} 초록 1.50\,px(별도 \tw{ID 0}), \tw{ras1} 파랑 1.41\,px (서보 PWM 상한 \tw{raw s4} $\le 2,400$)\newline \textbf{Take 25 무중단 원테이크(282.9\,s, 중단·개입 0회):} \tw{ugrp1}(170.5\,s, 7,714\,mV, 1차 26,865\,$\text{px}^2$, 변위 0.5\,px, 문틀 비대칭 0.0\,px)$\to$\tw{ras2}(112.4\,s, 7,886\,mV, 1차 14,467\,$\text{px}^2$, 변위 1.5\,px, \tw{ID 1} $dx{=}+4.2$\,px, \tw{max\_raw\_s4}=2,263); 실물 실시간 LLM+ACT 동시 실행 미완 \\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -999,11 +1007,11 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \FloatBarrier
 \section{연구계획 대비 달성도(95\%) 및 재현성 정보}\label{sec:app_d}
 
-본 연구의 10개 세부 과업에 동일 가중치(완료 100\%, 부분 완료 50\%)를 적용해 완성도 95\%를 산정했으며, 세부 근거와 검증 층위(설계·구현/드라이런·정량 실증)는 표~\ref{tab:scope}에 정리하였다. 다만 핵심 통합 과업인 과업 10(부분 완료 50\%)에 높은 가중치(예: 25\%)를 부여하는 중요도 가중 방식에서는 보수적 달성도가 약 87.5\% 수준이 된다. 1:1 물리 트윈 Real2Sim2Real(3색 10/10, 3블럭 \tw{v5\_fair} 18회, 10시드 1차 7/10 및 사후 회귀 4/4)과 실물 Zero-Shot 3색 ACT·Take 18 2대 릴레이 결과는 표~\ref{tab:r2s2r_slot}에 확정 반영하였으며, 실물 실시간 LLM+ACT 동시 구동 원테이크 미완을 반영해 과업 10을 부분 완료(50\%)로 유지하였다. 고전 규칙/BFS 기준선 직접 비교는 부록~A 표~\ref{tab:rule_bfs}에 완료하였으며, 모든 코드, 매니페스트, 통계 스크립트, 보정 프로파일은 공개 저장소(\RepoURL) 및 Real2Sim2Real 독립 저장소(\tw{UGRP-Sim2Real-MultiRobot-Final}, \tw{commit 97648c6})에 고정 버전으로 정리하였다(표~\ref{tab:repro}). 표본 미달(\tw{*})은 유효 실행만 집계했고, $\dagger$는 원시 아카이브 이전 선행 요약 기록에서 인용한 수치이다.
+본 연구의 10개 세부 과업에 동일 가중치(완료 100\%, 부분 완료 50\%)를 적용해 완성도 95\%를 산정했으며, 세부 근거와 검증 층위(설계·구현/드라이런·정량 실증)는 표~\ref{tab:scope}에 정리하였다. 다만 핵심 통합 과업인 과업 10(부분 완료 50\%)에 높은 가중치(예: 25\%)를 부여하는 중요도 가중 방식에서는 보수적 달성도가 약 87.5\% 수준이 된다. 1:1 트윈 Real2Sim2Real(3색 10/10, 3상자 18회, 10시드 1차 7/10 및 사후 부분 회귀 4/4)과 실물 Zero-Shot 3색 ACT·Take 25 무중단 2대 릴레이 결과는 표~\ref{tab:r2s2r_slot}에 확정 반영하였으며, 실물 실시간 LLM+ACT 동시 구동 종단간 실행 미완을 반영해 과업 10을 부분 완료(50\%)로 유지하였다. 고전 규칙/BFS 기준선 직접 비교는 부록~A 표~\ref{tab:rule_bfs}에 완료하였으며, 모든 코드, 매니페스트, 통계 스크립트, 보정 프로파일은 공개 저장소(\RepoURL) 및 Real2Sim2Real 독립 저장소(\tw{https://github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final}, \tw{commit 97648c6})에 고정 버전으로 정리하였다(표~\ref{tab:repro}). 표본 미달(\tw{*})은 유효 실행만 집계했고, $\dagger$는 원시 아카이브 이전 선행 요약 기록에서 인용한 수치이다.
 
 \begin{table}[!htbp]
 \centering
-\caption{세부 연구 과업별 검증 수준 및 완성도(95\%) 산정 근거.}
+\caption{세부 연구 과업별 검증 수준 및 완성도(95\%, 핵심 통합 가중 시 87.5\%) 산정 근거.}
 \label{tab:scope}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4.5pt}
 \begin{tabularx}{\textwidth}{L{0.39\textwidth}C{0.17\textwidth}Y}
@@ -1013,28 +1021,28 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 1. 2D 다중 로봇 협업 시뮬레이션 환경 구축 & 완료 (100\%) & \tw{rooms-doors} 3--18대, 비동기·장애 주입기 \\
 2. LLM 자연어--JSON 통신 및 역할 분담 구현 & 완료 (100\%) & \tw{matched\_protocol}, 핵심 4종 및 대조 3종 \\
 3. 통신 구조별 규모·출력 한도 성능 비교 & 완료 (100\%) & 156개 매니페스트, 79개 Holm 검정, BFS 기준선 대조 \\
-4. 통신 장애 대응 알고리즘(HYBRID) 검증 & 완료 (100\%) & 3모델 12/12 완주(복구 12/12·12/12·11/11), \tw{link1m} 비의도 전환 0 \\
-5. 3D MuJoCo 물리 시뮬레이션 구축 & 완료 (100\%) & 2D 시드 정합 변환, ArUco 36건 오차 $\le 6.6$\,mm, 1:1 초록 3방 트윈 \\
-6. 3D LLM 기반 실시간 협력 이송 검증 & 완료 (100\%) & \tw{f96x8} 5/6 완주 + 1:1 트윈 3색 10/10(\tw{order\_change} 2/2) + 3블럭 \tw{v5\_fair} 18회 교차 검증(54/54 0.0\,N) \\
+4. 통신 장애 대응 알고리즘(HYBRID) 검증 & 완료 (100\%) & 3모델 12/12 완주(복구 12/12·12/12·11/11), \tw{link1m} 비의도 전환 0건 \\
+5. 3D MuJoCo 물리 시뮬레이션 구축 & 완료 (100\%) & 2D 시드 정합 변환, ArUco 36건 오차 $\le 6.6$\,mm, 1:1 녹색 3방 트윈 \\
+6. 3D LLM 기반 실시간 협력 이송 검증 & 완료 (100\%) & 광역 3방 5/6 완주 + 1:1 트윈 3색 10/10(\tw{order\_change} 2/2) + 3상자 18회 검증(54/54 0.0\,N) \\
 7. 실물 MasterPi 제어·보정 시스템 구축 & 완료 (100\%) & 3대 개별 보정, HSV·WB, P1--P4·Upgrades A/B/C 안전 가드, \tw{act\_daemon} \\
 8. ACT 기반 파지 진단 및 실물 파지 구현 & 완료 (100\%) & 3D 38/40$^\dagger$, \tw{ras1} 시야 밖 들기, Zero-Shot 3색$\times$3기체 ACT(\tw{step8000}) \\
-9. 실물 2대 방 간 릴레이 및 3대 개별 표지 배치 & 완료 (100\%) & 규칙 스킬 \tw{ras1}·\tw{ras2} 문 앞 릴레이, Take 18 2대 파랑 ACT 릴레이(1회 재개), 3대 \tw{ID 0/1/2} 배치 \\
-10. 실물 3대 LLM 동시 자율 협력 이송 & \textbf{부분 완료 (50\%)} & 단위 테스트 130/130, Zero-Shot 3색$\times$3기체 ACT, Take 18 2대 ACT 릴레이; 무중단 3대 동시 실시간 LLM+ACT 원테이크 미완 \\
+9. 실물 2대 방 간 릴레이 및 3대 개별 표지 배치 & 완료 (100\%) & 규칙 스킬 2대 문 앞 릴레이, Take 25 무중단 2대 파랑 ACT 릴레이(282.9\,s), 3대 \tw{ID 0/1/2} 배치 \\
+10. 실물 3대 LLM 동시 자율 협력 이송 & \textbf{부분 완료 (50\%)} & 실물 NIM 키트 드라이런 12/12·단위 테스트 130/130 및 1:1 트윈 실시간 LLM+ACT 통합 완료; 실물 기체 LLM+ACT 동시 모터 구동 미완 \\
 \bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
 \centering
 \caption{실험 재현을 위한 소프트웨어·하드웨어 환경 및 공개 저장소 경로.}
-\label{tab:repro}
+\label{tab:repro}\label{sec:app_end}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4.5pt}
 \begin{tabularx}{\textwidth}{L{0.25\textwidth}Y}
 \toprule
 \rowcolor{tblgray}\textbf{항목} & \textbf{세부 사양 및 저장소 경로} \\
 \midrule
-소프트웨어 스택 & Ubuntu Linux, Python 3.10+, MuJoCo 3.16.0, OpenCV 5.0.0, PyTorch / LeRobot ACT, AprilTag 36h11 \\
+소프트웨어 스택 & Ubuntu Linux, Python 3.10+, MuJoCo 3.16.0, OpenCV 5.0.0 / 4.13.0, PyTorch / LeRobot ACT, AprilTag 36h11 \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-하드웨어 구성 & 호스트 노트북(실물 제어·\tw{act\_daemon} 추론), Hiwonder MasterPi 3대(RPi 4B + STM32 \tw{0x7A} + 640$\times$480 손목 카메라) \\
+하드웨어 구성 & 호스트 노트북(실물 제어·\tw{act\_daemon} 추론, 2스레드 CPU 0.653--1.063\,s/청크), Hiwonder MasterPi 3대(RPi 4B + STM32 \tw{0x7A} + 640$\times$480 손목 카메라) \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 2D 규약·실행·장애 & \tw{sim\_2d/matched\_protocol.py}, \tw{sim\_2d/async\_launch.py}, \tw{sim\_2d/fault\_3r\_launch.py} \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
@@ -1042,11 +1050,11 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 실물 제어·NIM 키트 & \tw{real\_masterpi/green\_room\_kit/green\_room\_skill.py}, \tw{run\_real\_comm\_exp.py} \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
-Real2Sim2Real 통합 저장소 & \tw{UGRP-Sim2Real-MultiRobot-Final} (\tw{commit 97648c6}, 단위 테스트 130/130): \tw{skills/act\_3color\_pick.py}, \tw{skills/green\_room\_skill.py}, \tw{experiments/run\_multi3\_comm\_exp.py}, \tw{sim\_twin/} \\
+Real2Sim2Real 통합 저장소 & \tw{https://github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final} (\tw{commit 97648c6}, 단위 테스트 130/130): \tw{skills/act\_3color\_pick.py}, \tw{skills/green\_room\_skill.py}, \tw{experiments/run\_multi3\_comm\_exp.py}, \tw{sim\_twin/} \\
 \arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 통계·매니페스트 근거 & \tw{analysis/data\_v5/stats\_v5\_all.csv}, \tw{analysis/scripts/rule\_bfs\_and\_token\_audit.py}, \tw{analysis/EXPERIMENT\_MATRIX.md} \\
 \bottomrule\end{tabularx}
 \end{table}
-\FloatBarrier\label{sec:app_end}
+\FloatBarrier
 
 \end{document}
