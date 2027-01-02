@@ -33,6 +33,7 @@
 \usepackage{tabularray}
 \usepackage{array}
 \usepackage{tabularx}
+\usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{enumitem}
 \usepackage{float}
@@ -350,28 +351,22 @@ TRACK & 연구 프로젝트 (Track 1) \\
 
 \begin{table}[!htbp]
 \centering
-\caption{선행연구 대비 본 연구의 차별성 비교(계획 구조, 추론·저비용 LLM 예산, 비동기·장애, 검증 계층 기준).}
+\caption{선행연구 대비 본 연구의 검증 범위 비교($\circ$: 다룸, $\triangle$: 제한적·부분, $\times$: 미다룸).}
 \label{tab:prior_work}
-\sffamily\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{|L{0.14\textwidth}|L{0.15\textwidth}|L{0.17\textwidth}|L{0.14\textwidth}|L{0.15\textwidth}|Y|}
-\hline
-\rowcolor{tblgray}\textbf{연구} & \textbf{계획·통신 구조} & \textbf{LLM 유형·예산 제약} & \textbf{비동기·장애} & \textbf{검증 계층·하드웨어} & \textbf{핵심 한계 / 본 연구 차별점} \\
-\hline
-고전 MAPF / MRTA~\cite{sharon2015cbs,stern2019mapf,gerkey2004mrta} & 중앙/분산 규칙 스케줄러 & 해당 없음 & 결정론·국소 폴백 가능 & 시뮬·산업용 AGV & 정적 격자 초저지연(본 연구 2D 기준선 0.4--13.5\,ms·0토큰, 국소 폴백 단절 12/12)이나 비정형 자연어 목표 변경 취약 \\
-\hline
-Chen 외~\cite{chen2024scalable} (ICRA 2024) & CMAS / HMAS-1,2 / DMAS & 비추론 GPT-3.5/4, 3.5k 창 & 동기·무장애 & 2D BoxNet + 3D PyBullet 고정 암 & 동기·무장애 전제 HMAS-2 최고 성공률·확장성, CMAS 최소 호출·토큰(DMAS 최저); 추론형 절단·비동기 중앙 단절 폴백·$k$-그룹 분할·실물 이동 로봇 미검증 \\
-\hline
-RoCo~\cite{mandi2024roco} (ICRA 2024) & 분산 대화형 (Dialectic) & 비추론 LLM, 여유 출력 & 동기·무장애 & 3D MuJoCo + 고가 Franka/UR & 모션플래너·고가 암 소수 협업; 대규모 $k$-분할·단절·현장 구동 오차 미검증 \\
-\hline
-SMART-LLM~\cite{kannan2024smart} (IROS 2024) & 중앙 분해·할당 (Python) & 비추론 LLM, 여유 출력 & 동기·무장애 & AI2-THOR + 스크립트 스킬 & 단일 중앙 분해·추상화 스킬 의존; 출력 한도 전이·중앙 단절 미검증 \\
-\hline
-COHERENT~\cite{liu2025coherent} (ICRA 2025) & 계층형 PEFA (이종 로봇) & 비추론 LLM, 여유 출력 & 동기·무장애 & 3D 이종 시뮬레이션 & 이종 분해 특화; 추론 토큰 예산 제약·실물 Sim2Real 미검증 \\
-\hline
-Elastic Reasoning~\cite{xu2026elastic} (ICLR 2026) & 단일 에이전트 & 사고/답변 토큰 예산 분리 & 해당 없음 & 텍스트 추론 벤치마크 & 단일 에이전트 추론 제어 $\to$ 본 연구가 다중 로봇 $k\times B_{\text{think}}$로 확장 \\
-\hline
-\textbf{본 연구 (Ours)} & \textbf{$k$-분할(CMAS/GROUP/OWN) + HYBRID} & \textbf{경량·오픈웨이트·추론 14종, $L_{\max}$·$B_{\text{think}}$ 3구간 전이} & \textbf{실측 비동기 + \tw{poffm4}·\tw{link1m}·\tw{hw2m4}} & \textbf{동일 규약 2D(3--18)$\to$3D$\to$MasterPi 3대(Real2Sim2Real)} & \textbf{추론 잠식 CMAS 붕괴·HYBRID 하트비트 폴백·학습$\leftrightarrow$실물$\leftrightarrow$시뮬 루프 통합 검증} \\
-\hline
-\end{tabularx}
+\sffamily\footnotesize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth}C{0.23\textwidth}C{0.16\textwidth}C{0.17\textwidth}C{0.17\textwidth}}
+\toprule
+\rowcolor{tblgray}\textbf{연구} & \textbf{계획·통신 구조} & \textbf{추론·예산 제어} & \textbf{비동기 단절 폴백} & \textbf{실물 이동 로봇} \\
+\midrule
+고전 MAPF·MRTA~\cite{sharon2015cbs,stern2019mapf,gerkey2004mrta} & 중앙/분산 규칙 & 해당 없음 & $\circ$ (국소 규칙) & $\triangle$ (정적 목표) \\
+Chen 외~\cite{chen2024scalable} (ICRA 2024) & CMAS·HMAS·DMAS & $\times$ (비추론) & $\times$ (동기) & $\times$ (2D·고정 암) \\
+RoCo~\cite{mandi2024roco} (ICRA 2024) & 분산 대화형 & $\times$ (비추론) & $\times$ (동기) & $\triangle$ (산업용 암) \\
+SMART-LLM~\cite{kannan2024smart} (IROS 2024) & 중앙 코드 분해 & $\times$ (비추론) & $\times$ (동기) & $\times$ (시뮬·스킬) \\
+COHERENT~\cite{liu2025coherent} (ICRA 2025) & 계층형 PEFA & $\times$ (비추론) & $\times$ (동기) & $\times$ (3D 시뮬) \\
+Elastic Reasoning~\cite{xu2026elastic} (ICLR 2026) & 단일 에이전트 & $\circ$ (사고/답변) & 해당 없음 & $\times$ (텍스트) \\
+\midrule
+\textbf{본 연구 (Ours)} & \textbf{$k$-분할·HYBRID} & \textbf{$\circ$ ($L_{\max}\cdot B_{\text{think}}$)} & \textbf{$\circ$ (하트비트)} & \textbf{$\circ$ (2D$\to$3D$\to$실물)} \\
+\bottomrule\end{tabularx}
 \end{table}
 
 % =====================================================================
@@ -393,19 +388,18 @@ Elastic Reasoning~\cite{xu2026elastic} (ICLR 2026) & 단일 에이전트 & 사�
 \caption{핵심 협업 구조별 계획 작성 단위, 입력·출력 형식 및 실패 처리 방식.}
 \label{tab:topo}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{5pt}
-\begin{tabularx}{\textwidth}{|C{0.13\textwidth}|C{0.14\textwidth}|Y|L{0.26\textwidth}|}
-\hline
+\begin{tabularx}{\textwidth}{C{0.13\textwidth}|C{0.14\textwidth}|Y|L{0.26\textwidth}|}
+\toprule
 \rowcolor{tblgray}\textbf{구조} & \textbf{라운드당 작성자} & \textbf{입력 정보 및 출력 메시지} & \textbf{오류 및 응답 중단 시 동작} \\
-\hline
+\midrule
 CMAS & 중앙 1 ($k{=}N$) & 공통 자연어 보드·실행 이력 $\to$ 전체 $N$대 공동 JSON 행동 목록 & 작성자당 최대 2회 오류 수정 재호출 후 실패 시 해당 라운드 대기 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 GROUP & 블록장 $N/k$ & 공통 보드·이력 + 선행 블록 계획 $\to$ 담당 $k$대 공동 JSON & \tw{--failed-writer} 정책(기본 \tw{drop}; 격리 대조 \tw{idle}) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 OWN & 로봇별 1 ($k{=}1$) & 공통 보드·이력 + 선행 로봇 계획 $\to$ 자기 행동 또는 \tw{null} & \tw{--failed-writer} 정책(기본 \tw{drop}; \tw{fail}·\tw{idle} 지원) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 HYBRID & 평시 1 $\to$ 전환 후 $N$ & 평시 CMAS, $\tau_{\text{hb}}$ 초과 단절 후 OWN 규약으로 전환 & 응답 제한 초과 시 OWN으로 영구 전환하여 잔여 임무 수행 \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \tw{matched\_protocol.py}는 모든 구조에 동일한 자연어 상태 설명과 실행 이력을 넣어 공정하게 비교하도록 설계하였다. JSON 파싱이나 실행 가능성 검증에 실패하면 작성자당 최대 2회(\tw{REPAIRS\_PER\_WRITER=2}) 오류 수정 재호출을 허용하며, 이 호출도 전체 호출 수와 토큰 사용량에 합산된다. 동기 실행에서는 보드 좌표 순으로 선행 작성자 계획을 후속 프롬프트에 공유하고, 비동기 실행(\tw{async\_launch.py})에서는 각 작성자가 실행 가능 행동을 감지할 때마다(\tw{wake=event}) 독립 호출되어 이미 도착한 타 작성자의 미실행 계획만 참조한다. 기본 계획 지평은 $H{=}5$단계이며 3라운드 연속 유효 상자 이동이 없으면 정체로 판정한다(세부 모델 목록, 파라미터, 실패 판정 우선순위 및 토큰 예산 공정성 분석은 부록~B 표~\ref{tab:exp_setup} 참조).
@@ -513,25 +507,24 @@ r_{\text{waste}} = \frac{\sum_{c \in \mathcal{C}_{\text{cut}}} L_{\text{out}}^{(
 \caption{3대 비동기 중도 장애 실험 \tw{roi3v2}(2D, \tw{scaled:2}, $n{=}12$). 호출은 전체 중앙값, 완주 시간은 성공 중앙값, 충돌은 동일 문 동시 요청 충돌의 판당 평균이다.}
 \label{tab:roi3v2}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|L{0.135\textwidth}|C{0.080\textwidth}|C{0.115\textwidth}|C{0.132\textwidth}|C{0.100\textwidth}|C{0.105\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.135\textwidth}|C{0.080\textwidth}|C{0.115\textwidth}|C{0.132\textwidth}|C{0.100\textwidth}|C{0.105\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{조건 (모델)} & \textbf{구조} & \textbf{완주} & \textbf{배송률(\%)} & \textbf{호출(중앙)} & \textbf{완주(s)} & \textbf{충돌/판 · 비고} \\
-\hline
+\midrule
 평시 (Bolt 4B) & C / O / H & 11·12·10/12 & 98.6·100.0·97.2 & 7.0·17.5·6.5 & 258·277·234 & 0.67·2.33·0.50 (HYB 비의도 전환~0) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 20초 지연 (\tw{link1m}) & C / O / H & 10·12·12/12 & 94.4·100.0·100.0 & 11.0·19.5·10.5 & 370·315·394 & 2.67·2.42·1.92 (유의차 없음) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 중앙 단절 (\tw{poffm4}) & CMAS & 0/12 & 34.7 & 1.0 & -- & 0.33 (단절 중앙 41.3\,s 정지) \\
 (Bolt 4B) & OWN & 11/12 & 98.6 & 16.5 & 269 & 2.83 (중앙 서버 미사용) \\
  & HYBRID & 12/12 & 100.0 & 12.5 & 367 & 2.00 (12/12 전환, 중앙 179.7\,s) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 로봇 고장 (\tw{hw2m4}) & C / O / H & 0·0·0/12 & 54.2·62.5·61.1 & 4.5·12.0·5.5 & -- & 3.75·4.83·2.92 (무행동 정지 8--9회) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 단절 (Ultra 550B) & C / O / H & 0·12·12/12 & 52.8·100.0·100.0 & 1.0·11.5·7.0 & --·2,297·1,326 & 0.08·4.00·2.58 (12/12 전환) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 단절 (GLM-5.3) & C / O / H & 0·12·12/12 & 55.6·100.0·100.0 & 1.0·22.5·9.0 & --·2,295·1,501 & 0.08·2.75·2.08 (단절 후 11/11~복구) \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 이동 4회 뒤 중앙 조율 서버만 차단한 \tw{poffm4}(표~\ref{tab:roi3v2}, 그림~\ref{fig:roi3}(b))에서 폴백 경로가 없는 CMAS가 세 모델 모두 0/12로 멈추는 것은 장애 모형 정의상 필연적인 기준선이다. 핵심 분석 대상은 개별 추론 경로가 살아 있는 조건에서 식~\eqref{eq:hybrid_rule}의 하트비트 임계값 $\tau_{\text{hb}}$가 만드는 오탐 전환율과 복구 지연 비용의 절충이다. 평시 상위 분위수 지연보다 길게 $\tau_{\text{hb}}$를 잡은(Bolt 120\,s, Ultra·GLM 600\,s; 비의도 전환 0건) HYBRID는 단절 후 OWN으로 전환해 3개 모델 모두 12/12를 완주하였다(실제 단절 후 복구 Bolt·Ultra 각 12/12, GLM 11/11; CMAS 대비 전체 Holm $p{=}5.8{\times}10^{-5}$). 호출 수는 세 모델 모두 OWN보다 적었고, 응답 지연이 큰 Ultra 550B와 GLM-5.3에서는 완주 시간까지 단축되었으나, 단일 호출이 빠른 Bolt 4B에서는 $\tau_{\text{hb}}{=}120$\,s 대기 비용 때문에 HYBRID(367\,s)가 OWN(269\,s)보다 느려지는 절충이 나타났다. 20초 링크 지연(\tw{link1m})에서는 구조 간 유의차가 없었고, 로봇 2가 영구 고장 나는 \tw{hw2m4}에서는 세 구조 모두 0/12로 끝나 통신 전환만으로 해결할 수 없는 물리 한계를 확인하였다. 모델 규모별로는 대형 추론 모델 실패(33건)의 100\%, 중형 30B-A3B MoE 실패(73건)의 79.5\%가 출력 절단이었고, Bolt 외 4B 이하 비추론 모델(32건 모두 실패)은 75.0\%가 JSON 구문 오류였다(동기 대조군 HMAS-2/DMAS/INTENT와 후속 일반화 결과는 부록~A 참조).\label{sec:res2d_end}
@@ -669,21 +662,20 @@ n_{\text{advance}} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\fra
 \caption{실험 결과에 근거한 환경 조건별 통신 구조 선택 제언(실물 적용은 2D·3D 시뮬레이션 기반 제안; $T_{\text{resp}}$는 중앙 서버 응답 지연).}
 \label{tab:decision}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{|L{0.27\textwidth}|C{0.18\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.27\textwidth}|C{0.18\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{관측 조건 및 제약} & \textbf{제언 방식} & \textbf{실증 근거 및 적용 범위} \\
-\hline
+\midrule
 출력 여유 충분\newline ($Q_{1-\epsilon}(N)\le L_{\max}$ 또는 $B_{\text{think}}$ 제어) & CMAS ($k{=}N$) & 12대 Super 24k 12/12, 16k+\tw{think8k} 3--18대 각 12/12. 평시 Ultra 소요 시간 약 69.6\% 감소(빠른 Bolt 4B는 평시 차이 작음). 3D 1:1 트윈 단일 상자 동등 100\% 완주 시 평시 호출 74.1\%·토큰 76.2\% 절감, \tw{order\_change} 토큰 68.7\% 절감(단, 3블럭 동시 평시는 OWN 3/3 우위). \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 중대형 팀·임계 출력\newline ($Q_{1-\epsilon}(N) > L_{\max}$) & GROUP ($k{=}3$) & 12대 16k: CMAS 3/12 대 GROUP 12/12(OWN 대비 호출 47.3\% 절감). 단일 절단(0.480)이 있으나 재호출·분할로 에피소드 완주. \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 극한 출력 제약·고밀도\newline (시험한 $k{>}1$ 붕괴) & OWN ($k{=}1$) & 12대 NIM 12k: GROUP 1/12 대 OWN 12/12($k{=}2$ 미측정). 고밀도 Bolt \tw{h12}: CMAS 0/12, GROUP 8/12, OWN 11/12. 호출 비용 증가 수반. \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 비동기·중앙 단절 위험\newline ($\mathbb{P}(T_{\text{resp}}>\tau_{\text{hb}})>0$) & HYBRID 또는 OWN & 2D 3대 \tw{poffm4}: CMAS 0/12 대 HYBRID 3모델 모두 12/12 완주(복구 12/12·12/12·11/11). 3D 3블럭 \tw{v5\_fair} 지속 단절: CMAS 0/3 대 OWN·HYBRID 각 3/3(100\%, R1 자동 전환 3/3, 637.1\,s). \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 담당 로봇 물리 고장 & 동적 구역 재할당\newline (통신 외 계층) & 3대 \tw{hw2m4}: CMAS·OWN·HYBRID 모두 0/12. 통신 구조 전환만으로 해결 불가하며 인접 로봇의 구역 인수 메커니즘 필요. \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \subsection{다중 로봇 LLM--물리 통합에 관한 고찰 및 연구 한계}
@@ -744,21 +736,20 @@ n_{\text{advance}} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\fra
 \caption{핵심 대조의 양측 Fisher 정확검정, 전체 Holm 보정($m{=}79$) 및 대응 McNemar 민감도 결과.}
 \label{tab:stats_app}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}
-\begin{tabularx}{\textwidth}{|Y|C{0.17\textwidth}|C{0.14\textwidth}|C{0.15\textwidth}|C{0.17\textwidth}|}
-\hline
+\begin{tabularx}{\textwidth}{YC{0.17\textwidth}|C{0.14\textwidth}|C{0.15\textwidth}|C{0.17\textwidth}|}
+\toprule
 \rowcolor{tblgray}\textbf{비교 조건} & \textbf{완주 횟수} & \textbf{Fisher 원 $p$} & \textbf{전체 Holm $p$} & \textbf{대응 McNemar $p$} \\
-\hline
+\midrule
 12대 CMAS: 추론 8k 대 기본 16k & 12/12 대 3/12 & 0.000337 & 0.0222 & 0.00391 (9쌍) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 12대 CMAS: 24k 대 16k & 12/12 대 3/12 & 0.000337 & 0.0222 & 0.00391 (9쌍) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 12대 12k: OWN 대 GROUP($k{=}3$) & 12/12 대 1/12 & 0.00000961 & 0.000711 & 0.000977 (11쌍) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 Bolt 4B 단절(\tw{poffm4}): HYBRID 대 CMAS & 12/12 대 0/12 & 0.000000740 & 0.0000577 & 0.000488 (12쌍) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 Bolt 4B 단절(\tw{poffm4}): HYBRID 대 OWN & 12/12 대 11/12 & 1.000 & 1.000 & 1.000 (1쌍) \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -766,19 +757,18 @@ Bolt 4B 단절(\tw{poffm4}): HYBRID 대 OWN & 12/12 대 11/12 & 1.000 & 1.000 & 
 \caption{Super 120B(16k, \tw{scaled:1}) 팀 규모별 완주 횟수($n{=}12$/조건; *: 미완료·할당량 초과 디렉터리 제외 유효 실행만 집계).}
 \label{tab:scaling}
 \sffamily\footnotesize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}
-\begin{tabularx}{\textwidth}{|Y|C{0.09\textwidth}|C{0.09\textwidth}|C{0.09\textwidth}|C{0.09\textwidth}|C{0.10\textwidth}|C{0.10\textwidth}|}
-\hline
+\begin{tabularx}{\textwidth}{YC{0.09\textwidth}|C{0.09\textwidth}|C{0.09\textwidth}|C{0.09\textwidth}|C{0.10\textwidth}|C{0.10\textwidth}|}
+\toprule
 \rowcolor{tblgray}\textbf{구조 및 조건} & \textbf{3대} & \textbf{6대} & \textbf{9대} & \textbf{12대} & \textbf{15대} & \textbf{18대} \\
-\hline
+\midrule
 CMAS (기본 16k) & 12/12 & 10/12 & 8/12 & 3/12 & 2/12 & 2/12 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 GROUP ($k{=}3$, 기본 16k) & -- & 12/12 & 12/12 & 12/12 & 12/12 & 12/12 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 OWN ($k{=}1$, 기본 16k) & 12/12 & 12/12 & 12/12 & 12/12 & 5/11* & 미실행 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 CMAS (추론 8k 상한, \tw{think8k}) & 12/12 & 12/12 & 12/12 & 12/12 & 12/12 & 12/12 \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -786,29 +776,28 @@ CMAS (추론 8k 상한, \tw{think8k}) & 12/12 & 12/12 & 12/12 & 12/12 & 12/12 & 
 \caption{2D 핵심 조건별 토큰 비용 분해(입력·추론·행동 JSON·차단 낭비율·상자당 토큰) 및 역할 조율 지표(에피소드당 평균·중앙값).}
 \label{tab:token_role}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|L{0.21\textwidth}|C{0.07\textwidth}|R{0.09\textwidth}|R{0.11\textwidth}|R{0.09\textwidth}|C{0.08\textwidth}|R{0.09\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.21\textwidth}|C{0.07\textwidth}|R{0.09\textwidth}|R{0.11\textwidth}|R{0.09\textwidth}|C{0.08\textwidth}|R{0.09\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{조건 (규모·모델)} & \textbf{완주} & \textbf{입력(평균)} & \textbf{추론(비중)} & \textbf{JSON(비중)} & \textbf{차단낭비} & \textbf{토큰/상자} & \textbf{걸음·스킵·문충돌} \\
-\hline
+\midrule
 CMAS 16k (12대 Super) & 3/12 & 47,289 & 203,759 (99.6\%) & 764 (0.4\%) & 76.1\% & 60,435 & 17.0 · 9.0 · 0.00 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 CMAS \tw{think8k} (12대) & 12/12 & 132,220 & 140,150 (94.1\%) & 8,717 (5.9\%) & 5.3\% & 23,424 & 26.5 · 2.0 · 0.75 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 CMAS 24k (12대 Super) & 12/12 & 55,002 & 177,077 (98.2\%) & 3,242 (1.8\%) & 3.6\% & 19,610 & 20.0 · 0.5 · 0.17 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 GROUP $k{=}3$ 16k (12대) & 12/12 & 522,278 & 731,754 (99.4\%) & 4,130 (0.6\%) & 42.7\% & 104,847 & 30.5 · 13.0 · 0.75 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 OWN $k{=}1$ 16k (12대) & 12/12 & 864,742 & 947,554 (99.8\%) & 2,241 (0.2\%) & 16.0\% & 151,211 & 23.5 · 15.0 · 0.92 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 CMAS 평시 (3대 Bolt) & 11/12 & 14,894 & 16,094 (88.1\%) & 2,176 (11.9\%) & 22.0\% & 5,605 & 14.0 · 5.0 · 0.67 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 OWN 평시 (3대 Bolt) & 12/12 & 33,109 & 28,014 (97.6\%) & 690 (2.4\%) & 0.0\% & 10,302 & 22.5 · 59.0 · 2.33 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 HYBRID 단절 (3대 Ultra) & 12/12 & 13,804 & 64,930 (99.1\%) & 563 (0.9\%) & 0.0\% & 13,216 & 12.5 · 17.5 · 2.58 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 OWN 단절 (3대 Ultra) & 12/12 & 19,751 & 83,866 (99.4\%) & 477 (0.6\%) & 0.0\% & 17,349 & 20.5 · 33.5 · 4.00 \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -816,27 +805,26 @@ OWN 단절 (3대 Ultra) & 12/12 & 19,751 & 83,866 (99.4\%) & 477 (0.6\%) & 0.0\%
 \caption{동일 2D \tw{rooms-doors} 지도(\tw{cap=1}, 각 $n{=}12$)에서의 중앙·분산·국소 폴백 결정론적 규칙/BFS 기준선 대 LLM 직접 비교.}
 \label{tab:rule_bfs}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{|L{0.21\textwidth}|C{0.09\textwidth}|C{0.115\textwidth}|C{0.115\textwidth}|C{0.105\textwidth}|C{0.11\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.21\textwidth}|C{0.09\textwidth}|C{0.115\textwidth}|C{0.115\textwidth}|C{0.105\textwidth}|C{0.11\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{지도 조건 · BFS 모드} & \textbf{BFS 완주} & \textbf{BFS 걸음(중앙)} & \textbf{BFS 시간} & \textbf{문 충돌/판} & \textbf{로봇 참여(CV)} & \textbf{동일 지도 LLM 대조 요약} \\
-\hline
+\midrule
 $1{\times}3$ (3대, 중앙/분산) & 12/12 · 12/12 & 5.5 · 5.5 & 0.45 · 0.47\,ms & 0 · 0.25 & 94.4\% (0.40) & Super CMAS 6.5걸음(2호출, 5,279토큰/상자) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $2{\times}3$ (6대, 중앙/분산) & 12/12 · 12/12 & 8.0 · 8.5 & 1.32 · 1.40\,ms & 0 · 0.67 & 94.4\% (0.52) & Super CMAS 8.5걸음(6.5호출) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $3{\times}3$ (9대, 중앙/분산) & 12/12 · 12/12 & 9.5 · 9.5 & 2.34 · 2.51\,ms & 0 · 0.83 & 98.1\% (0.47) & Super CMAS 11.0걸음(절단 증가 시작) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $4{\times}3$ (12대, 중앙/분산) & 12/12 · 12/12 & 13.0 · 13.0 & 4.50 · 4.60\,ms & 0 · 1.25 & 97.9\% (0.54) & CMAS 24k 20.0 · \tw{think8k} 26.5 · GROUP 30.5걸음 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $5{\times}3$--$6{\times}3$ (15--18대, 중앙/분산) & 12/12 · 12/12 & 14.0--15.0 & 5.7--7.1\,ms & 0 · 0.67--2.08 & 96.1--97.7\% & GROUP 29.5 / 40.0걸음(12/12 완주) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $1{\times}3$ \tw{poffm4} 중앙 (폴백 무) & 0/12 & -- (DR 36.1\%) & -- & 0 & -- & 중앙 단일 실패점으로 무폴백 CMAS(0/12)와 동일 정지 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $1{\times}3$ \tw{poffm4} 분산 BFS & \textbf{12/12} & 9.0 & 0.75\,ms & 0.42 & 100.0\% (0.33) & 중앙 서버 무의존 0토큰 완주(정적 규칙 격자 우위) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 $1{\times}3$ \tw{poffm4} 국소 폴백 BFS & \textbf{12/12} & 9.0 & 0.78\,ms & 0.25 & 100.0\% (0.33) & 4이동 후 중앙$\to$국소 12/12 전환(HYBRID 공정 대조군) \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \paragraph{보조 대조 및 후속 일반화 결과.}
@@ -856,21 +844,20 @@ $1{\times}3$ \tw{poffm4} 국소 폴백 BFS & \textbf{12/12} & 9.0 & 0.78\,ms & 0
 \caption{오픈소스 활용 대비 자체 구현 범위 및 연구 질문(RQ)별 검증 층위 구분(설계·구현/드라이런·정량 실증 구분; $\dagger$: 선행 요약 기록).}
 \label{tab:contrib}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{|C{0.10\textwidth}|L{0.26\textwidth}|Y|L{0.21\textwidth}|}
-\hline
+\begin{tabularx}{\textwidth}{C{0.10\textwidth}|L{0.26\textwidth}|Y|L{0.21\textwidth}|}
+\toprule
 \rowcolor{tblgray}\textbf{RQ} & \textbf{기존 활용 / 자체 구현} & \textbf{핵심 결과} & \textbf{검증 층위 및 근거} \\
-\hline
+\midrule
 RQ1, RQ3 & BoxNet1 기반 / \tw{rooms-doors}·\tw{matched\_protocol} 자체 구현 & 16k Super CMAS 12대 3/12로 감소; 추론 8k 제한 시 3--18대 전 구간 12/12 회복 & [정량 실증] 그림~\ref{fig:scaling}, Holm $p{=}0.022$ \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 RQ2 & 자체 구현 \tw{GROUP($k$)}·\tw{output\_demand}·BFS 기준선 & 12대 한도 축소 시 24k CMAS$\to$16k GROUP($k{=}3$, 호출 47.3\%$\downarrow$) $\to$12k OWN; BFS 0.5--13.5\,ms 대조 & [정량 실증] 그림~\ref{fig:phase}, \ref{fig:ksweep}, 표~\ref{tab:rule_bfs} \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 RQ4 & 자체 구현 비동기 실행기·장애 주입기·\tw{HYBRID} & 3대 평시 Ultra CMAS 시간 약 69.6\% 감소; 단절 시 CMAS 0/12 대 HYBRID 3모델 12/12 완주(복구 12/12·12/12·11/11) & [정량 실증] 그림~\ref{fig:roi3}, 표~\ref{tab:roi3v2}, Holm $p{=}5.8{\times}10^{-5}$ \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 RQ5 (3D) & MuJoCo·LeRobot ACT / 시드 정합·\tw{SurveyApproach}·1:1 트윈·Upgrades A/B/C & ACT 파지 2/40$\to$38/40$^\dagger$; 3색 10/10(\tw{order\_change} 2/2), 10시드 1차 7/10(사후 회귀 4/4, 0.0\,N), \tw{v5\_fair} 18회 교차 검증(54/54 0.0\,N, 단절 OWN·HYBRID 3/3 대 CMAS 0/3) & [정량 실증(파지·1:1 트윈 38회)] 그림~\ref{fig:act_arch}, \ref{fig:pilot3d}, \ref{fig:r2s2r_loop}, \ref{fig:r2s2r_v5}, 표~\ref{tab:pilot3d}, \ref{tab:r2s2r_slot} \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real·NIM 키트 & \tw{ras1} 시야 밖 들기, 규칙 2대 릴레이, Zero-Shot 3색$\times$3기체 ACT, Take 18 2대 파랑 ACT 릴레이(1회 재개), 단위 테스트 130/130 & [구현·단위·2대 ACT 릴레이 / 무중단 3대 원테이크 미완] 그림~\ref{fig:r2s2r_strip}, 표~\ref{tab:real_summary}, \ref{tab:r2s2r_slot} \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -878,19 +865,18 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \caption{2D 세부 실험 조건, 모델·비동기·장애 설정 및 실패 판정 우선순위.}
 \label{tab:exp_setup}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{|L{0.19\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.19\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{구분} & \textbf{실험 설정 및 정의} \\
-\hline
+\midrule
 규모·밀도·지평 & $1{\times}3$(3대)--$6{\times}3$(18대), 라운드 상한 30--120($1{\times}3$: 30--40, $4{\times}3$: 60--80, $5{\times}3$--$6{\times}3$: 90--120), 밀도 \tw{scaled:1}--\tw{scaled:3}·\tw{far2}·\tw{h12}(24상자). 3대는 GROUP($k{=}3$)=CMAS이므로 6대 이상 분리 비교. 지평 $H{=}5$(대조 $H{=}1$). \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 모델 및 생성 설정 & 핵심 13종(NIM 7: Ultra 550B [\tw{nim/nvidia/nemotron-3-ultra-550b-a55b}], Super 120B-A12B [\tw{nim/nvidia/nemotron-3.5-super-vl-120b-a12b}, 무료 경로 \tw{or/nvidia/nemotron-3.5-super-vl:free}], Nano 30B-A3B [\tw{nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning}], Lightning 30B-A3B [\tw{nim/nvidia/nemotron-3.5-lightning-30b-a3b}], Bolt 4B [\tw{nim/nvidia/nemotron-3.5-bolt-e4b}], GLM-5.3-Flash [\tw{nim/z-ai/glm-5.3-flash}], Laguna-XS-2.1 [\tw{nim/poolside/laguna-xs-2.1}]; AI Studio 2: Gemma-4 31B [\tw{gai/gemma-4-31b-it}], 26B-A4B [\tw{gai/gemma-4-26b-a4b-it}]; OpenRouter 4: Gemma-3 4B [\tw{google/gemma-3-4b-it}], Ministral 3B [\tw{mistralai/ministral-3b-2512}], Llama-3.2 3B [\tw{meta-llama/llama-3.2-3b-instruct}], LFM-3 1.7B [\tw{or/liquid/lfm-3-1.7b:free}]) + 후속 일반화 모델 1종(Ember 1.1). 온도 0--0.6, 출력 8k--32k(기본 16k), NIM·OpenRouter 무료 경로 분리 집계. \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 비동기·충돌·장애 & \tw{async\_launch.py}: 요청 시각+실측 API 지연, 이동 3.0\,s/걸음, \tw{wake=event}. 문 충돌은 계획 순서 우선(\tw{h12} 2조건만 \tw{--door-priority hash}); 동시 도착 타이브레이크 sha256. 장애(\tw{roi3v2}): 누적 유효 이동 4회 직후 \tw{poffm4}(중앙 차단), \tw{hw2m4}(로봇 2 고장), 0--10회 \tw{link1m}(20\,s 지연). 4회 이전 종료 판은 미주입 구분. \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 실패 분류 우선순위 & (1) 출력 한도 초과(\tw{finish=length}) $\to$ (2) 입력 컨텍스트·호출 상한 초과 $\to$ (3) JSON 구문·실행 불가 오류로 수정 2회 소진 $\to$ (4) 3라운드 연속 무진전 정체 $\to$ (5) 라운드 상한 도달. \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 % ---------------------------------------------------------------------
@@ -904,18 +890,17 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \caption{3D MuJoCo 3-방 실시간 LLM 협업 예비 실험(\tw{f96x8}, Super 120B, \tw{seed=3}, 상자 3개, 구조당 $n{=}2$). 지연은 호출당 평균 API 지연이며 시뮬레이션 시계는 동기 추론 중 정지한다.}
 \label{tab:pilot3d}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{|L{0.18\textwidth}|C{0.09\textwidth}|C{0.12\textwidth}|C{0.07\textwidth}|C{0.13\textwidth}|C{0.10\textwidth}|C{0.12\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.18\textwidth}|C{0.09\textwidth}|C{0.12\textwidth}|C{0.07\textwidth}|C{0.13\textwidth}|C{0.10\textwidth}|C{0.12\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{구조 (2D 대응)} & \textbf{실행} & \textbf{결과(배송)} & \textbf{호출} & \textbf{총 토큰} & \textbf{지연(s)} & \textbf{시뮬(s)} & \textbf{파지} \\
-\hline
+\midrule
 \tw{leader} (CMAS) & \tw{p00-a} & 완주 (3/3) & 2 & 4,992 & 17.8 & 825.3 & 6/7 \\
 \tw{leader} (CMAS) & \tw{p00-b} & 정체 (1/3) & 3 & 8,302 & 23.2 & 573.7 & 2/2 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{per\_robot} (OWN) & \tw{p00-a/b} & 완주 · 완주 & 9 · 9 & 17,186 · 14,967 & 11.0 · 11.6 & 951.2 · 951.2 & 6/8 · 6/8 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{mission} (INTENT) & \tw{p00-a/b} & 완주 · 완주 & 16 · 16 & 25,681 · 24,569 & 11.4 · 10.8 & 959.2 · 959.2 & 6/8 · 6/8 \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -923,21 +908,20 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \caption{3D 넓은 시작점($\pm 4$\,cm, $\pm 20^\circ$) 40회 반복에서의 단계별 ACT 파지 성능($\dagger$: 선행 요약 기록).}
 \label{tab:act_ablation}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{6pt}
-\begin{tabularx}{\textwidth}{|L{0.20\textwidth}|Y|C{0.12\textwidth}|C{0.14\textwidth}|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.20\textwidth}|Y|C{0.12\textwidth}|C{0.14\textwidth}|}
+\toprule
 \rowcolor{tblgray}\textbf{조건} & \textbf{주요 변경 사항} & \textbf{성공} & \textbf{성공률} \\
-\hline
+\midrule
 기본 ACT (\tw{gseg-4k}) & 4,000스텝 기본 정책(실패 상당수에서 유효 주행 명령 미실행) & 2/40 & 5.0\% \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{wide1} 비마스크 & 넓은 시작점 데이터 보강(이력 마스킹 미적용) & 6/40 & 15.0\% \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{histmask-8k} & 252차원 중 바퀴·펄스 이력 128열 학습 평균 대체 후 8,000스텝 재학습 & 7/40 & 17.5\% \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{P0} (데드존 보정) & 64\% 미세 바퀴 명령이 무시되는 데드존 구간 보정(\tw{snap35}) & 8/40 & 20.0\% \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{P5} (RGB 사전 정렬) & ACT 선행 단계로 \tw{SurveyApproach} 정면 정렬 추가(Wilson 95\% CI 83.5--98.6\%) & 38/40$^\dagger$ & 95.0\% \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -945,21 +929,20 @@ RQ5 (실물) & AprilTag·OpenCV / \tw{green\_room\_skill}·보정·Real2Sim2Real
 \caption{실물 MasterPi Sim2Real 주요 문제·원인·해결 조치 및 해결 현황 요약.}
 \label{tab:sim2real_gap}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{|L{0.19\textwidth}|L{0.25\textwidth}|Y|C{0.13\textwidth}|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.19\textwidth}|L{0.25\textwidth}|Y|C{0.13\textwidth}|}
+\toprule
 \rowcolor{tblgray}\textbf{문제 영역} & \textbf{실측 현상 및 격차} & \textbf{적용한 해결 방법} & \textbf{현황} \\
-\hline
+\midrule
 종·횡·회전 구동 편차 & 0.1\,s 전진 15.3\,mm(시뮬 10.95), 측면 누수 $-2.2\sim-5.5$\,mm, 회전 2--4.5배 & 기체별 단펄스 보정 프로파일(\tw{ras1}: 속도 35 기준 11.45\,mm, 4.43$^\circ$ 등) + \tw{OwnHistory} 역변환 피드백 & 부분 해결 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 팔 도달·그리퍼 정렬 & 팔꿈치 도달 오차, 그리퍼 측면 허용 $\pm 4$\,mm & 기체별 서보 PWM 오프셋 보정(\tw{ras1} \tw{offset\_pwm=-100}, \tw{ras2} \tw{s3/s4/s5}) + 손목 RGB 근접 정렬(0.71--1.58\,px) & 해결 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 조명 반사광·시야 이탈 & 바닥 반사광 오검출, 어안 왜곡, 60\,cm 녹색 벽 후진 & 320$\times$240 어안 리맵, HSV 반사광 필터, 2단계 WB 전환, \tw{paint\_walls=False} 3색 전경 주입 & 해결 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 ACT 추론·로딩 지연 & 초기 직렬 온보드 추론 지연 및 프로세스 재기동 오버헤드 & 결정론 4모드 스킬(\tw{green\_room\_skill}) 폴백 + \tw{act\_daemon.py} 유닉스 소켓 상주 서버(모델 로딩 $\sim 0.01$\,s, 수치 오차 $<10^{-5}$) & 부분 해결 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 3대 동시 LLM 연동 & NIM 점검 0.255\,s·드라이런 12/12, 실물 18회 감사(\tw{t1}--\tw{t18}) 문틀 긁힘·끝트머리 파지 & Upgrades A/B/C + 단위 테스트 130/130; 1:1 트윈 3색 10/10·\tw{v5\_fair} 18회(54/54 0.0\,N)·10시드 1차 7/10(사후 회귀 4/4); 실물 Take 18 2대 ACT 릴레이(실물 실시간 LLM+ACT 동시 실행 미완, 표~\ref{tab:r2s2r_slot}) & 부분 해결 \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -967,21 +950,20 @@ ACT 추론·로딩 지연 & 초기 직렬 온보드 추론 지연 및 프로세�
 \caption{실물 MasterPi 기체별 시험 결과 및 NIM 통신 소프트웨어 검증(규칙 기반 스킬, ACT 파지, 드라이런 구분).}
 \label{tab:real_summary}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{|L{0.19\textwidth}|L{0.23\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.19\textwidth}|L{0.23\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{기체 · 일자} & \textbf{알고리즘 · 시험 항목} & \textbf{관측 결과 및 비고} \\
-\hline
+\midrule
 \tw{ugrp1} (12/1--4) & 미보정 벤치 · 종단간 ACT & 단펄스 벤치 84회(유효 77); 종단간 파지 성공 0/11$^\dagger$ \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{ras1} (12/8--9) & 보정 + HSV + \tw{histmask-8k} & 폐루프 들기 3/4; 정면 109.4\,s, 시야 밖($-59.6^\circ$) 자율 들기 173.8\,s \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{ras2}·\tw{ras1} (12/30) & 규칙 스킬 (\tw{green\_room\_skill}) & \tw{ras2} 빨강 2/2·파랑 2/2 파지(\tw{ID 0} 61.7\,s, 문 넘김); \tw{ras1} 파랑 수거 94.7\,s$\to$\tw{ID 1} 89.1\,s \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 \tw{ugrp1}·\tw{ras2} (12/31) & 규칙 스킬 + 별도 라이브 ACT & \tw{ugrp1}$\to$\tw{ID 0} 41.4\,s(재검증 24.1\,s); \tw{ras2}$\to$\tw{ID 2} 39.3\,s; \tw{ras2} 별도 ACT 빨강 파지 233.4\,s \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스트 44/44, 드라이런 12/12 통과(비추론 단문 점검; 모터 미구동) \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -989,19 +971,18 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \caption{Real2Sim2Real 통합(Zero-Shot 3색 ACT \tw{step8000} + 실시간 NIM) 3D 1:1 트윈 및 실물 MasterPi 최종 검증 결과(\tw{UGRP-Sim2Real-MultiRobot-Final}, \tw{commit 97648c6}, 단위 테스트 130/130 통과).}
 \label{tab:r2s2r_slot}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{|L{0.23\textwidth}|C{0.15\textwidth}|C{0.17\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.23\textwidth}|C{0.15\textwidth}|C{0.17\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{통합 검증 항목} & \textbf{비교 구조} & \textbf{완주 · 핵심 지표} & \textbf{소요 시간 · 호출 · 토큰 · 상세 관측} \\
-\hline
+\midrule
 3D 1:1 트윈 3색 단일 상자\newline (초록·파랑·빨강, REAL ACT+NIM) & CMAS 대 OWN & 전체 10/10 (100\%)\newline 평시 2.33 대 9.0호출 & 동등 100\% 완주 평시(\tw{none}, $n{=}3$): CMAS 232.8\,s·7/3호출·입력 904.7토큰(호출 74.1\%·토큰 76.2\% 절감) 대 OWN 223.6\,s·9.0호출·3,794.0토큰. 일시 단절(\tw{drop\_r2}) 각 1/1(214.6·234.5\,s). 실시간 3D \tw{order\_change} 2/2(CMAS 145.1\,s·2.0호출·762.0토큰, OWN 148.4\,s·6.0호출·2,437.0토큰; 토큰 68.7\% 절감). \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 3D 2대 무작위 스트레스\newline (Upgrades A/B/C + Hill-Climb) & 2대 파랑 릴레이\newline (REAL ACT) & 1차 7/10 (70.0\%)\newline 사후 회귀 4/4 (0.0\,N) & 1차 주 결과(시드 1--10): 완주 7/10, 1차 파지 17/20, 무접촉 9/10, 문 \tw{0|1} 중앙 오차 중앙값 6.28\,cm. 사각 링 회전 탐색·모서리 오탐 기각 패치 후 실패 시드 5·6·7 + 대조 시드 1 사후 회귀 확인 4/4(파지 8/8, 무접촉 4/4 0.0\,N, 방 이탈 0건, 중앙값 5.46\,cm; 주 결과와 분리 보고). \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 3D 3블럭 순환 치환 \tw{v5\_fair}\newline ((G,B,R)$\to$(R,G,B), 18회) & CMAS / OWN / HYBRID\newline (REAL ACT+NIM) & 평시 1/3·3/3·1/3\newline 단절 0/3·3/3·3/3 & 54/54 로봇 실행 무접촉(0.0\,N)·방 이탈 0건. 평시(\tw{none}): CMAS 1/3(\tw{Box\%} 77.8\%, 무효 공동 행동 47건·정체 1건, 5.0호출·4,365.0토큰·378.2\,s), HYBRID 1/3(\tw{Box\%} 55.6\%, 5.7호출·5,329.3토큰), OWN 3/3(100\%, 15.0호출·14,623.7토큰·663.7\,s; 완주율 비동등으로 평시 토큰 절감 미비교). 지속 단절(\tw{drop\_r2\_persistent}): CMAS 0/3(7.2\,s) 대 동등 완주 OWN 3/3(704.6\,s, 13,357토큰)·HYBRID 3/3(637.1\,s, 14,096토큰, R1 자동 폴백 3/3). \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 실물 MasterPi Zero-Shot 3색 ACT\newline 및 Take 18 2대 파랑 릴레이 & 3기체 REAL ACT\newline (\tw{step8000}) & 3색$\times$3기체 파지\newline Take 18 2대 완주 & 재학습 0회(\tw{max\_raw\_s4} $\le$ 2,313, 팬-홀드 변위): \tw{ras2} 빨강 1.58/0.50\,px(별도 \tw{ID 2} 배치), \tw{ugrp1} 초록 1.50\,px(별도 \tw{ID 0} 배치), \tw{ras1} 파랑 1.41\,px. Take 18(18번째 시도): \tw{ugrp1} 파랑 파지$\to$문 \tw{0|1} 중앙(\tw{n=18}, 진동 3줄 패치 후 1회 재개)$\to$\tw{ras2} 1차 파지(11,434\,px, 1.80\,px, \tw{s1=1360})$\to$\tw{AprilTag ID 1} 배치. 실물 실시간 LLM+ACT 동시 실행 미완. \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 % ---------------------------------------------------------------------
@@ -1015,10 +996,10 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \caption{세부 연구 과업별 검증 수준 및 완성도(95\%) 산정 근거.}
 \label{tab:scope}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{|L{0.39\textwidth}|C{0.17\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.39\textwidth}|C{0.17\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{세부 연구 과업} & \textbf{검증 수준} & \textbf{달성 근거} \\
-\hline
+\midrule
 1. 2D 다중 로봇 협업 시뮬레이션 환경 구축 & 완료 (100\%) & \tw{rooms-doors} 3--18대, 비동기·장애 주입기 \\
 2. LLM 자연어--JSON 통신 및 역할 분담 구현 & 완료 (100\%) & \tw{matched\_protocol}, 핵심 4종 및 대조 3종 \\
 3. 통신 구조별 규모·출력 한도 성능 비교 & 완료 (100\%) & 156개 매니페스트, 79개 Holm 검정, BFS 기준선 대조 \\
@@ -1029,8 +1010,7 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 8. ACT 기반 파지 진단 및 실물 파지 구현 & 완료 (100\%) & 3D 38/40$^\dagger$, \tw{ras1} 시야 밖 들기, Zero-Shot 3색$\times$3기체 ACT(\tw{step8000}) \\
 9. 실물 2대 방 간 릴레이 및 3대 개별 표지 배치 & 완료 (100\%) & 규칙 스킬 \tw{ras1}·\tw{ras2} 문 앞 릴레이, Take 18 2대 파랑 ACT 릴레이(1회 재개), 3대 \tw{ID 0/1/2} 배치 \\
 10. 실물 3대 LLM 동시 자율 협력 이송 & \textbf{부분 완료 (50\%)} & 단위 테스트 130/130, Zero-Shot 3색$\times$3기체 ACT, Take 18 2대 ACT 릴레이; 무중단 3대 동시 실시간 LLM+ACT 원테이크 미완 \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 
 \begin{table}[!htbp]
@@ -1038,25 +1018,24 @@ NIM 키트 (12/30) & \tw{run\_real\_comm\_exp} (점검 0.255\,s) & 단위 테스
 \caption{실험 재현을 위한 소프트웨어·하드웨어 환경 및 공개 저장소 경로.}
 \label{tab:repro}
 \sffamily\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{|L{0.25\textwidth}|Y|}
-\hline
+\begin{tabularx}{\textwidth}{L{0.25\textwidth}|Y|}
+\toprule
 \rowcolor{tblgray}\textbf{항목} & \textbf{세부 사양 및 저장소 경로} \\
-\hline
+\midrule
 소프트웨어 스택 & Ubuntu Linux, Python 3.10+, MuJoCo 3.16.0, OpenCV 5.0.0, PyTorch / LeRobot ACT, AprilTag 36h11 \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 하드웨어 구성 & 호스트 노트북(실물 제어·\tw{act\_daemon} 추론), Hiwonder MasterPi 3대(RPi 4B + STM32 \tw{0x7A} + 640$\times$480 손목 카메라) \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 2D 규약·실행·장애 & \tw{sim\_2d/matched\_protocol.py}, \tw{sim\_2d/async\_launch.py}, \tw{sim\_2d/fault\_3r\_launch.py} \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 3D 장면·ACT 파지 & \tw{sim\_3d\_mujoco/rooms3/}, \tw{sim\_3d\_mujoco/exec/harness/grasp\_act\_contract.py} \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 실물 제어·NIM 키트 & \tw{real\_masterpi/green\_room\_kit/green\_room\_skill.py}, \tw{run\_real\_comm\_exp.py} \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 Real2Sim2Real 통합 저장소 & \tw{UGRP-Sim2Real-MultiRobot-Final} (\tw{commit 97648c6}, 단위 테스트 130/130): \tw{skills/act\_3color\_pick.py}, \tw{skills/green\_room\_skill.py}, \tw{experiments/run\_multi3\_comm\_exp.py}, \tw{sim\_twin/} \\
-\hline
+\arrayrulecolor{black!18}\hline\arrayrulecolor{black}
 통계·매니페스트 근거 & \tw{analysis/data\_v5/stats\_v5\_all.csv}, \tw{analysis/scripts/rule\_bfs\_and\_token\_audit.py}, \tw{analysis/EXPERIMENT\_MATRIX.md} \\
-\hline
-\end{tabularx}
+\bottomrule\end{tabularx}
 \end{table}
 \FloatBarrier\label{sec:app_end}
 
