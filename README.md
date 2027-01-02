@@ -1,6 +1,6 @@
 # LLM-based multi-robot coordination: 2D grid, 3D MuJoCo, and Hiwonder MasterPi
 
-2026 POSTECH UGRP Track 1 (project `4.0033844.01`, `2026. 5. 21. ~ 2027. 1. 5.`). In real-world multi-robot fleets where repeated planning calls scale with team size, deploying unconstrained flagship cloud models is infeasible—requiring cost-, latency-, and output-budget-constrained lightweight/open-weight LLMs or budgeted reasoning APIs. This repository provides code, run manifests, statistical tables, deterministic BFS baselines, and real-robot kits for multi-robot LLM coordination (`CMAS`, `GROUP`, `OWN`, `HYBRID`) from 2D rooms-doors grids (3–18 robots) to 3D MuJoCo and 3 Hiwonder MasterPi mobile robots (`Real2Sim2Real`). Unlike prior studies that assumed non-reasoning LLMs with ample fault-free output budgets (Chen et al., ICRA 2024), dialectic dialogue on industrial arms or abstracted skills (RoCo / SMART-LLM / COHERENT), or single-agent reasoning control (Elastic Reasoning, ICLR 2026), we pinpoint how reasoning-model token exhaustion (`finish=length`), mid-task async faults (`poffm4`, `hw2m4`), and onboard wrist-camera-only Sim2Real constraints shift the efficient planning unit under one shared NL–JSON protocol.
+2026 POSTECH UGRP Track 1 (project `4.0033844.01`, `2026. 5. 21. ~ 2027. 1. 5.`). In real-world multi-robot fleets where repeated planning calls scale with team size, deploying unconstrained flagship cloud models is infeasible—requiring cost-, latency-, and output-budget-constrained lightweight/open-weight LLMs or budgeted reasoning APIs. This repository provides code, run manifests, statistical tables, centralized/decentralized/local-fallback deterministic BFS baselines, and real-robot kits for multi-robot LLM coordination (`CMAS`, `GROUP`, `OWN`, `HYBRID`) from 2D rooms-doors grids (3–18 robots) to 3D MuJoCo and 3 Hiwonder MasterPi mobile robots (`Real2Sim2Real`). Unlike prior studies that assumed non-reasoning LLMs with ample fault-free output budgets (Chen et al., ICRA 2024: HMAS-2 highest success/scalability, CMAS fewest calls/tokens), dialectic dialogue on industrial arms or abstracted skills (RoCo / SMART-LLM / COHERENT / CoELA), or single-agent reasoning control (Elastic Reasoning, ICLR 2026), we pinpoint how reasoning-model token exhaustion (`finish=length`), mid-task async central-server outages (`poffm4`, `hw2m4`), and onboard wrist-camera-only Sim2Real constraints shift the efficient planning unit under one shared NL–JSON protocol.
 
 ---
 
@@ -13,7 +13,7 @@
 | 연구기간 | 2026. 5. 21. ~ 2027. 1. 5. |
 | 지도교수 | 한수희 (POSTECH 전자전기공학과) |
 | 팀원 | 강창민(팀장), 김준오, 이현승, 공경빈 |
-| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.docx`](docs/UGRP_최종보고서_4.0033844.01.docx) (공식 양식 Word, 27쪽) · [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (23쪽, 본문 14쪽+참고문헌 1쪽+부록 A–D) |
+| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.docx`](docs/UGRP_최종보고서_4.0033844.01.docx) (공식 양식 Word, 29쪽) · [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (26쪽, 본문 16쪽+참고문헌 1쪽(22편)+부록 A–D, 수식 5개·피겨 19종) |
 | 연구 포스터 | [`docs/UGRP_연구포스터_A1_4.0033844.01.pdf`](docs/UGRP_연구포스터_A1_4.0033844.01.pdf) (A1) |
 | 발표 슬라이드 | [`docs/UGRP_2026_최종발표_15장.pdf`](docs/UGRP_2026_최종발표_15장.pdf) (15장) |
 | AprilTag 마커 | [`docs/apriltag36h11_id0_1_2_80mm_A4.pdf`](docs/apriltag36h11_id0_1_2_80mm_A4.pdf) (80 mm A4 인쇄용) |
@@ -60,15 +60,16 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 | 2D 격자 | Super 120B(NIM), 12대, 출력 한도 12k | `GROUP`($k=3$) 1/12, `OWN` 12/12 | Holm $p=7.11\times 10^{-4}$, McNemar $p=0.000977$ (11쌍) |
 | 2D 격자 | 3대 비동기, 이동 4회 뒤 중앙 단절 (`poffm4`, $\tau_{\text{hb}}=120\text{ s}$ Bolt · $600\text{ s}$ Ultra·GLM) | `CMAS` 0/12, `HYBRID` 3모델 모두 12/12(실제 단절 복구 Bolt·Ultra 12/12, GLM 11/11), `OWN` 11–12/12 | Holm $p=5.77\times 10^{-5}$, McNemar $p=0.000488$ (12쌍) |
 | 2D 격자 | 3대 비동기, 담당 로봇 영구 물리 고장 (`hw2m4`, Bolt 4B) | `CMAS`·`OWN`·`HYBRID` **3구조 모두 0/12** (통신 구조 전환만으로 해결 불가, 동적 구역 재할당 필요) | 보고서 제3·5장 (`stats_v5_all.csv`) |
-| 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판($n=1$ 단일 완주 실행 관찰, 동일 완주 비교 아님)은 `OWN` 대비 호출 약 77.8% 감소(2회 vs 9회) | 보고서 제4장 표 4.1 |
-| 3D MuJoCo | 넓은 시작점 40개, ACT 앞 손목 RGB 사전 정렬 (`P5`) | 들기 38/40† (기본 ACT 2/40 → `P5` 38/40, Wilson 95% CI 83.5–98.6%) | 보고서 제4장 표 4.2 |
-| 3D MuJoCo (1:1 트윈) | 3색 단일 블록 `CMAS` vs `OWN` 실시간 NIM·ACT (`none`, `drop_r2`, `order_change`) | **`10/10`** 완주(`none`에서 `CMAS` 호출 **-74.4%**·프롬프트 토큰 **-76.2%**), 실시간 3D **`order_change` `2/2`** 통과 | 보고서 §4.4·표 C.5 (`commit 97648c6`) |
-| 3D MuJoCo (1:1 트윈) | 2대 랜덤 시드 10종 물리 스트레스 (`Upgrades A/B/C` + 힐클라임 패치) | Round 1 `7/10` → 실패 시드(`5,6,7`)+대조(`1`) `4/4` 재검증 → 합산 **`10/10`** E2E, `20/20` 1차 ACT 파지, **`10/10` 벽 접촉력 `0.0 N`**, 문 중심 오차 중앙값 `5.75 cm` | 보고서 §4.4·표 C.5 |
-| 3D MuJoCo (1:1 트윈) | 3블록 순환 치환 `(G,B,R)→(R,G,B)` `v5_fair` 18회 교차 실험 (`none`, `drop_r2_persistent`) | **`54/54` 벽 접촉력 `0.0 N`**·방 침범 `0/54`; `none`에서 `CMAS` 프롬프트 토큰 **-70.2%** vs `OWN` `3/3 (100%)`; `drop_r2_persistent`에서 **`CMAS` `0/3` vs `OWN`·`HYBRID` `3/3 (100%)`**(`HYBRID` R1 폴백 `3/3`, `637.1 s`) | 보고서 §4.4·표 5.1·표 C.5 |
-| 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–1/1, Zero-Shot 3색 ACT `step8000`) | **3대 개별 AprilTag 배치**(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2), **2대 릴레이 풀 사이클**(`ras2`→`ras1` 94.7 s→`ID 1` 89.1 s), **Zero-Shot 3색×3대 Real ACT `step8000`**(`ras2` 빨강 `1.58/0.50 px`, `ugrp1` 초록 `1.50 px`, `ras1` 파랑 `1.41 px`), **Take 18 2대 파랑 REAL ACT 릴레이**(`ugrp1`→문 `0\|1`→`ras2` 1차 파지 `11,434 px`·`shift_px=1.80 px`→`ID 1`, 문틀 패치 후 중간 1회 재개) | 보고서 §4.4·표 4.4·표 C.5 |
+| 2D 격자 | 결정론적 규칙/BFS 기준선 (`envs-rooms/r1` 3–18대, `r2/1x3` `poffm4`) | 정적 중앙·분산 BFS 전 규모 `12/12` (`0.42–7.14 ms`, 0토큰); `poffm4` 무폴백 중앙 BFS `0/12` 대 **분산·국소 폴백 BFS `12/12` (`0.75–0.82 ms`, 0토큰)** | `analysis/scripts/rule_bfs_and_token_audit.py`, 표 A.4 |
+| 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판($n=1$ 단일 완주 실행 관찰, 동일 완주 비교 아님)은 `OWN` 대비 호출 약 77.8% 감소(2회 vs 9회) | 보고서 제4장 표 C.3 |
+| 3D MuJoCo | 넓은 시작점 40개, ACT 앞 손목 RGB 사전 정렬 (`P5`) | 들기 38/40† (기본 ACT 2/40 → `P5` 38/40, Wilson 95% CI 83.5–98.6%) | 보고서 제4장 표 C.2 |
+| 3D MuJoCo (1:1 트윈) | 3색 단일 블록 `CMAS` vs `OWN` 실시간 NIM·ACT (`none`, `drop_r2`, `order_change`) | **`10/10`** 완주(동등 100% 완주 `none` $n=3$에서 `CMAS` 호출 **-74.1%**·프롬프트 토큰 **-76.2%**), 실시간 3D **`order_change` `2/2`**(토큰 **-68.7%**) | 보고서 §4.4·그림 4.9(b)·표 C.5 (`commit 97648c6`) |
+| 3D MuJoCo (1:1 트윈) | 2대 랜덤 시드 10종 물리 스트레스 (`Upgrades A/B/C` + 힐클라임 패치) | **1차 주 결과 `7/10` (70.0%, 1차 파지 17/20, 무접촉 9/10, 중앙 오차 6.28 cm)** · 패치 후 실패 시드(`5,6,7`)+대조(`1`) **사후 회귀 확인 `4/4` (파지 8/8, 접촉력 `0.0 N`, 5.46 cm; 주 결과와 분리 보고)** | 보고서 §4.4·그림 4.8·표 C.5 |
+| 3D MuJoCo (1:1 트윈) | 3블록 순환 치환 `(G,B,R)→(R,G,B)` `v5_fair` 18회 교차 실험 (`none`, `drop_r2_persistent`) | **`54/54` 벽 접촉력 `0.0 N`**·방 침범 `0/54`; 평시(`none`) `OWN` `3/3 (100%)` vs `CMAS` `1/3 (Box% 77.8%)`·`HYBRID` `1/3 (Box% 55.6%)`(완주율 비동등으로 평시 토큰 미비교); 지속 단절(`drop_r2_persistent`) **`CMAS` `0/3` vs `OWN`·`HYBRID` `3/3 (100%)`**(`HYBRID` R1 폴백 `3/3`, `637.1 s`, 동등 완주 토큰 유사) | 보고서 §4.4·그림 4.9(a)·표 5.1·표 C.5 |
+| 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–1/1, Zero-Shot 3색 ACT `step8000`) | **3대 개별 AprilTag 배치**(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2), **2대 릴레이 풀 사이클**(`ras2`→`ras1` 94.7 s→`ID 1` 89.1 s), **Zero-Shot 3색×3대 Real ACT `step8000`**(`ras2` 빨강 `1.58/0.50 px`, `ugrp1` 초록 `1.50 px`, `ras1` 파랑 `1.41 px`), **18번째 시도(Take 18) 2대 파랑 REAL ACT 릴레이**(`ugrp1`→문 `0\|1`→`ras2` 1차 파지 `11,434 px`·`shift_px=1.80 px`→`ID 1`, 문틀 패치 후 중간 1회 재개) | 보고서 §4.4·그림 4.10·표 C.4·표 C.5 |
 | 실물·트윈 통합 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, `--check-nim` 비추론 단문 점검 `0.255 s`) | 단위 테스트 **`130/130`**(핵심 스킬·통신·장애·트윈 97건 + 3색 ACT 33건, `UGRP-Sim2Real-MultiRobot-Final` `commit 97648c6`; 본 저장소 스냅샷 `44/44`), `CMAS/OWN` 드라이런 **`12/12`** 통과(전체 3D 추론 계획 지연 `10.8–23.2 s`와 구분) | `real_masterpi/green_room_kit/`, `commit 97648c6` |
 
-> **검증 범위 명시:** 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, Zero-Shot 3색×3대 Real ACT `step8000` 파지, Take 18 2대 파랑 REAL ACT 릴레이(문틀 진동 패치 적용을 위한 중간 1회 재개 포함), 오프라인·드라이런 통신 키트 검증을 구분해 적었다. 1:1 초록 3방 트윈 역검증(`10/10` 3색+`order_change` `2/2`, `10/10` 2대 스트레스 `0.0 N`, `v5_fair` 18회 `54/54 0.0 N` 교차 실험)과 실물 결과를 보고서 §4.4 및 부록 C 표 C.5에 반영했으며, 2–3대 실물 동시 실시간 NIM+ACT 무중단 원테이크는 미수행 범위로 남겨 두었다(10개 세부 과업 동일 가중치 기준 달성도 95%, 과업 10 부분 완료 50%).
+> **검증 범위 명시:** 위 표의 실물 수치는 구역 고정 순차 릴레이의 개별 기체 배치, 2대 문 앞 릴레이, Zero-Shot 3색×3대 Real ACT `step8000` 파지, 18번째 시도(Take 18) 2대 파랑 REAL ACT 릴레이(문틀 진동 패치 적용을 위한 중간 1회 재개 포함), 오프라인·드라이런 통신 키트 검증을 구분해 적었다. 1:1 초록 3방 트윈 역검증(`10/10` 3색+`order_change` `2/2`, 10시드 1차 `7/10` 및 사후 회귀 `4/4` `0.0 N`, `v5_fair` 18회 `54/54 0.0 N` 교차 실험)과 실물 결과를 보고서 §4.4(그림 4.8–4.10) 및 부록 C 표 C.5에 반영했으며, 2–3대 실물 동시 실시간 NIM+ACT 무중단 원테이크는 아직 수행하지 않은 범위로 구분해 두었다(10개 세부 과업 동일 가중치 기준 달성도 95%, 과업 10 부분 완료 50%).
 
 † 선행 팀 원고·요약 기록에서 인용한 수치로, 원 실행 로그를 재집계하지 않고 표기했다. 코드·실행 기록으로 직접 확인된 수치와 원고 인용 수치의 구분은 [`docs/verified_robot_code_tasks.md`](docs/verified_robot_code_tasks.md)에 정리해 두었다.
 
@@ -86,7 +87,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 ├── LICENSE                     MIT (예외는 THIRD_PARTY_NOTICES.md)
 ├── THIRD_PARTY_NOTICES.md      Chen 외 BoxNet(MIT), Nav2 AMCL 파생 파일 4개(LGPL-2.1+) 등
 ├── licenses/                   LGPL-2.1 전문
-├── assets/                     보고서·포스터 최종 16개 순수 학술 그림 및 PNG 미리보기 (PDF, PNG)
+├── assets/                     보고서·포스터 최종 19개 순수 학술 그림 및 PNG 미리보기 (PDF, PNG)
 ├── sim_2d/                     2D rooms-doors 격자 시뮬레이터와 LLM 협업 실행기
 │   ├── run_chen2d.py           기본 진입점 (동기 라운드)
 │   ├── async_launch.py         이산사건 비동기 실행 오버레이 (HYBRID 포함)
@@ -114,7 +115,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   ├── data_v5/                그림·검정 CSV 15개 (stats_v5_all.csv = 79개 검정 Holm 행렬)
 │   ├── run_manifests/          그림·검정에 쓴 156개 2D 실행의 설정과 판별 결과
 │   └── scripts/                그림 데이터·그림·표 생성 스크립트
-└── docs/                       최종보고서 공식 양식 Word(.docx, 27쪽) · PDF(23쪽, 본문 14쪽+참고문헌 1쪽+부록 A–D) · LaTeX, A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
+└── docs/                       최종보고서 공식 양식 Word(.docx, 29쪽) · PDF(26쪽, 본문 16쪽+참고문헌 1쪽(22편)+부록 A–D) · LaTeX, A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
 ```
 
 ## 재현

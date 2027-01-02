@@ -127,7 +127,21 @@ def count_remaining_boxes(state):
                 total += 1
     return total
 
-def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_after_moves=None):
+def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_after_moves=None, mode="central"):
+    """Deterministic BFS relay baseline on exact rooms-doors maps (capacity=1).
+
+    Modes:
+      - "central": single central planner shares a global door-reservation table across all
+        robots (0 door collisions). If `central_disconnect_after_moves` is reached, halts.
+      - "decentralized": zero central server dependency, zero LLM calls. Each robot
+        independently chooses its own deterministic shortest-path move observing only
+        start-of-step room/door state (no cross-robot door reservation); simultaneous
+        arrivals on an empty door are resolved by `rd.execute(..., capacity=1)`.
+      - "fallback": starts in "central" mode and transparently falls back to per-robot
+        "decentralized" BFS when `central_disconnect_after_moves` triggers (poffm4).
+    """
+    if mode not in ("central", "decentralized", "fallback"):
+        raise ValueError(f"Unknown mode: {mode}")
     dist = bfs_dist(rows, cols)
     state = rd.add_doors(init_state, rows, cols)
     cells = list(rd.cells(rows, cols))
@@ -135,6 +149,7 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
     per_robot_moves = {agent_at(c): 0 for c in cells}
     total_valid_moves = 0
     door_collisions = 0
+    fallback_triggered = False
     t0 = time.perf_counter()
 
     for step in range(1, max_steps + 1):
@@ -142,15 +157,25 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
             elapsed_ms = (time.perf_counter() - t0) * 1000.0
             return dict(success=True, steps=step - 1, delivered=total_boxes, total_boxes=total_boxes,
                         door_collisions=door_collisions, elapsed_ms=elapsed_ms,
-                        per_robot_moves=per_robot_moves, total_moves=total_valid_moves)
+                        per_robot_moves=per_robot_moves, total_moves=total_valid_moves,
+                        tokens=0, fallback_triggered=fallback_triggered)
 
-        if central_disconnect_after_moves is not None and total_valid_moves >= central_disconnect_after_moves:
+        disconnected = (
+            central_disconnect_after_moves is not None
+            and total_valid_moves >= central_disconnect_after_moves
+        )
+        if disconnected and mode == "central":
             # Centralized rule planner loses server connection -> cannot plan further
             elapsed_ms = (time.perf_counter() - t0) * 1000.0
             rem = count_remaining_boxes(state)
             return dict(success=False, steps=step - 1, delivered=total_boxes - rem, total_boxes=total_boxes,
                         door_collisions=door_collisions, elapsed_ms=elapsed_ms,
-                        per_robot_moves=per_robot_moves, total_moves=total_valid_moves)
+                        per_robot_moves=per_robot_moves, total_moves=total_valid_moves,
+                        tokens=0, fallback_triggered=False)
+
+        use_decentralized = (mode == "decentralized") or (mode == "fallback" and disconnected)
+        if mode == "fallback" and disconnected:
+            fallback_triggered = True
 
         # Find all unmatched targets by color
         targets_by_color = {}
@@ -162,7 +187,9 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
 
         # Track doors occupied at start of step (capacity=1 rule: occupied door blocks arrivals)
         door_occ_start = {d: sum(rd.is_box(x) for x in state[cell_key(d)]) for d in rd.door_spots(rows, cols)}
-        reserved_doors = {d for d, cnt in door_occ_start.items() if cnt >= 1}
+        occupied_start = {d for d, cnt in door_occ_start.items() if cnt >= 1}
+        # Central planner coordinates via shared reservations; decentralized robots see only occupied_start
+        reserved_doors = set(occupied_start)
 
         plan = {}
         # Priority 1: Deliver box to matching target in own room
@@ -172,6 +199,7 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
             name = agent_at(c)
             own_items = state[cell_key(c)]
             doors = rd.doors_of(rows, cols, c)
+            blocked_doors = occupied_start if use_decentralized else reserved_doors
 
             # 1) Direct target delivery in own room
             chosen = None
@@ -199,7 +227,7 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
                             cur_d = min((dist[c][t] for t in tlist), default=999)
                             best_nd = None
                             for od in doors:
-                                if od == d or od in reserved_doors:
+                                if od == d or od in blocked_doors:
                                     continue
                                 r1, r2 = rd.door_rooms(od)
                                 nbr = r2 if r1 == c else r1
@@ -208,7 +236,8 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
                                     best_nd = od
                                     cur_d = nd
                             if best_nd is not None:
-                                reserved_doors.add(best_nd)
+                                if not use_decentralized:
+                                    reserved_doors.add(best_nd)
                                 chosen = f"move({b}, {rd.door_text(best_nd)})"
                             else:
                                 chosen = f"move({b}, {rd.square_text(c)})"
@@ -232,7 +261,7 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
                     continue
                 cur_d = min(dist[c][t] for t in tlist)
                 for d in doors:
-                    if d in reserved_doors:
+                    if d in blocked_doors:
                         continue
                     r1, r2 = rd.door_rooms(d)
                     nbr = r2 if r1 == c else r1
@@ -245,7 +274,8 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
                             best_move = (b, d)
             if best_move:
                 b, d = best_move
-                reserved_doors.add(d)
+                if not use_decentralized:
+                    reserved_doors.add(d)
                 plan[name] = f"move({b}, {rd.door_text(d)})"
 
         if not plan:
@@ -261,38 +291,48 @@ def run_bfs_baseline(rows, cols, init_state, max_steps=120, central_disconnect_a
     rem = count_remaining_boxes(state)
     return dict(success=(rem == 0), steps=max_steps, delivered=total_boxes - rem, total_boxes=total_boxes,
                 door_collisions=door_collisions, elapsed_ms=elapsed_ms,
-                per_robot_moves=per_robot_moves, total_moves=total_valid_moves)
+                per_robot_moves=per_robot_moves, total_moves=total_valid_moves,
+                tokens=0, fallback_triggered=fallback_triggered)
 
-scales = [(1,3,"1x3"), (2,3,"2x3"), (3,3,"3x3"), (4,3,"4x3"), (5,3,"5x3"), (6,3,"6x3")]
-for r, c, label in scales:
-    mdir = os.path.join(SIM_DIR, "envs-rooms", "r1", label)
-    outs = []
-    for seed in range(12):
-        st = json.load(open(os.path.join(mdir, f"env{seed}.json")))
-        outs.append(run_bfs_baseline(r, c, st))
+def summarize_bfs(tag, outs):
     ns = sum(1 for o in outs if o["success"])
     med_steps = statistics.median(o["steps"] for o in outs)
     med_ms = statistics.median(o["elapsed_ms"] for o in outs)
     tot_col = sum(o["door_collisions"] for o in outs)
-    # Workload CV across robots per episode
-    cvs = []
-    active_fracs = []
+    mean_col = tot_col / len(outs)
+    dr = 100.0 * sum(o["delivered"] for o in outs) / sum(o["total_boxes"] for o in outs)
+    cvs, active_fracs = [], []
     for o in outs:
         vals = list(o["per_robot_moves"].values())
         m = statistics.mean(vals)
         sd = statistics.pstdev(vals)
         cvs.append(sd / m if m > 0 else 0.0)
         active_fracs.append(100.0 * sum(1 for v in vals if v > 0) / len(vals))
-    print(f"Rule/BFS {label:4s} (N={r*c:2d}): succ={ns:2d}/12 | med_steps={med_steps:4.1f} | med_time={med_ms:5.2f} ms | door_col={tot_col} | robot_active={statistics.mean(active_fracs):5.1f}% | workload_CV={statistics.mean(cvs):.2f}")
+    print(
+        f"{tag:34s}: succ={ns:2d}/{len(outs):2d} | DR={dr:5.1f}% | med_steps={med_steps:4.1f} "
+        f"| med_time={med_ms:5.2f} ms | door_col={tot_col:2d} (mean {mean_col:.2f}) "
+        f"| robot_active={statistics.mean(active_fracs):5.1f}% | workload_CV={statistics.mean(cvs):.2f} | tokens=0"
+    )
+
+scales = [(1,3,"1x3"), (2,3,"2x3"), (3,3,"3x3"), (4,3,"4x3"), (5,3,"5x3"), (6,3,"6x3")]
+print("--- Central BFS (shared door reservation) ---")
+for r, c, label in scales:
+    mdir = os.path.join(SIM_DIR, "envs-rooms", "r1", label)
+    outs = [run_bfs_baseline(r, c, json.load(open(os.path.join(mdir, f"env{seed}.json"))), mode="central") for seed in range(12)]
+    summarize_bfs(f"Central BFS {label} (N={r*c:2d}, r1)", outs)
+
+print("\n--- Decentralized / Local BFS (zero central dependency, zero LLM tokens) ---")
+for r, c, label in scales:
+    mdir = os.path.join(SIM_DIR, "envs-rooms", "r1", label)
+    outs = [run_bfs_baseline(r, c, json.load(open(os.path.join(mdir, f"env{seed}.json"))), mode="decentralized") for seed in range(12)]
+    summarize_bfs(f"Decentral BFS {label} (N={r*c:2d}, r1)", outs)
 
 # Also test central disconnect poffm4 on 1x3 r2 (scaled:2, matching roi3v2!)
 mdir_r2 = os.path.join(SIM_DIR, "envs-rooms", "r2", "1x3")
 if os.path.exists(mdir_r2):
-    outs_stat, outs_poff = [], []
-    for seed in range(12):
-        st = json.load(open(os.path.join(mdir_r2, f"env{seed}.json")))
-        outs_stat.append(run_bfs_baseline(1, 3, st))
-        outs_poff.append(run_bfs_baseline(1, 3, st, central_disconnect_after_moves=4))
-    print(f"Rule/BFS 1x3 scaled:2 static : succ={sum(o['success'] for o in outs_stat)}/12 | med_steps={statistics.median(o['steps'] for o in outs_stat):.1f} | med_time={statistics.median(o['elapsed_ms'] for o in outs_stat):.2f} ms")
-    dr_poff = 100.0 * sum(o["delivered"] for o in outs_poff) / sum(o["total_boxes"] for o in outs_poff)
-    print(f"Rule/BFS 1x3 scaled:2 poffm4 : succ={sum(o['success'] for o in outs_poff)}/12 | DR={dr_poff:.1f}% (central SPOF halts identically to CMAS)")
+    print("\n--- 1x3 r2 (scaled:2, roi3v2 12 maps): Static vs poffm4 (disconnect after 4 moves) ---")
+    r2_maps = [json.load(open(os.path.join(mdir_r2, f"env{seed}.json"))) for seed in range(12)]
+    summarize_bfs("Central BFS 1x3 r2 static", [run_bfs_baseline(1, 3, st, mode="central") for st in r2_maps])
+    summarize_bfs("Central BFS 1x3 r2 poffm4", [run_bfs_baseline(1, 3, st, central_disconnect_after_moves=4, mode="central") for st in r2_maps])
+    summarize_bfs("Decentral BFS 1x3 r2 poffm4", [run_bfs_baseline(1, 3, st, central_disconnect_after_moves=4, mode="decentralized") for st in r2_maps])
+    summarize_bfs("Fallback BFS 1x3 r2 poffm4", [run_bfs_baseline(1, 3, st, central_disconnect_after_moves=4, mode="fallback") for st in r2_maps])
