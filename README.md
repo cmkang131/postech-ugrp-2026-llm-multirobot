@@ -13,11 +13,11 @@
 | 연구기간 | 2026. 5. 21. ~ 2027. 1. 5. |
 | 지도교수 | 한수희 (POSTECH 전자전기공학과) |
 | 팀원 | 강창민(팀장), 김준오, 이현승, 공경빈 |
-| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.docx`](docs/UGRP_최종보고서_4.0033844.01.docx) (공식 양식 Word, 26쪽) · [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (22쪽, 본문 13쪽+참고문헌 1쪽+부록 A–D) |
+| 최종보고서 | [`docs/UGRP_최종보고서_4.0033844.01.docx`](docs/UGRP_최종보고서_4.0033844.01.docx) (공식 양식 Word, 27쪽) · [`docs/UGRP_최종보고서_4.0033844.01.pdf`](docs/UGRP_최종보고서_4.0033844.01.pdf) (23쪽, 본문 14쪽+참고문헌 1쪽+부록 A–D) |
 | 연구 포스터 | [`docs/UGRP_연구포스터_A1_4.0033844.01.pdf`](docs/UGRP_연구포스터_A1_4.0033844.01.pdf) (A1) |
 | 발표 슬라이드 | [`docs/UGRP_2026_최종발표_15장.pdf`](docs/UGRP_2026_최종발표_15장.pdf) (15장) |
 | AprilTag 마커 | [`docs/apriltag36h11_id0_1_2_80mm_A4.pdf`](docs/apriltag36h11_id0_1_2_80mm_A4.pdf) (80 mm A4 인쇄용) |
-| 실물 단독 저장소 | [`cmkang131/UGRP-Sim2Real-MultiRobot-Final`](https://github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final) (실물 Sim2Real·3색 ACT·그린룸 키트 전용) |
+| 실물 단독 저장소 | [`cmkang131/UGRP-Sim2Real-MultiRobot-Final`](https://github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final) (`commit 97648c6`, 실물 Sim2Real·3색 ACT·그린룸 키트·`130/130` 단위 테스트) |
 | 검증 레퍼런스 | [`docs/verified_robot_code_tasks.md`](docs/verified_robot_code_tasks.md) |
 
 ![전체 시스템 통합 아키텍처](assets/fig_system_master_arch.png)
@@ -62,10 +62,13 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 | 2D 격자 | 3대 비동기, 담당 로봇 영구 물리 고장 (`hw2m4`, Bolt 4B) | `CMAS`·`OWN`·`HYBRID` **3구조 모두 0/12** (통신 구조 전환만으로 해결 불가, 동적 구역 재할당 필요) | 보고서 제3·5장 (`stats_v5_all.csv`) |
 | 3D MuJoCo | 실시간 LLM 협업 예비 실험 (`f96x8`, Super 120B, `seed=3`, 구조당 $n=2$) | 6판 중 5판 완주(`CMAS` 1/2, `OWN` 2/2, `INTENT` 2/2); 완주한 `CMAS` 1판($n=1$ 단일 완주 실행 관찰, 동일 완주 비교 아님)은 `OWN` 대비 호출 약 77.8% 감소(2회 vs 9회) | 보고서 제4장 표 4.1 |
 | 3D MuJoCo | 넓은 시작점 40개, ACT 앞 손목 RGB 사전 정렬 (`P5`) | 들기 38/40† (기본 ACT 2/40 → `P5` 38/40, Wilson 95% CI 83.5–98.6%) | 보고서 제4장 표 4.2 |
-| 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–31) | **3대 개별 AprilTag 배치(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2)**, **2대 방 간 릴레이 풀 사이클(`ras2` 문 배치 → `ras1` 수거 94.7 s → `ID 1` 배치 89.1 s)**, `ras2` 별도 라이브 ACT 빨강 파지(233.4 s) | 보고서 제4장 표 4.4 |
-| 실물 NIM 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, `--check-nim` 비추론 단문 점검 0.255 s) | 오프라인 단위 테스트 **44/44**, `CMAS/OWN` 드라이런 **12/12** 통과 (모터 미구동 검증; 전체 3D 추론 계획 지연 10.8–23.2 s와 구분) | `real_masterpi/green_room_kit/` |
+| 3D MuJoCo (1:1 트윈) | 3색 단일 블록 `CMAS` vs `OWN` 실시간 NIM·ACT (`none`, `drop_r2`, `order_change`) | **`10/10`** 완주(`none`에서 `CMAS` 호출 **-74.4%**·프롬프트 토큰 **-76.2%**), 실시간 3D **`order_change` `2/2`** 통과 | 보고서 §4.4·표 C.5 (`commit 97648c6`) |
+| 3D MuJoCo (1:1 트윈) | 2대 랜덤 시드 10종 물리 스트레스 (`Upgrades A/B/C` + 힐클라임 패치) | Round 1 `7/10` → 실패 시드(`5,6,7`)+대조(`1`) `4/4` 재검증 → 합산 **`10/10`** E2E, `20/20` 1차 ACT 파지, **`10/10` 벽 접촉력 `0.0 N`**, 문 중심 오차 중앙값 `5.75 cm` | 보고서 §4.4·표 C.5 |
+| 3D MuJoCo (1:1 트윈) | 3블록 순환 치환 `(G,B,R)→(R,G,B)` `v5_fair` 18회 교차 실험 (`none`, `drop_r2_persistent`) | **`54/54` 벽 접촉력 `0.0 N`**·방 침범 `0/54`; `none`에서 `CMAS` 프롬프트 토큰 **-70.2%** vs `OWN` `3/3 (100%)`; `drop_r2_persistent`에서 **`CMAS` `0/3` vs `OWN`·`HYBRID` `3/3 (100%)`**(`HYBRID` R1 폴백 `3/3`, `637.1 s`) | 보고서 §4.4·표 5.1·표 C.5 |
+| 실물 MasterPi | 녹색 벽면 실험장 온보드 손목 카메라 단독 (12/30–1/1, Zero-Shot 3색 ACT `step8000`) | **3대 개별 AprilTag 배치**(`ugrp1`→ID 0, `ras1`→ID 1, `ras2`→ID 2), **2대 릴레이 풀 사이클**(`ras2`→`ras1` 94.7 s→`ID 1` 89.1 s), **Zero-Shot 3색×3대 Real ACT `step8000`**(`ras2` 빨강 `1.58/0.50 px`, `ugrp1` 초록 `1.50 px`, `ras1` 파랑 `1.41 px`), **Take 18 2대 파랑 REAL ACT 릴레이**(`ugrp1`→문 `0\|1`→`ras2` 1차 파지 `11,434 px`·`shift_px=1.80 px`→`ID 1`, 문틀 패치 후 중간 1회 재개) | 보고서 §4.4·표 4.4·표 C.5 |
+| 실물·트윈 통합 키트 | `run_real_comm_exp.py` (`CMAS/OWN`, `--check-nim` 비추론 단문 점검 `0.255 s`) | 단위 테스트 **`130/130`**(핵심 스킬·통신·장애·트윈 97건 + 3색 ACT 33건, `UGRP-Sim2Real-MultiRobot-Final` `commit 97648c6`; 본 저장소 스냅샷 `44/44`), `CMAS/OWN` 드라이런 **`12/12`** 통과(전체 3D 추론 계획 지연 `10.8–23.2 s`와 구분) | `real_masterpi/green_room_kit/`, `commit 97648c6` |
 
-> **검증 범위 명시:** 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, 별도 라이브 ACT 파지, 오프라인·드라이런 통신 키트 검증을 구분해 적었으며, Zero-Shot 3색 ACT(`step8000`)와 1:1 초록 3방 트윈 역검증(공통 버그 4건 수정)을 거친 최종 3D·실물 원테이크 통합 검증은 보고서 부록 C 표 C.5 지정 슬롯에 확정 반영할 계획이다(10개 세부 과업 기준 달성도 95%).
+> **검증 범위 명시:** 위 표의 실물 수치는 개별 기체 배치, 2대 문 앞 릴레이, Zero-Shot 3색×3대 Real ACT `step8000` 파지, Take 18 2대 파랑 REAL ACT 릴레이(문틀 진동 패치 적용을 위한 중간 1회 재개 포함), 오프라인·드라이런 통신 키트 검증을 구분해 적었다. 1:1 초록 3방 트윈 역검증(`10/10` 3색+`order_change` `2/2`, `10/10` 2대 스트레스 `0.0 N`, `v5_fair` 18회 `54/54 0.0 N` 교차 실험)과 실물 결과를 보고서 §4.4 및 부록 C 표 C.5에 반영했으며, 2–3대 실물 동시 실시간 NIM+ACT 무중단 원테이크는 미수행 범위로 남겨 두었다(10개 세부 과업 동일 가중치 기준 달성도 95%, 과업 10 부분 완료 50%).
 
 † 선행 팀 원고·요약 기록에서 인용한 수치로, 원 실행 로그를 재집계하지 않고 표기했다. 코드·실행 기록으로 직접 확인된 수치와 원고 인용 수치의 구분은 [`docs/verified_robot_code_tasks.md`](docs/verified_robot_code_tasks.md)에 정리해 두었다.
 
@@ -111,7 +114,7 @@ $L_{\text{out}}$은 작성자 한 명이 호출 한 번에 내는 출력 토큰(
 │   ├── data_v5/                그림·검정 CSV 15개 (stats_v5_all.csv = 79개 검정 Holm 행렬)
 │   ├── run_manifests/          그림·검정에 쓴 156개 2D 실행의 설정과 판별 결과
 │   └── scripts/                그림 데이터·그림·표 생성 스크립트
-└── docs/                       최종보고서 공식 양식 Word(.docx, 26쪽) · PDF(22쪽, 본문 13쪽+부록 A–D) · LaTeX, A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
+└── docs/                       최종보고서 공식 양식 Word(.docx, 27쪽) · PDF(23쪽, 본문 14쪽+참고문헌 1쪽+부록 A–D) · LaTeX, A1 포스터 PDF, 발표 슬라이드 PDF(15장), AprilTag A4 PDF, 검증 레퍼런스
 ```
 
 ## 재현
@@ -175,7 +178,7 @@ python3 -c "import mujoco; m = mujoco.MjModel.from_xml_path('rooms3/scenes/seed-
 
 ### 5. 실물 MasterPi
 
-하드웨어 없이 가짜 보드로 Pi 서버 명령 적용·범위 밖 거부를 검증하거나, 초록 아레나 릴레이·`CMAS/OWN` 실험 키트(`real_masterpi/green_room_kit/`)의 단위 테스트(44/44)와 오프라인 드라이런을 실행할 수 있다. 자세한 절차와 검증 기록은 [`real_masterpi/README.md`](real_masterpi/README.md) 및 [`real_masterpi/green_room_kit/README.md`](real_masterpi/green_room_kit/README.md)에 있다.
+하드웨어 없이 가짜 보드로 Pi 서버 명령 적용·범위 밖 거부를 검증하거나, 초록 아레나 릴레이·`CMAS/OWN` 실험 키트(`real_masterpi/green_room_kit/`)의 단위 테스트(본 저장소 스냅샷 44/44; 최신 실물·트윈 통합 키트 [`UGRP-Sim2Real-MultiRobot-Final`](https://github.com/cmkang131/UGRP-Sim2Real-MultiRobot-Final) `commit 97648c6` 기준 **130/130**)와 오프라인 드라이런을 실행할 수 있다. 자세한 절차와 검증 기록은 [`real_masterpi/README.md`](real_masterpi/README.md) 및 [`real_masterpi/green_room_kit/README.md`](real_masterpi/green_room_kit/README.md)에 있다.
 
 ## 인용과 라이선스
 
